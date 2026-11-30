@@ -1,11 +1,11 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Social Content Plans</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Round Social Calendar</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,500&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Schibsted+Grotesk:wght@400;500;600&family=Jost:wght@400;500&family=Montserrat:wght@500;600&family=Playfair+Display:ital,wght@0,500;1,500&family=Rosario:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,500&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=JetBrains+Mono:wght@500;700&family=Jost:wght@400;500&family=Montserrat:wght@500;600&family=Playfair+Display:ital,wght@0,500;1,500&family=Rosario:wght@500;600&display=swap">
 <style>
 /* Layout: month selector + view switch, sticky handle switcher, then one handle at a time as either a profile grid (newest first) or a month calendar, with a detail panel for the selected post. */
-:root{--bg:#f4f3f1;--panel:#ffffff;--fg:#1c1b1a;--muted:#6b6763;--line:#dedad5;--chip:#e9e6e1;--focus:#2b5fd9;--lift:rgba(0,0,0,.12);--ok:#1f7a4d;--warn:#a86200;--bad:#b3382c;--info:#2b5fd9;--idle:#77726c;--ov-bg:rgba(20,18,16,.72);--ov-fg:#ffffff;--ui:'Schibsted Grotesk',system-ui,sans-serif}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#141413;--panel:#1e1d1c;--fg:#efece8;--muted:#a09b95;--line:#34322f;--chip:#2a2927;--focus:#8fb0ff;--lift:rgba(0,0,0,.5);--ok:#58c08a;--warn:#e0a24a;--bad:#ee7b6e;--info:#8fb0ff;--idle:#a09b95;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#141413;--panel:#1e1d1c;--fg:#efece8;--muted:#a09b95;--line:#34322f;--chip:#2a2927;--focus:#8fb0ff;--lift:rgba(0,0,0,.5);--ok:#58c08a;--warn:#e0a24a;--bad:#ee7b6e;--info:#8fb0ff;--idle:#a09b95;color-scheme:dark}
+:root{--bg:#FFF7F0;--panel:#ffffff;--fg:#0B0B0B;--muted:#5f5750;--line:#e6d9cd;--chip:#FFE7D6;--focus:#EB641D;--ink:#0B0B0B;--accent:#EB641D;--on-accent:#ffffff;--mono:'JetBrains Mono',ui-monospace,monospace;--lift:rgba(0,0,0,.12);--ok:#1f7a4d;--warn:#a86200;--bad:#b3382c;--info:#2b5fd9;--idle:#77726c;--ov-bg:rgba(20,18,16,.72);--ov-fg:#ffffff;--ui:'Satoshi','Archivo',system-ui,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0B0B0B;--panel:#171411;--fg:#FFF7F0;--muted:#b5a99e;--line:#3a322b;--chip:#2c2019;--focus:#ff8a4d;--ink:#FFF7F0;--lift:rgba(0,0,0,.5);--ok:#58c08a;--warn:#e0a24a;--bad:#ee7b6e;--info:#8fb0ff;--idle:#a09b95;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B0B0B;--panel:#171411;--fg:#FFF7F0;--muted:#b5a99e;--line:#3a322b;--chip:#2c2019;--focus:#ff8a4d;--ink:#FFF7F0;--lift:rgba(0,0,0,.5);--ok:#58c08a;--warn:#e0a24a;--bad:#ee7b6e;--info:#8fb0ff;--idle:#a09b95;color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font-family:var(--ui);font-size:15px;line-height:1.5}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
@@ -95,6 +95,13 @@ svg.ic{width:13px;height:13px;flex:none}
 .editform .fld input,.editform .fld textarea,.editform .fld select{width:100%;background:var(--panel)}
 .editform .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .btn.danger{color:var(--bad);border-color:var(--bad)}
+.sprev{width:min(100%,230px);aspect-ratio:9/16;border-radius:16px;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);overflow:hidden;background:linear-gradient(165deg,var(--b-dark),color-mix(in srgb,var(--b-dark) 70%,#000));color:var(--b-light);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:18px;margin:0 0 16px;position:relative;font-family:var(--bf)}
+.sprev.has{padding:0}
+.sprev img{width:100%;height:100%;object-fit:cover;display:block}
+.sprev .st{font-size:20px;line-height:1.2;text-wrap:balance;overflow-wrap:anywhere}
+.sprev .sn{position:absolute;left:0;right:0;bottom:12px;font:700 9.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.sprev .bar{position:absolute;top:10px;left:12px;right:12px;height:3px;border-radius:2px;background:color-mix(in srgb,var(--b-light) 45%,transparent)}
+.srow .sth{width:27px;aspect-ratio:9/16;object-fit:cover;border-radius:4px;border:1px solid var(--ink);float:right;margin-left:8px}
 /* calendar */
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .dow{background:var(--bg);font:600 11px var(--ui);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:8px 10px}
@@ -127,8 +134,50 @@ svg.ic{width:13px;height:13px;flex:none}
 .types{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}
 .empty{background:var(--panel);border:1px dashed var(--line);border-radius:10px;padding:40px 24px;text-align:center;color:var(--muted)}
 .empty b{display:block;color:var(--fg);font-size:17px;margin-bottom:4px}
+
+/* ---------- Round Social brand: orange / ink / cream, heavy uppercase Satoshi, JetBrains Mono labels, ink outlines with hard offset shadows ---------- */
+@font-face{font-family:'Satoshi';src:url('brand/satoshi-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Satoshi';src:url('brand/satoshi-500.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Satoshi';src:url('brand/satoshi-700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Satoshi';src:url('brand/satoshi-900.woff2') format('woff2');font-weight:900;font-display:swap}
+.hero{background:var(--accent);color:var(--on-accent);border:2px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);padding:18px 22px 22px;margin-bottom:20px}
+.brandbar{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.rlogo{width:36px;height:36px;border-radius:9px;display:block}
+.rname{font:900 15px var(--ui);letter-spacing:.02em}
+.rtag{margin-left:auto;font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--panel);color:var(--fg);border:2px solid var(--ink);border-radius:999px;padding:4px 12px}
+.hero .top{margin-bottom:0;align-items:flex-end}
+h1{font:900 clamp(30px,5.2vw,56px)/.95 var(--ui);letter-spacing:-.03em;text-transform:uppercase}
+.hero .controls label{color:var(--on-accent);font-family:var(--mono)}
+select,.seg{border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+select{border-radius:999px;font-weight:700;padding:8px 14px}
+.seg{border-radius:999px;background:var(--panel);padding:2px}
+.seg button{border-radius:999px;font:700 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--fg)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);box-shadow:none}
+.lede{font-size:16px}
+.nav{border-bottom:2px solid var(--ink);padding-block:12px}
+.nav button{border:2px solid var(--ink);background:var(--panel);font-weight:700}
+.nav button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.head h2{font-weight:900;font-size:22px;letter-spacing:-.01em}
+.mix span,.pill,.tags span{font-family:var(--mono);font-weight:700;letter-spacing:.02em}
+.detail,.cal,.empty{border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);border-radius:14px}
+.cal{gap:2px;background:var(--ink)}
+.empty{border-style:dashed;box-shadow:none}
+.grid{border:2px solid var(--ink);border-radius:10px;box-shadow:6px 6px 0 var(--ink)}
+.detail h3{font-family:var(--bf)}
+.detail .k,.dow,.fld>span,.work h4,.week h3,.day .num{font-family:var(--mono);font-weight:700}
+.btn{border:2px solid var(--ink);border-radius:999px;font:700 12px var(--mono);letter-spacing:.05em;text-transform:uppercase;box-shadow:3px 3px 0 var(--ink);padding:8px 14px}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.pri{background:var(--accent);color:var(--on-accent);border-color:var(--ink)}
+.btn.danger{border-color:var(--bad)}
+.work select,.work input,.work textarea{border:2px solid var(--ink);box-shadow:none;border-radius:10px;font-weight:500}
+.srow{border:2px solid var(--ink);border-left-width:8px;border-radius:12px}
+.editform{border:2px solid var(--ink);border-radius:12px}
+.thread li{border:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){.btn:active{transform:none}}
 </style>
 <div class="wrap">
+  <div class="hero">
+  <div class="brandbar"><img class="rlogo" src="brand/round-logo.png" alt="Round Social logo"><span class="rname">ROUND SOCIAL</span><span class="rtag">Content calendar</span></div>
   <div class="top">
     <h1 id="title">Content plan</h1>
     <div class="controls">
@@ -140,6 +189,7 @@ svg.ic{width:13px;height:13px;flex:none}
         <button id="v-st" aria-pressed="false">Stories</button>
       </div>
     </div>
+  </div>
   </div>
   <p class="lede" id="lede"></p>
   <div class="nav" role="tablist" id="nav"></div>
@@ -176,11 +226,11 @@ function storiesView(b,si){
   if(!b.stories.length)return `<div class="empty"><b>No stories planned for this account</b>Add a stories tab for this month in the workbook.</div>`;
   const postDay={}; b.posts.forEach(p=>{postDay[p.iso]=p});
   const cnt={}; b.stories.forEach(s=>{cnt[s.t]=(cnt[s.t]||0)+1});
-  const weeks={}; b.stories.forEach((s,i)=>{const d=new Date(s.iso+'T00:00:00Z'), mon=new Date(d); mon.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7)); const k=mon.toISOString().slice(0,10); (weeks[k]=weeks[k]||[]).push([s,i+1])});
+  const weeks={}; b.stories.forEach(s=>{const d=new Date(s.iso+'T00:00:00Z'), mon=new Date(d); mon.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7)); const k=mon.toISOString().slice(0,10); (weeks[k]=weeks[k]||[]).push([s,s.i])});
   const fmt=(iso,o)=>new Date(iso+'T00:00:00Z').toLocaleDateString('en-GB',{timeZone:'UTC',...o});
-  const cur=b.stories[si-1], cp=postDay[cur.iso];
-  const list=`<div><div class="types">${Object.keys(cnt).map(k=>`<span class="pill">${cnt[k]} × ${esc(k)}</span>`).join('')}</div>${Object.keys(weeks).sort().map(k=>`<div class="week"><h3>Week of ${esc(fmt(k,{day:'numeric',month:'long'}))}</h3>${weeks[k].map(([s,i])=>{const p=postDay[s.iso];return `<button class="srow${p?' has':''}" data-s="${i}" aria-pressed="${i===si}"><span class="dt">${esc(fmt(s.iso,{weekday:'short',day:'numeric',month:'short'}))}</span><span class="ty">${esc(s.t)}</span><span class="wh">${esc(s.w)}${p?`<small>Same day as feed post ${p.n}: ${esc(p.h)}</small>`:''}<span class="bd" data-bdk="${esc(skey(b,i))}"></span></span></button>`}).join('')}</div>`).join('')}<p class="note">One story a day. Each type is a reusable template, so the team designs it once per brand and refills it. Select a story to set its status, owner and due date or to comment.</p></div>`;
-  const side=`<aside class="detail" aria-live="polite"><div class="work" id="work"></div><div class="k">Story ${si} · ${esc(fmt(cur.iso,{weekday:'short',day:'numeric',month:'short'}))}</div><h3>${esc(cur.t)}</h3><div class="k">What it is</div><p>${esc(cur.w)}</p>${cp?`<div class="k">Same-day feed post</div><p>Post ${cp.n}: ${esc(cp.h)}</p>`:''}</aside>`;
+  const cur=b.stories.find(s=>s.i===si)||b.stories[0], cp=postDay[cur.iso]; si=cur.i;
+  const list=`<div><div class="types">${Object.keys(cnt).map(k=>`<span class="pill">${cnt[k]} × ${esc(k)}</span>`).join('')}</div>${Object.keys(weeks).sort().map(k=>`<div class="week"><h3>Week of ${esc(fmt(k,{day:'numeric',month:'long'}))}</h3>${weeks[k].map(([s,i])=>{const p=postDay[s.iso];return `<button class="srow${p?' has':''}" data-s="${i}" aria-pressed="${i===si}"><span class="dt">${esc(fmt(s.iso,{weekday:'short',day:'numeric',month:'short'}))}</span><span class="ty">${esc(s.t)}</span><span class="wh">${s.img?`<img class="sth" src="${esc(s.img)}" alt="" loading="lazy">`:''}${esc(s.w)}${p?`<small>Same day as feed post ${p.n}: ${esc(p.h)}</small>`:''}<span class="bd" data-bdk="${esc(skey(b,i))}"></span></span></button>`}).join('')}</div>`).join('')}<p class="note">One story a day. Each type is a reusable template, so the team designs it once per brand and refills it. Select a story to set its status, owner and due date or to comment.</p></div>`;
+  const side=`<aside class="detail" aria-live="polite"><div class="sprev${cur.img?' has':''}">${cur.img?`<img src="${esc(cur.img)}" alt="Artwork for story ${si}">`:`<span class="bar"></span><span class="st">${esc(cur.txt||cur.t)}</span><span class="sn">No artwork yet</span>`}</div><div class="work" id="work"></div><div class="k">Story ${si} · ${esc(fmt(cur.iso,{weekday:'short',day:'numeric',month:'short'}))}${cur.edited?' · edited on this page':''}</div><h3>${esc(cur.t)}</h3>${cur.txt?`<div class="k">On-screen text</div><p>${esc(cur.txt)}</p>`:''}<div class="k">What it is</div><p>${esc(cur.w)}</p>${cp?`<div class="k">Same-day feed post</div><p>Post ${cp.n}: ${esc(cp.h)}</p>`:''}</aside>`;
   return `<div class="cols">${list}${side}</div>`}
 function draw(){
   const m=month(); $('title').textContent=m.label+' content plan';
@@ -189,7 +239,7 @@ function draw(){
   if(cur>=m.brands.length)cur=0;
   const b=effective(m.brands[cur]), p=b.pal, posts=[...b.posts].sort((x,y)=>(y.iso||'').localeCompare(x.iso||'')||y.n-x.n), key=mi+':'+cur, s=sel[key]??(mode==='grid'?posts[0].n:b.posts[0].n), d=b.posts.find(x=>x.n===s)||posts[0];
   $('lede').textContent=mode==='grid'?"How each account's profile will look once the month's posts are live. Tiles with photos are designed mock-ups built from the brand's own footage; plain colour tiles are layout stand-ins.":mode==='cal'?"The month day by day for the selected account: feed posts and the daily story.":"Every story planned this month for the selected account, week by week.";
-  const si=Math.min(Math.max(sel['s'+key]||1,1),Math.max(b.stories.length,1));
+  const si=(b.stories.find(x=>x.i===sel['s'+key])||b.stories[0]||{i:1}).i;
   const mix=['Reel','Static','Carousel'].map(f=>`<span>${b.posts.filter(x=>x.f===f).length} ${f.toLowerCase()}s</span>`).join('')+`<span>${b.stories.length} stories</span>`;
   view.style.cssText=`--b-dark:${p.dark};--b-mid:${p.mid};--b-light:${p.light};--b-accent:${p.accent};--b-onmid:${lum(p.mid)>0.6?p.dark:p.light};--bf:${p.font}`;
   view.className=p.caps?'caps':'';
@@ -231,7 +281,7 @@ function badgeHtml(key){const s=ST[statusOf(key)], n=commentsOf(key).length, sho
   return (show?`<span style="--st:var(${s[2]})"><i></i>${esc(s[1])}</span>`:'')+(n?`<span>${n} comment${n>1?'s':''}</span>`:'')}
 function updateBadges(){if(!curB)return;view.querySelectorAll('[data-bd]').forEach(x=>{x.innerHTML=db?badgeHtml(pkey(curB,+x.dataset.bd)):''});view.querySelectorAll('[data-bdk]').forEach(x=>{x.innerHTML=db?badgeHtml(x.dataset.bdk):''});
   const box=$('stsum'); if(!box)return; if(!db){box.innerHTML='';return}
-  const cnt={}; if(mode==='stories')curB.stories.forEach((x,i)=>{const s=statusOf(skey(curB,i+1));cnt[s]=(cnt[s]||0)+1}); else curB.posts.forEach(p=>{const s=statusOf(pkey(curB,p.n));cnt[s]=(cnt[s]||0)+1});
+  const cnt={}; if(mode==='stories')curB.stories.forEach(x=>{const s=statusOf(skey(curB,x.i));cnt[s]=(cnt[s]||0)+1}); else curB.posts.forEach(p=>{const s=statusOf(pkey(curB,p.n));cnt[s]=(cnt[s]||0)+1});
   box.innerHTML=STATUSES.filter(s=>cnt[s[0]]).map(s=>`<span class="pill" style="--st:var(${s[2]})"><i></i>${cnt[s[0]]} ${esc(s[1].toLowerCase())}</span>`).join('')}
 async function fillNames(root){if(!user)return;const nodes=[...root.querySelectorAll('[data-uid]')], ids=[...new Set(nodes.map(n=>n.dataset.uid))];if(!ids.length)return;
   const ps=await user.profiles(ids);nodes.forEach(n=>{const p=ps[n.dataset.uid];n.textContent=(p&&p.name)||'Someone'})}
@@ -287,19 +337,24 @@ function effective(b){
   const posts=b.posts.map(p=>applyEdit(p,edits[pre+pad(p.n)])).filter(Boolean);
   Object.keys(edits).forEach(k=>{const e=edits[k]; if(!e||!e.isNew||e.deleted||!k.startsWith(pre))return; const m=k.slice(pre.length).match(/^(\d+)$/); if(!m||b.posts.some(p=>p.n===+m[1]))return;
     posts.push(applyEdit({n:+m[1],iso:month().key+'-01',f:'Static',p:'',c:'',h:'New post',cap:'',ig:[],pin:[],shoot:'',collab:false,isNew:true},e))});
-  const stories=b.stories.map((s,i)=>{const e=edits[pre+'s'+pad(i+1)]; return e&&!e.deleted?{...s,t:typeof e.t==='string'&&e.t?e.t:s.t,w:typeof e.w==='string'?e.w:s.w,edited:true}:s});
+  const story=(s,e)=>{if(!e||e.deleted)return s; const o={...s,edited:true}; if(typeof e.t==='string'&&e.t)o.t=e.t; if(typeof e.w==='string')o.w=e.w; if(typeof e.txt==='string')o.txt=e.txt;
+    if(typeof e.iso==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(e.iso))o.iso=e.iso; if(typeof e.img==='string'&&/^[A-Za-z0-9_-]{8,64}$/.test(e.img))o.img='/_blob/'+e.img; return o};
+  const stories=b.stories.map((s,i)=>story({...s,i:i+1},edits[pre+'s'+pad(i+1)]));
+  Object.keys(edits).forEach(k=>{const e=edits[k]; if(!e||!e.isNew||e.deleted||!k.startsWith(pre))return; const m=k.slice(pre.length).match(/^s(\d+)$/); if(!m||+m[1]<=b.stories.length)return;
+    stories.push(story({i:+m[1],iso:month().key+'-01',t:'New story',w:'',isNew:true},e))});
+  stories.sort((x,y)=>x.iso.localeCompare(y.iso)||x.i-y.i);
   return {...b,posts,stories,base:b}}
 function refsToText(a){return (a||[]).map(r=>r.u+(r.t&&r.t!=='open'?' '+r.t:'')).join('\n')}
 function textToRefs(s){return cleanRefs(String(s||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const i=l.indexOf(' ');return i<0?{u:l,t:'open'}:{u:l.slice(0,i),t:l.slice(i+1).trim()||'open'}}))}
 function startEdit(key){
   editing=key; formMsg=''; confirmDelPost=false;
-  if(mode==='stories'){const i=+key.slice(-2), s=curB.stories[i-1]; form={kind:'story',t:s.t,w:s.w}}
+  if(mode==='stories'){const i=+key.match(/s(\d+)$/)[1], s=curB.stories.find(x=>x.i===i)||{t:'',w:'',iso:month().key+'-01'}; form={kind:'story',t:s.t,w:s.w,txt:s.txt||'',iso:s.iso,img:undefined,hasImg:!!s.img}}
   else{const d=curD; form={kind:'post',h:d.h||'',f:d.f,p:d.p||'',iso:d.iso,c:d.c||'',cap:d.cap||'',shoot:d.shoot||'',ig:refsToText(d.ig),pin:refsToText(d.pin),img:undefined}}
   renderWork(true)}
 function writeEdit(key,data){edits[key]=data; return (chain['e'+key]=(chain['e'+key]||Promise.resolve()).then(()=>db.doc('edits/'+key).set(data)).catch(e=>{writeErr=errText(e);if(e&&e.code==='invalid_argument')canWrite=false;refreshLive()}))}
 function saveEdit(){
   const key=editing, prev=edits[key]||{}, stamp={by:me&&me.id||null,at:new Date().toISOString()}; let data;
-  if(form.kind==='story'){if(!form.t.trim()){formMsg='Give the story a type.';renderWork(true);return} data={...prev,t:form.t.trim().slice(0,80),w:form.w.trim().slice(0,600),...stamp}}
+  if(form.kind==='story'){if(!form.t.trim()){formMsg='Give the story a type.';renderWork(true);return} data={...prev,t:form.t.trim().slice(0,80),w:form.w.trim().slice(0,600),txt:form.txt.trim().slice(0,200),iso:form.iso,...stamp}; if(form.img!==undefined)data.img=form.img}
   else{if(!form.h.trim()){formMsg='Give the post a headline.';renderWork(true);return}
     data={...prev,h:form.h.trim().slice(0,200),f:form.f,p:form.p.trim().slice(0,60),iso:form.iso,c:form.c.trim().slice(0,1500),cap:form.cap.trim().slice(0,2200),shoot:form.shoot.trim().slice(0,300),ig:textToRefs(form.ig),pin:textToRefs(form.pin),...stamp};
     if(form.img!==undefined)data.img=form.img}
@@ -310,7 +365,12 @@ function addPost(){
   const today=new Date().toISOString().slice(0,10), iso=today.startsWith(month().key)?today:month().key+'-01', key=pkey(curB,n);
   writeEdit(key,{isNew:true,h:'New post',f:'Static',p:'',c:'',cap:'',shoot:'',iso,ig:[],pin:[],by:me&&me.id||null,at:new Date().toISOString()});
   sel[mi+':'+cur]=n; redraw(true); startEdit(key)}
-function deletePost(key){editing=null;form=null;confirmDelPost=false;writeEdit(key,{...(edits[key]||{}),deleted:true,at:new Date().toISOString()});delete sel[mi+':'+cur];redraw(true)}
+function addStory(){
+  const pre=`${month().key}_${curB.handle}_s`; const n=Math.max(curB.base.stories.length,...Object.keys(edits).filter(k=>k.startsWith(pre)).map(k=>+(k.slice(pre.length).match(/^\d+$/)||[0])[0]))+1;
+  const today=new Date().toISOString().slice(0,10), iso=today.startsWith(month().key)?today:month().key+'-01', key=skey(curB,n);
+  writeEdit(key,{isNew:true,t:'New story',w:'',txt:'',iso,by:me&&me.id||null,at:new Date().toISOString()});
+  sel['s'+mi+':'+cur]=n; redraw(true); startEdit(key)}
+function deletePost(key){editing=null;form=null;confirmDelPost=false;writeEdit(key,{...(edits[key]||{}),deleted:true,at:new Date().toISOString()});delete sel[mi+':'+cur];delete sel['s'+mi+':'+cur];redraw(true)}
 async function pickImage(file){
   if(!file)return; if(!/^image\/(jpeg|png|webp)$/.test(file.type)){formMsg='Choose a JPG, PNG or WebP image.';renderWork(true);return}
   if(file.size>20*1024*1024){formMsg='That image is over 20 MB. Choose a smaller one.';renderWork(true);return}
@@ -322,13 +382,17 @@ function renderEdit(box,key,ro){
   if(ro||liveState==='off')return;
   if(editing!==key){
     box.append(el('div',{class:'row'},[el('button',{class:'btn',text:mode==='stories'?'Edit story':'Edit content',onclick:()=>startEdit(key)}),
-      mode!=='stories'&&el('button',{class:'btn',text:'Add post',onclick:addPost}),
+      mode!=='stories'?el('button',{class:'btn',text:'Add post',onclick:addPost}):el('button',{class:'btn',text:'Add story',onclick:addStory}),
       edits[key]&&!edits[key].isNew&&el('button',{class:'btn',text:'Reset to plan',onclick:()=>resetEdit(key)})]));return}
   const f=form, bind=k=>e=>{f[k]=e.target.value};
   const inp=(label,k,props)=>el('label',{class:'fld'},[el('span',{text:label}),Object.assign(el('input',{type:'text',oninput:bind(k),...(props||{})}),{value:f[k]})]);
   const area=(label,k,rows,ph)=>{const a=el('textarea',{rows:String(rows),placeholder:ph||'',oninput:bind(k)});a.value=f[k];return el('label',{class:'fld'},[el('span',{text:label}),a])};
   const kids=[];
-  if(f.kind==='story'){kids.push(inp('Story type','t',{maxlength:'80'}),area('What it is','w',3))}
+  const [Y0,M0]=month().key.split('-').map(Number), last0=new Date(Date.UTC(Y0,M0,0)).getUTCDate();
+  const upload=(label,has)=>assets?el('div',{class:'fld'},[el('span',{text:label}),el('div',{class:'row'},[el('input',{type:'file',id:'w-file',accept:'image/jpeg,image/png,image/webp',onchange:e=>pickImage(e.target.files[0])}),
+      has&&el('button',{class:'btn',text:'Remove image',onclick:()=>{f.img='';formMsg='Image will be removed when you save.';renderWork(true)}})])]):el('p',{class:'msg',text:'Uploading artwork needs upload access on this page.'});
+  if(f.kind==='story'){kids.push(el('div',{class:'two'},[inp('Story type','t',{maxlength:'80'}),inp('Date','iso',{type:'date',min:month().key+'-01',max:month().key+'-'+String(last0).padStart(2,'0'),onchange:bind('iso')})]),
+    area('What it is','w',3),inp('On-screen text (optional)','txt',{maxlength:'200'}),upload('Story artwork (9:16)',f.hasImg||f.img))}
   else{
     const [Y,M]=month().key.split('-').map(Number), last=new Date(Date.UTC(Y,M,0)).getUTCDate();
     kids.push(inp('Headline / on-screen text','h',{maxlength:'200'}),
@@ -343,7 +407,7 @@ function renderEdit(box,key,ro){
   if(formMsg)kids.push(el('p',{class:'msg',text:formMsg}));
   const isNew=edits[key]&&edits[key].isNew;
   kids.push(el('div',{class:'row'},[el('button',{class:'btn pri',text:'Save',onclick:saveEdit}),el('button',{class:'btn',text:'Cancel',onclick:()=>{editing=null;form=null;renderWork(true)}}),
-    isNew&&el('button',{class:'btn danger',text:confirmDelPost?'Confirm delete':'Delete post',onclick:()=>{if(confirmDelPost)deletePost(key);else{confirmDelPost=true;renderWork(true)}}})]));
+    isNew&&el('button',{class:'btn danger',text:confirmDelPost?'Confirm delete':(f.kind==='story'?'Delete story':'Delete post'),onclick:()=>{if(confirmDelPost)deletePost(key);else{confirmDelPost=true;renderWork(true)}}})]));
   box.append(el('div',{class:'editform'},kids));
 }
 
