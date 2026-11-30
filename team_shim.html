@@ -39,60 +39,102 @@
     if(error){const x=new Error(error.message);x.code=/size|large|exceed/i.test(error.message)?'quota_exceeded':/mime|type/i.test(error.message)?'unsupported_type':'unavailable';throw x}return{id}}};
   window.claude={use:async n=>{await ready;return n==='db'?db:n==='user'?user:n==='assets'?assets:null}};
 
-  /* sign-in bar: email + password; invite and reset links land on a set-password step */
-  let msg=LINKERR, busy=false, lastEmail='', focusPw=false, pwMode=LINK==='invite'?'invite':LINK==='recovery'?'reset':null;
+  /* sign-in card. Signed out: signin | forgot | first | sent. Signed in: invite | reset | change, or a slim bar.
+     Accounts are invite-only, so "first time" means: open the invite, or get a fresh setup link. */
+  let view=LINK==='invite'?'invite':LINK==='recovery'?'reset':'signin', note=LINKERR?{t:LINKERR,bad:true}:null, busy=false, email='', coolUntil=0, coolT=null, focusFirst=true;
   const E=(t,p,k)=>{const e=document.createElement(t);Object.entries(p||{}).forEach(([a,v])=>{if(a==='text')e.textContent=v;else if(a.startsWith('on'))e.addEventListener(a.slice(2),v);else if(v!=null&&v!==false)e.setAttribute(a,v===true?'':v)});(k||[]).forEach(c=>c&&e.append(c));return e};
   const okEmail=v=>/^\S+@\S+\.\S+$/.test(v);
-  const nice=m=>/invalid login|invalid credentials/i.test(m)?'Email or password is wrong. First time here, or forgot it? Use the button to get a link by email.'
-    :/rate|seconds|too many/i.test(m)?'Too many tries just now. Wait a minute and try again.'
-    :/same|different from the old/i.test(m)?'That is already your password. Choose a new one.'
-    :/weak|at least|characters|pwned|leaked/i.test(m)?'Choose a longer, harder-to-guess password.'
-    :/not confirmed/i.test(m)?'Open the invitation email first to confirm your account.':'Something went wrong. Try again.';
   const hasPw=()=>!!(session&&(session.user.user_metadata||{}).has_password);
-  function pwForm(b){
-    const p1=E('input',{type:'password',placeholder:'New password (8+ characters)',autocomplete:'new-password','aria-label':'New password',minlength:'8'});
-    const p2=E('input',{type:'password',placeholder:'Type it again',autocomplete:'new-password','aria-label':'Repeat new password'});
-    const save=async()=>{if(p1.value.length<8){msg='Use at least 8 characters.';bar();return}if(p1.value!==p2.value){msg='The two passwords do not match.';bar();return}
-      busy=true;msg='Saving…';bar();const {error}=await sb.auth.updateUser({password:p1.value,data:{has_password:true}});busy=false;
-      if(error)msg=nice(error.message);else{pwMode=null;msg='Password saved. Next time, sign in with your email and this password.'}bar()};
-    p2.addEventListener('keydown',e=>{if(e.key==='Enter')save()});
-    const title=pwMode==='invite'?'Welcome! Set a password to finish joining':pwMode==='reset'?'Set a new password':hasPw()?'Change your password':'Set a password';
-    b.append(E('strong',{class:'authtitle',text:title}),E('span',{class:'authwho',text:session.user.email}),E('span',{class:'break'}),p1,p2,
-      E('button',{class:'btn pri',text:'Save password',disabled:busy,onclick:save}),pwMode==='set'&&E('button',{class:'btn',text:'Cancel',onclick:()=>{pwMode=null;msg='';bar()}}));
-    if(focusPw){focusPw=false;setTimeout(()=>p1.focus())}}
-  function bar(){const b=document.getElementById('authbar');if(!b)return;b.textContent='';
-    if(session&&pwMode)pwForm(b);
-    else if(session){b.append(E('span',{class:'authwho',text:'Signed in as '+session.user.email}),
-        E('button',{class:'btn',text:hasPw()?'Change password':'Set password',onclick:()=>{pwMode='set';msg='';focusPw=true;bar()}}),
-        E('button',{class:'btn',text:'Sign out',onclick:async()=>{await sb.auth.signOut();location.reload()}}));
-      if(!msg&&!hasPw())b.append(E('p',{class:'authmsg',text:'Set a password so you can sign in on other devices without an email link.'}))}
-    else{
-      const em=E('input',{type:'email',placeholder:'Your work email',autocomplete:'username','aria-label':'Email'});em.value=lastEmail;
-      const pw=E('input',{type:'password',placeholder:'Password',autocomplete:'current-password','aria-label':'Password'});
-      const signIn=async()=>{const v=em.value.trim();lastEmail=v;if(!okEmail(v)){msg='Enter your email address.';bar();return}if(!pw.value){msg='Enter your password.';bar();return}
-        busy=true;msg='Signing in…';bar();const {error}=await sb.auth.signInWithPassword({email:v,password:pw.value});busy=false;msg=error?nice(error.message):'';bar()};
-      const link=async()=>{const v=em.value.trim();lastEmail=v;if(!okEmail(v)){msg='Enter your email address first.';bar();return}
-        busy=true;msg='Sending…';bar();const {error}=await sb.auth.resetPasswordForEmail(v,{redirectTo:location.origin+location.pathname});busy=false;
-        msg=error?nice(error.message):'If that email is on the team, a link to set your password is on its way. Open it in this browser.';bar()};
-      [em,pw].forEach(x=>x.addEventListener('keydown',e=>{if(e.key==='Enter')signIn()}));
-      b.append(E('strong',{text:'Team sign-in'}),em,pw,E('button',{class:'btn pri',text:'Sign in',disabled:busy,onclick:signIn}),
-        E('button',{class:'btn',text:'First time or forgot password?',disabled:busy,onclick:link}))}
-    if(msg)b.append(E('p',{class:'authmsg',text:msg}))}
+  function errText(e,ctx){const c=(e&&e.code)||'', m=(e&&e.message)||'', st=e&&e.status;
+    if(c==='invalid_credentials'||/invalid login/i.test(m))return 'That email and password don’t match. New to the team? Use “First time here?” below.';
+    if(c==='over_email_send_rate_limit'||(ctx==='email'&&(st===429||/rate|seconds/i.test(m))))return 'No more emails can be sent right now: the free email service only allows a few per hour. Try again later, or ask the page owner to resend your invite.';
+    if(c==='over_request_rate_limit'||st===429||/rate|too many/i.test(m))return 'Too many attempts. Wait a minute, then try again.';
+    if(c==='same_password'||/different from the old/i.test(m))return 'That’s already your password. Choose a different one.';
+    if(c==='weak_password'||/weak|pwned|leaked/i.test(m))return 'That password is too easy to guess. Try a longer one.';
+    if(c==='email_not_confirmed')return 'Open your invitation email first to activate your account.';
+    return 'Something went wrong. Check your connection and try again.'}
+  const go=v=>{view=v;note=null;focusFirst=true;render()};
+  const say=(t,bad)=>{note={t,bad:!!bad};render()};
+  function pwField(ac,ph){const i=E('input',{type:'password',autocomplete:ac,placeholder:ph||'',required:true});
+    const t=E('button',{type:'button',class:'eye',text:'Show','aria-label':'Show password',onclick:()=>{const show=i.type==='password';i.type=show?'text':'password';t.textContent=show?'Hide':'Show';t.setAttribute('aria-label',show?'Hide password':'Show password')}});
+    return [i,E('span',{class:'pwwrap'},[i,t])]}
+  const lab=(text,ctl,side)=>E('label',{class:'af'},[E('span',{class:'lblrow'},[E('span',{class:'lbl',text}),side]),ctl]);
+  async function sendLink(v){if(Date.now()<coolUntil)return;busy=true;render();
+    const {error}=await sb.auth.resetPasswordForEmail(v,{redirectTo:location.origin+location.pathname});busy=false;
+    if(error){say(errText(error,'email'),true);return}
+    email=v;coolUntil=Date.now()+60000;clearInterval(coolT);coolT=setInterval(()=>{if(Date.now()>=coolUntil)clearInterval(coolT);if(view==='sent')render()},1000);go('sent')}
+  function card(title,sub,body,foot){const c=E('div',{class:'acard'},[E('h2',{text:title}),sub&&E('p',{class:'sub',text:sub}),note&&E('p',{class:'anote'+(note.bad?' bad':''),role:note.bad?'alert':'status',text:note.t}),body,foot&&E('div',{class:'afoot'},foot)]);return c}
+  function form(kids,onsub){const f=E('form',{novalidate:true},kids);f.addEventListener('submit',e=>{e.preventDefault();if(!busy)onsub()});return f}
+  function render(){const b=document.getElementById('authbar');if(!b)return;b.textContent='';let first=null;
+    if(session&&['invite','reset','change'].includes(view)){
+      const [p1,w1]=pwField('new-password','At least 8 characters'), [p2,w2]=pwField('new-password','Type it again'); first=p1;
+      const save=async()=>{if(p1.value.length<8)return say('Use at least 8 characters.',true);if(p1.value!==p2.value)return say('The two passwords don’t match.',true);
+        busy=true;render();const {error}=await sb.auth.updateUser({password:p1.value,data:{has_password:true}});busy=false;
+        if(error)return say(errText(error),true);view=null;note={t:'Password saved. Next time, sign in with your email and this password.'};render()};
+      const T={invite:['Welcome to the team','Choose a password for '+session.user.email+'. You’ll use it to sign in from now on.'],reset:['Choose a new password','For '+session.user.email+'.'],change:[hasPw()?'Change password':'Set a password','For '+session.user.email+'.']}[view];
+      b.append(card(T[0],T[1],form([lab('New password',w1),lab('Confirm password',w2),E('button',{type:'submit',class:'btn pri wide',text:busy?'Saving…':'Save password',disabled:busy})],save),
+        view==='change'?[E('button',{type:'button',class:'linkbtn',text:'Cancel',onclick:()=>{view=null;note=null;render()}})]:null))}
+    else if(session){const row=E('div',{class:'abar'},[E('span',{class:'who'},[E('span',{class:'lbl',text:'Signed in '}),document.createTextNode(session.user.email)]),
+        E('button',{type:'button',class:'btn',text:hasPw()?'Change password':'Set password',onclick:()=>go('change')}),
+        E('button',{type:'button',class:'btn',text:'Sign out',onclick:async()=>{await sb.auth.signOut();location.reload()}})]);
+      b.append(row);if(note)b.append(E('p',{class:'anote slim'+(note.bad?' bad':''),text:note.t}));else if(!hasPw())b.append(E('p',{class:'anote slim',text:'Set a password so you can sign in on other devices without an email link.'}))}
+    else if(view==='forgot'||view==='first'){
+      const em=E('input',{type:'email',autocomplete:'email',placeholder:'you@company.com',required:true});em.value=email;first=em;
+      const submit=()=>{const v=em.value.trim();email=v;if(!okEmail(v))return say('Enter the email address your invite was sent to.',true);sendLink(v)};
+      const f=view==='forgot'?['Reset your password','Enter your email and we’ll send you a link to choose a new password.','Send reset link']
+        :['Set up your account','The calendar is invite-only. Open the invitation email and click the link to choose your password. Link expired or email lost? Enter your email for a new setup link.','Send setup link'];
+      b.append(card(f[0],f[1],form([lab('Email',em),E('button',{type:'submit',class:'btn pri wide',text:busy?'Sending…':f[2],disabled:busy})],submit),
+        [E('button',{type:'button',class:'linkbtn',text:'Back to sign in',onclick:()=>go('signin')})]))}
+    else if(view==='sent'){const left=Math.max(0,Math.ceil((coolUntil-Date.now())/1000));
+      b.append(card('Check your email','If '+email+' is on the team, a link is on its way. Open it in this browser to choose your password. It can take a minute, so check spam too.',
+        E('button',{type:'button',class:'btn wide',text:left?'Resend in '+left+'s':(busy?'Sending…':'Resend link'),disabled:!!left||busy,onclick:()=>sendLink(email)}),
+        [E('button',{type:'button',class:'linkbtn',text:'Back to sign in',onclick:()=>go('signin')})]))}
+    else{view='signin';
+      const em=E('input',{type:'email',autocomplete:'username',placeholder:'you@company.com',required:true});em.value=email;
+      const [pw,pww]=pwField('current-password',''); first=email?pw:em;
+      const signIn=async()=>{const v=em.value.trim();email=v;if(!okEmail(v))return say('Enter your email address.',true);if(!pw.value)return say('Enter your password.',true);
+        busy=true;note=null;render();const {error}=await sb.auth.signInWithPassword({email:v,password:pw.value});busy=false;if(error)say(errText(error),true);else render()};
+      b.append(card('Team sign-in','For the Round Social team. Use the email your invite was sent to.',
+        form([lab('Email',em),lab('Password',pww,E('button',{type:'button',class:'linkbtn small',text:'Forgot password?',onclick:()=>{email=em.value.trim();go('forgot')}})),
+          E('button',{type:'submit',class:'btn pri wide',text:busy?'Signing in…':'Sign in',disabled:busy})],signIn),
+        [E('span',{text:'First time here?'}),E('button',{type:'button',class:'linkbtn',text:'Set up your account',onclick:()=>{email=em.value.trim();go('first')}})]))}
+    if(first&&focusFirst&&!busy&&view!=='signin'){focusFirst=false;setTimeout(()=>first.focus({preventScroll:false}))}}
+  const bar=render;
   let checked='';
-  sb.auth.onAuthStateChange((ev,s)=>{session=s;window.__signedIn=!!s;if(ev==='PASSWORD_RECOVERY')pwMode='reset';if(s&&pwMode&&pwMode!=='set')focusPw=true;
-    setTimeout(bar);
+  sb.auth.onAuthStateChange((ev,s)=>{session=s;window.__signedIn=!!s;if(ev==='PASSWORD_RECOVERY')view='reset';
+    if(s&&!['invite','reset','change'].includes(view))view=null;if(!s&&!['signin','forgot','first','sent'].includes(view))view='signin';
+    setTimeout(render);
     if(s&&checked!==s.user.id){checked=s.user.id;const uid=s.user.id;
       setTimeout(async()=>{const {data,error}=await sb.rpc('cal_is_member',{uid});
-        if(!error&&data===false){await sb.auth.signOut();session=null;window.__signedIn=false;pwMode=null;msg='This account was not invited to the team, so it cannot open the plan. Ask the page owner for an invite.';bar();return}
+        if(!error&&data===false){await sb.auth.signOut();session=null;window.__signedIn=false;view='signin';note={t:'This account was not invited to the team, so it can’t open the plan. Ask the page owner for an invite.',bad:true};render();return}
         if(!started){started=true;readyRes()}})}});
   document.addEventListener('DOMContentLoaded',bar);
 })();
 </script>
 <style>
-#authbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 16px;padding:12px 14px;background:var(--chip);border:2px solid var(--ink);border-radius:18px;font:500 14px var(--ui)}
-#authbar input{font:500 14px var(--ui);padding:9px 12px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--fg);min-width:0;flex:1 1 200px}
-#authbar .authwho{flex:1 1 auto;font-weight:700}
-#authbar .authtitle{font-size:15px}
-#authbar .break{flex-basis:100%;height:0}
-#authbar .authmsg{flex-basis:100%;margin:0;font-size:13px}
+#authbar{margin:0 0 22px}
+#authbar .acard{max-width:440px;margin:0 auto;background:var(--panel);color:var(--fg);border:2px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);padding:26px 24px 22px}
+#authbar h2{font:900 24px/1.05 var(--ui);letter-spacing:-.02em;text-transform:uppercase;margin:0 0 8px}
+#authbar .sub{margin:0 0 18px;color:var(--muted);font-size:14px;line-height:1.5}
+#authbar .af{display:flex;flex-direction:column;gap:6px;margin:0 0 14px}
+#authbar .lblrow{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+#authbar .lbl{font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--fg)}
+#authbar input{font:500 15px var(--ui);width:100%;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;background:var(--bg);color:var(--fg);-webkit-text-fill-color:var(--fg)}
+#authbar input::placeholder{color:var(--muted);-webkit-text-fill-color:var(--muted)}
+#authbar input:-webkit-autofill{-webkit-box-shadow:0 0 0 40px var(--bg) inset;-webkit-text-fill-color:var(--fg);caret-color:var(--fg)}
+#authbar input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#authbar .pwwrap{position:relative;display:block}
+#authbar .pwwrap input{padding-right:70px}
+#authbar .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;padding:8px 10px;font:700 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--fg);cursor:pointer;box-shadow:none}
+#authbar .btn.wide{display:flex;width:100%;justify-content:center;padding:12px 16px;margin-top:4px}
+#authbar .linkbtn{background:none;border:0;padding:0;box-shadow:none;font:600 14px var(--ui);color:var(--fg);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-transform:none;letter-spacing:0}
+#authbar .linkbtn.small{font-size:13px}
+#authbar .afoot{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-size:14px;color:var(--muted)}
+#authbar .anote{margin:0 0 16px;padding:10px 12px;border-radius:12px;font-size:14px;line-height:1.45;background:var(--chip);color:var(--fg);border:2px solid var(--ink)}
+#authbar .anote.bad{border-color:var(--bad)}
+#authbar .anote.slim{margin:10px 0 0}
+#authbar .abar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 14px;background:var(--chip);border:2px solid var(--ink);border-radius:18px}
+#authbar .abar .who{flex:1 1 220px;font-weight:700;min-width:0;overflow-wrap:anywhere}
+#authbar .abar .lbl{margin-right:6px}
+@media (max-width:480px){#authbar .acard{padding:22px 16px 18px;box-shadow:4px 4px 0 var(--ink)}}
 </style>
