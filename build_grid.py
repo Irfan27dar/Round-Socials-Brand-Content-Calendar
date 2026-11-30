@@ -63,8 +63,12 @@ for handle, name, niche, prefix, folder, pal in H:
             t = wb[st]
             th = [c.value for c in t[1]]
             for r in range(2, t.max_row + 1):
-                stories.append({"iso": t.cell(r, th.index("Date") + 1).value, "t": t.cell(r, th.index("Type") + 1).value,
-                                "w": t.cell(r, th.index("What it is") + 1).value})
+                st_ = {"iso": t.cell(r, th.index("Date") + 1).value, "t": t.cell(r, th.index("Type") + 1).value,
+                       "w": t.cell(r, th.index("What it is") + 1).value}
+                simg = f"{folder if key == FIRST_MONTH else folder + '-' + key}-stories/{r - 1:02d}.jpg"
+                if os.path.exists("grids/" + simg):
+                    st_["img"] = simg
+                stories.append(st_)
         label = dt.date.fromisoformat(key + "-01").strftime("%B %Y")
         months.setdefault(key, {"key": key, "label": label, "brands": []})["brands"].append(
             {"handle": handle, "name": name, "niche": niche, "pal": pal, "posts": posts, "stories": stories})

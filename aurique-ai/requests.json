@@ -1,0 +1,790 @@
+[
+ {
+  "index": 1,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "4:5",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "Both Aurique jars, the teal day cream and the black night cream, standing on warm sandstone in soft late-afternoon winter sun, a single diagonal light sweep, long soft shadows, deep teal background falling into shadow. Leave calm, clean negative space in the top third of the frame for headline text. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "d8835ac4-6b49-411b-97b8-0cab32131d27"
+    }
+   ]
+  }
+ },
+ {
+  "index": 2,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "4:5",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "Extreme macro of a fingertip lifting a soft swirl of rich white cream from the open teal Aurique jar, creamy texture glistening, warm light, the jar slightly out of focus behind. Leave calm, clean negative space in the bottom third of the frame for headline text. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "1d450d5d-6db3-465f-9d43-e1c3aceda44a"
+    }
+   ]
+  }
+ },
+ {
+  "index": 3,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "4:5",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "Overhead flat lay on a warm off-white linen surface split by light: the teal Aurique day cream on the bright morning side with a soft sunbeam, the black Aurique night cream on the dusky side beside a folded towel. Leave calm, clean negative space in the top third of the frame for headline text. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "d8835ac4-6b49-411b-97b8-0cab32131d27"
+    }
+   ]
+  }
+ },
+ {
+  "index": 5,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "4:5",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "The teal Aurique Hydra Glow jar on a pale stone plinth surrounded by clear water droplets and a soft splash, fresh dewy mood, cool morning light. Leave calm, clean negative space in the bottom third of the frame for headline text. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "1d450d5d-6db3-465f-9d43-e1c3aceda44a"
+    }
+   ]
+  }
+ },
+ {
+  "index": 6,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "4:5",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "A woman in her late twenties with clear glowing skin in a bright minimal Dubai apartment bathroom at sunrise, applying a little cream to her cheek, the teal Aurique jar held in her other hand near her face, city light through the window. Leave calm, clean negative space in the bottom third of the frame for headline text. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "1d450d5d-6db3-465f-9d43-e1c3aceda44a"
+    }
+   ]
+  }
+ },
+ {
+  "index": 7,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "4:5",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "The teal Aurique jar on a bedside table next to a sleek wall air-conditioning vent and sheer curtains, cool blue morning light, a glass of water, calm hotel-like bedroom. Leave calm, clean negative space in the top third of the frame for headline text. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "1d450d5d-6db3-465f-9d43-e1c3aceda44a"
+    }
+   ]
+  }
+ },
+ {
+  "index": 8,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "4:5",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "A woman at a softly lit vanity blending foundation over freshly moisturised skin, flawless natural finish, the teal Aurique jar open on the vanity top in focus, makeup brushes beside it. Leave calm, clean negative space in the bottom third of the frame for headline text. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "1d450d5d-6db3-465f-9d43-e1c3aceda44a"
+    }
+   ]
+  }
+ },
+ {
+  "index": 9,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "4:5",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "The teal Aurique jar resting on folds of soft cream silk, gentle window light, lots of empty space around it, quiet and elegant. Leave calm, clean negative space in the top half of the frame for headline text. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "1d450d5d-6db3-465f-9d43-e1c3aceda44a"
+    }
+   ]
+  }
+ },
+ {
+  "index": 10,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "4:5",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "The black Aurique Rejuvenate+ night cream jar on a marble bedside table beside a warm lamp and a cream robe, evening golden lamplight, soft bokeh of a calm bedroom at night. Leave calm, clean negative space in the bottom third of the frame for headline text. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "7430da13-9a44-4f61-8a89-cc012495ee28"
+    }
+   ]
+  }
+ },
+ {
+  "index": 11,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "4:5",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "Elegant overhead ingredient flat lay around the teal Aurique jar: a halved citrus fruit for vitamin C, clear serum droplets, a glass dropper, white ceramic dish, on warm off-white stone. Leave calm, clean negative space in the top third of the frame for headline text. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "1d450d5d-6db3-465f-9d43-e1c3aceda44a"
+    }
+   ]
+  }
+ },
+ {
+  "index": 12,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "4:5",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "A woman in modest elegant evening wear with a soft headscarf in warm golden-hour light on a Dubai terrace, holding the teal Aurique jar near her face, serene smile, creek and skyline softly blurred behind. Leave calm, clean negative space in the bottom third of the frame for headline text. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "1d450d5d-6db3-465f-9d43-e1c3aceda44a"
+    }
+   ]
+  }
+ },
+ {
+  "index": 13,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "4:5",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "Hero shot of the black Aurique Rejuvenate+ jar on dark polished stone with a thin warm gold rim light from behind, deep teal-black background, subtle reflection, luxurious and minimal. Leave calm, clean negative space in the bottom third of the frame for headline text. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "7430da13-9a44-4f61-8a89-cc012495ee28"
+    }
+   ]
+  }
+ },
+ {
+  "index": 14,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "4:5",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "Close-up portrait of a woman with naturally glowing, healthy skin in soft daylight by a window, no makeup look, the teal Aurique jar held loosely at the lower edge of the frame. Leave calm, clean negative space in the bottom third of the frame for headline text. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "1d450d5d-6db3-465f-9d43-e1c3aceda44a"
+    }
+   ]
+  }
+ },
+ {
+  "index": 15,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "4:5",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "A woman in a flowing outfit in a lush Dubai garden at golden hour, white flowers and greenery around her, holding the teal Aurique jar, dreamy warm backlight. Leave calm, clean negative space in the bottom third of the frame for headline text. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "1d450d5d-6db3-465f-9d43-e1c3aceda44a"
+    }
+   ]
+  }
+ },
+ {
+  "index": 16,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "4:5",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "Both Aurique jars on a deep teal surface with an oval mirror reflecting soft gold light, sculptural shapes, moody and graphic. Leave calm, clean negative space in the top half of the frame for headline text. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "d8835ac4-6b49-411b-97b8-0cab32131d27"
+    }
+   ]
+  }
+ },
+ {
+  "index": 17,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "4:5",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "Macro of an index fingertip holding a single pea-sized dab of white cream above the open teal Aurique jar, soft warm light, clean background. Leave calm, clean negative space in the bottom third of the frame for headline text. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "1d450d5d-6db3-465f-9d43-e1c3aceda44a"
+    }
+   ]
+  }
+ },
+ {
+  "index": 18,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "4:5",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "The teal Aurique jar on a stylish coffee table beside an open glossy fashion magazine with blurred unreadable pages and a cup of coffee, warm Dubai daylight. Leave calm, clean negative space in the top third of the frame for headline text. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "1d450d5d-6db3-465f-9d43-e1c3aceda44a"
+    }
+   ]
+  }
+ },
+ {
+  "index": 19,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "4:5",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "Hands with neutral manicure lifting the Aurique box lid to reveal the teal jar inside on tissue paper, soft daylight, satisfying unboxing moment. Leave calm, clean negative space in the bottom third of the frame for headline text. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "a293fc4c-c207-4048-9ef5-085183176efd"
+    },
+    {
+     "role": "image_references",
+     "value": "1d450d5d-6db3-465f-9d43-e1c3aceda44a"
+    }
+   ]
+  }
+ },
+ {
+  "index": 20,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "4:5",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "Both Aurique jars on warm off-white stone with a small fresh bouquet of white flowers and a clean blank paper calendar, bright new-year morning light, optimistic mood. Leave calm, clean negative space in the top third of the frame for headline text. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "d8835ac4-6b49-411b-97b8-0cab32131d27"
+    }
+   ]
+  }
+ },
+ {
+  "index": 101,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "9:16",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "The teal Aurique jar small in the lower part of the frame on a deep teal gradient background with soft gold light at the top. Vertical Instagram story composition with clean space in the top quarter and bottom fifth for text and stickers. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "1d450d5d-6db3-465f-9d43-e1c3aceda44a"
+    }
+   ]
+  }
+ },
+ {
+  "index": 102,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "9:16",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "A woman's hand holding the teal Aurique jar up to a bathroom mirror for a casual selfie-style shot, warm morning light, authentic feel. Vertical Instagram story composition with clean space in the top quarter and bottom fifth for text and stickers. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "1d450d5d-6db3-465f-9d43-e1c3aceda44a"
+    }
+   ]
+  }
+ },
+ {
+  "index": 103,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "9:16",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "Extreme macro of a smooth swirl of rich white cream in the open teal jar, glossy highlights. Vertical Instagram story composition with clean space in the top quarter and bottom fifth for text and stickers. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "1d450d5d-6db3-465f-9d43-e1c3aceda44a"
+    }
+   ]
+  }
+ },
+ {
+  "index": 104,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "9:16",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "Bright minimal bathroom shelf at sunrise with the teal Aurique jar, a toothbrush cup and a small plant, fresh morning light. Vertical Instagram story composition with clean space in the top quarter and bottom fifth for text and stickers. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "1d450d5d-6db3-465f-9d43-e1c3aceda44a"
+    }
+   ]
+  }
+ },
+ {
+  "index": 105,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "9:16",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "The black Aurique jar on a nightstand beside a lit candle and an open book, warm evening glow. Vertical Instagram story composition with clean space in the top quarter and bottom fifth for text and stickers. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "7430da13-9a44-4f61-8a89-cc012495ee28"
+    }
+   ]
+  }
+ },
+ {
+  "index": 106,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "9:16",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "Both Aurique jars side by side on a split background, bright morning cream on the left and deep evening teal on the right, perfectly symmetrical. Vertical Instagram story composition with clean space in the top quarter and bottom fifth for text and stickers. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "d8835ac4-6b49-411b-97b8-0cab32131d27"
+    }
+   ]
+  }
+ },
+ {
+  "index": 107,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "9:16",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "Macro of glistening hyaluronic serum droplets on glass beside the teal Aurique jar, cool fresh light. Vertical Instagram story composition with clean space in the top quarter and bottom fifth for text and stickers. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "1d450d5d-6db3-465f-9d43-e1c3aceda44a"
+    }
+   ]
+  }
+ },
+ {
+  "index": 108,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "9:16",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "The black Aurique jar small in the lower part of the frame on a deep teal-black background with a warm gold glow. Vertical Instagram story composition with clean space in the top quarter and bottom fifth for text and stickers. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "7430da13-9a44-4f61-8a89-cc012495ee28"
+    }
+   ]
+  }
+ },
+ {
+  "index": 109,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "9:16",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "The teal jar on a messy-but-pretty vanity with a phone and hair clip, natural daylight, real-life feel. Vertical Instagram story composition with clean space in the top quarter and bottom fifth for text and stickers. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "1d450d5d-6db3-465f-9d43-e1c3aceda44a"
+    }
+   ]
+  }
+ },
+ {
+  "index": 110,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "9:16",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "Extreme macro of thick nourishing night cream swirled in the open black jar, warm low light. Vertical Instagram story composition with clean space in the top quarter and bottom fifth for text and stickers. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "7430da13-9a44-4f61-8a89-cc012495ee28"
+    }
+   ]
+  }
+ },
+ {
+  "index": 111,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "9:16",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "A woman in a white robe holding the teal jar by a sunny window, coffee cup nearby, morning glow. Vertical Instagram story composition with clean space in the top quarter and bottom fifth for text and stickers. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "1d450d5d-6db3-465f-9d43-e1c3aceda44a"
+    }
+   ]
+  }
+ },
+ {
+  "index": 112,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "9:16",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "A woman in a silk robe applying night cream in warm lamplight, the black jar on the vanity. Vertical Instagram story composition with clean space in the top quarter and bottom fifth for text and stickers. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "7430da13-9a44-4f61-8a89-cc012495ee28"
+    }
+   ]
+  }
+ },
+ {
+  "index": 113,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "9:16",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "The teal day cream and black night cream jars facing each other on a mirrored surface, half warm sunlight, half cool moonlight. Vertical Instagram story composition with clean space in the top quarter and bottom fifth for text and stickers. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "d8835ac4-6b49-411b-97b8-0cab32131d27"
+    }
+   ]
+  }
+ },
+ {
+  "index": 114,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "9:16",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "A sliced orange and a single droplet beside the teal Aurique jar, bright vitamin-C mood. Vertical Instagram story composition with clean space in the top quarter and bottom fifth for text and stickers. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "1d450d5d-6db3-465f-9d43-e1c3aceda44a"
+    }
+   ]
+  }
+ },
+ {
+  "index": 115,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "9:16",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "Both jars small at the bottom of the frame on a smooth warm cream backdrop with a soft spotlight. Vertical Instagram story composition with clean space in the top quarter and bottom fifth for text and stickers. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "d8835ac4-6b49-411b-97b8-0cab32131d27"
+    }
+   ]
+  }
+ },
+ {
+  "index": 116,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "9:16",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "A hand holding the black Aurique jar next to a cosy bed with knitted throw, evening light, candid. Vertical Instagram story composition with clean space in the top quarter and bottom fifth for text and stickers. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "7430da13-9a44-4f61-8a89-cc012495ee28"
+    }
+   ]
+  }
+ },
+ {
+  "index": 117,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "9:16",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "A spatula lifting a perfect peak of white cream from the teal jar, macro, soft light. Vertical Instagram story composition with clean space in the top quarter and bottom fifth for text and stickers. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "1d450d5d-6db3-465f-9d43-e1c3aceda44a"
+    }
+   ]
+  }
+ },
+ {
+  "index": 118,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "9:16",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "The teal jar beside a cup of Arabic coffee and dates on a sunny balcony table, Dubai morning. Vertical Instagram story composition with clean space in the top quarter and bottom fifth for text and stickers. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "1d450d5d-6db3-465f-9d43-e1c3aceda44a"
+    }
+   ]
+  }
+ },
+ {
+  "index": 119,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "9:16",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "The black jar on a marble bath ledge with candles and a folded towel, calm night mood. Vertical Instagram story composition with clean space in the top quarter and bottom fifth for text and stickers. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "7430da13-9a44-4f61-8a89-cc012495ee28"
+    }
+   ]
+  }
+ },
+ {
+  "index": 120,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "9:16",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "Both jars on two stacked stone blocks of different heights, soft studio light, playful and graphic. Vertical Instagram story composition with clean space in the top quarter and bottom fifth for text and stickers. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "d8835ac4-6b49-411b-97b8-0cab32131d27"
+    }
+   ]
+  }
+ },
+ {
+  "index": 121,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "9:16",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "Soft ceramide-like cream textures in small white dishes beside the teal jar, clean lab-luxury feel. Vertical Instagram story composition with clean space in the top quarter and bottom fifth for text and stickers. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "1d450d5d-6db3-465f-9d43-e1c3aceda44a"
+    }
+   ]
+  }
+ },
+ {
+  "index": 122,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "9:16",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "The teal jar in the lower corner on a sage-to-teal gradient, airy and calm. Vertical Instagram story composition with clean space in the top quarter and bottom fifth for text and stickers. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "1d450d5d-6db3-465f-9d43-e1c3aceda44a"
+    }
+   ]
+  }
+ },
+ {
+  "index": 123,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "9:16",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "The teal jar in a gym bag with a towel and water bottle, bright daylight, everyday routine. Vertical Instagram story composition with clean space in the top quarter and bottom fifth for text and stickers. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "1d450d5d-6db3-465f-9d43-e1c3aceda44a"
+    }
+   ]
+  }
+ },
+ {
+  "index": 124,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "9:16",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "Cream smoothed across the back of a hand in a soft streak, macro, the teal jar blurred behind. Vertical Instagram story composition with clean space in the top quarter and bottom fifth for text and stickers. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "1d450d5d-6db3-465f-9d43-e1c3aceda44a"
+    }
+   ]
+  }
+ },
+ {
+  "index": 125,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "9:16",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "Hands applying cream to the face, soft morning window light, the teal jar on the sink. Vertical Instagram story composition with clean space in the top quarter and bottom fifth for text and stickers. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "1d450d5d-6db3-465f-9d43-e1c3aceda44a"
+    }
+   ]
+  }
+ },
+ {
+  "index": 126,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "9:16",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "The black jar on a bed with soft linen and a silk sleep mask, dim cosy light. Vertical Instagram story composition with clean space in the top quarter and bottom fifth for text and stickers. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "7430da13-9a44-4f61-8a89-cc012495ee28"
+    }
+   ]
+  }
+ },
+ {
+  "index": 127,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "9:16",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "Both jars on a sandy-beige surface with a long soft shadow between them, minimal and calm. Vertical Instagram story composition with clean space in the top quarter and bottom fifth for text and stickers. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "d8835ac4-6b49-411b-97b8-0cab32131d27"
+    }
+   ]
+  }
+ },
+ {
+  "index": 128,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "9:16",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "Green tea leaves and a small glass of water beside the teal jar on pale stone. Vertical Instagram story composition with clean space in the top quarter and bottom fifth for text and stickers. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "1d450d5d-6db3-465f-9d43-e1c3aceda44a"
+    }
+   ]
+  }
+ },
+ {
+  "index": 129,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "9:16",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "The black jar at the bottom on soft charcoal velvet with a thin gold light line. Vertical Instagram story composition with clean space in the top quarter and bottom fifth for text and stickers. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "7430da13-9a44-4f61-8a89-cc012495ee28"
+    }
+   ]
+  }
+ },
+ {
+  "index": 130,
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "9:16",
+   "quality": "high",
+   "resolution": "2k",
+   "prompt": "A woman's hand holding the teal Aurique jar up to a bathroom mirror for a casual selfie-style shot, warm morning light, authentic feel. Vertical Instagram story composition with clean space in the top quarter and bottom fifth for text and stickers. Use the exact Aurique jar(s) from the reference image(s): keep the shape, the frosted white pump cap, the label colour and the label artwork exactly as shown, never redraw, restyle or invent label text. No added text, captions, logos or watermarks anywhere else. Photorealistic premium editorial skincare photography, rich natural colour, soft cinematic light, shallow depth of field, clean and uncluttered, Dubai-luxury mood with deep teal and warm gold accents.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "1d450d5d-6db3-465f-9d43-e1c3aceda44a"
+    }
+   ]
+  }
+ }
+]
