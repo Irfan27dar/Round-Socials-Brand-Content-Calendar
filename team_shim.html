@@ -1,0 +1,64 @@
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+/* Team (Vercel) build: gives the page the same saving interface it uses inside Claude, backed by Supabase. */
+(function(){
+  const CFG=/*SBCFG*/;
+  const sb=supabase.createClient(CFG.url,CFG.key);
+  window.BLOB=CFG.url+'/storage/v1/object/public/calendar/';
+  let session=null, started=false, readyRes; const ready=new Promise(r=>readyRes=r);
+  const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  const T={posts:'cal_posts',edits:'cal_edits',comments:'cal_comments'};
+  function err(e){const x=new Error((e&&e.message)||'error');x.code=(e&&(e.code==='42501'||/row-level|permission/i.test(e.message||'')))?'invalid_argument':'unavailable';return x}
+  const snap=rows=>({docs:rows.map(([id,d])=>({id,data:()=>d})),metadata:{fromCache:false}});
+  async function fetchAll(name){
+    if(name==='comments'){const {data,error}=await sb.from('cal_comments').select('id,post,author,text,created_at').order('created_at').limit(1000);if(error)throw err(error);
+      return data.map(r=>[r.id,{post:r.post,by:r.author,text:r.text,at:r.created_at}])}
+    const {data,error}=await sb.from(T[name]).select('key,data');if(error)throw err(error);return data.map(r=>[r.key,r.data])}
+  function docOf(name,id){return{
+    async set(data){const {error}=await sb.from(T[name]).upsert({key:id,data,updated_at:new Date().toISOString()});if(error)throw err(error)},
+    async delete(){const {error}=await sb.from(T[name]).delete().eq(name==='comments'?'id':'key',id);if(error)throw err(error)}}}
+  function coll(name){const c={orderBy:()=>c,limit:()=>c,doc:id=>docOf(name,id),
+    async add(o){const {error}=await sb.from('cal_comments').insert({post:o.post,text:o.text,author:session.user.id});if(error)throw err(error)},
+    onSnapshot(cb,fail){let t=null;const run=()=>fetchAll(name).then(d=>cb(snap(d))).catch(e=>fail&&fail(e));run();
+      sb.channel('cal-'+name).on('postgres_changes',{event:'*',schema:'public',table:T[name]},()=>{clearTimeout(t);t=setTimeout(run,200)}).subscribe();
+      document.addEventListener('visibilitychange',()=>{if(!document.hidden)run()});return()=>{}}};return c}
+  const db={collection:coll,doc:p=>{const i=p.indexOf('/');return docOf(p.slice(0,i),p.slice(i+1))}};
+  const names={};
+  async function profiles(ids){const need=ids.filter(i=>UUID.test(i)&&!(i in names));
+    if(need.length){need.forEach(i=>names[i]=null);const {data}=await sb.from('cal_profiles').select('id,name').in('id',need);(data||[]).forEach(p=>names[p.id]={name:p.name})}
+    const o={};ids.forEach(i=>{if(names[i])o[i]=names[i]});return o}
+  const user={profiles,
+    async me(){const id=session.user.id,p=await profiles([id]);return{id,name:(p[id]&&p[id].name)||session.user.email}},
+    async can(){return true},
+    async search(q){let r=sb.from('cal_profiles').select('id,name').order('name').limit(8);q=(q||'').trim().replace(/[%_,()]/g,'');if(q)r=r.ilike('name','%'+q+'%');
+      const {data}=await r;(data||[]).forEach(p=>names[p.id]={name:p.name});return(data||[]).map(p=>({id:p.id,name:p.name}))}};
+  const assets={async upload(file){const id=crypto.randomUUID();const {error}=await sb.storage.from('calendar').upload(id,file,{contentType:file.type,upsert:false});
+    if(error){const x=new Error(error.message);x.code=/size|large|exceed/i.test(error.message)?'quota_exceeded':/mime|type/i.test(error.message)?'unsupported_type':'unavailable';throw x}return{id}}};
+  window.claude={use:async n=>{await ready;return n==='db'?db:n==='user'?user:n==='assets'?assets:null}};
+
+  /* sign-in bar */
+  let sent='', msg='', busy=false;
+  const E=(t,p,k)=>{const e=document.createElement(t);Object.entries(p||{}).forEach(([a,v])=>{if(a==='text')e.textContent=v;else if(a.startsWith('on'))e.addEventListener(a.slice(2),v);else if(v!=null&&v!==false)e.setAttribute(a,v===true?'':v)});(k||[]).forEach(c=>c&&e.append(c));return e};
+  function bar(){const b=document.getElementById('authbar');if(!b)return;b.textContent='';
+    if(session){b.append(E('span',{class:'authwho',text:'Signed in as '+session.user.email}),E('button',{class:'btn',text:'Sign out',onclick:async()=>{await sb.auth.signOut();location.reload()}}));return}
+    const em=E('input',{type:'email',placeholder:'Your work email',autocomplete:'email','aria-label':'Email'});em.value=sent;
+    const go=async()=>{const v=em.value.trim();if(!/^\S+@\S+\.\S+$/.test(v)){msg='Enter your email address.';bar();return}busy=true;msg='Sending…';bar();
+      const {error}=await sb.auth.signInWithOtp({email:v,options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname}});busy=false;
+      if(error)msg=/signup|not allowed|not found/i.test(error.message)?'That email is not on the team list yet. Ask the page owner to invite you.':/rate|seconds/i.test(error.message)?'Too many emails just now. Wait a minute and try again.':'Could not send the email. Try again.';
+      else{sent=v;msg='Check your inbox and open the sign-in link (or type the code from the email below).'}bar()};
+    b.append(E('strong',{text:'Team sign-in'}),em,E('button',{class:'btn pri',text:'Email me a sign-in link',disabled:busy,onclick:go}));
+    if(sent){const code=E('input',{type:'text',inputmode:'numeric',placeholder:'Code from the email','aria-label':'Code',maxlength:'10'});
+      b.append(code,E('button',{class:'btn',text:'Sign in with code',onclick:async()=>{const {error}=await sb.auth.verifyOtp({email:sent,token:code.value.trim(),type:'email'});if(error){msg='That code did not work. Check it, or use the link.';bar()}}}))}
+    if(msg)b.append(E('p',{class:'authmsg',text:msg}));
+    em.addEventListener('keydown',e=>{if(e.key==='Enter')go()})}
+  sb.auth.onAuthStateChange((ev,s)=>{session=s;window.__signedIn=!!s;setTimeout(bar);if(s&&!started){started=true;readyRes()}
+});
+  document.addEventListener('DOMContentLoaded',bar);
+})();
+</script>
+<style>
+#authbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 16px;padding:12px 14px;background:var(--chip);border:2px solid var(--ink);border-radius:18px;font:500 14px var(--ui)}
+#authbar input{font:500 14px var(--ui);padding:9px 12px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--fg);min-width:0;flex:1 1 200px}
+#authbar .authwho{flex:1 1 auto;font-weight:700}
+#authbar .authmsg{flex-basis:100%;margin:0;font-size:13px}
+</style>

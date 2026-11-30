@@ -86,4 +86,12 @@ open("grids/content-grids.html", "w").write(page)
 note = '<p class="viewonly" style="margin:0 0 16px;font:700 12px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--fg);background:var(--chip);border:2px solid var(--ink);border-radius:999px;padding:8px 14px;display:inline-block">View only. To edit, comment or change status, open the <a href="https://claude.ai/artifact/XbTBMyXWMMZbrC9PeBaeob" style="color:inherit">team page in Claude</a>.</p>'
 static_page = page.replace('<p class="lede" id="lede"></p>', note + '<p class="lede" id="lede"></p>', 1)
 open("grids/index.html", "w").write('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>' + static_page + "</body></html>")
+# Team build for Vercel: same page, saving through Supabase with team sign-in (team_shim.html).
+cfg = json.load(open("supabase/config.json")) if os.path.exists("supabase/config.json") else {"url": "https://YOUR-PROJECT.supabase.co", "key": "YOUR-PUBLISHABLE-KEY"}
+shim = open("team_shim.html").read().replace("/*SBCFG*/", json.dumps(cfg))
+team = page.replace("'/_blob/'+e.img", "window.BLOB+e.img").replace(
+    "text:'Loading status and comments…'", "text:window.__signedIn?'Loading status and comments…':'Sign in at the top of the page to see status, owners and comments.'").replace(
+    '<p class="lede" id="lede"></p>', '<div id="authbar"></div><p class="lede" id="lede"></p>', 1)
+assert team.count("window.BLOB+e.img") == 2 and "authbar" in team
+open("grids/team.html", "w").write('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Round Social content plan</title><link rel="icon" href="brand/round-logo.png"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>' + shim + team + "</body></html>")
 print([(m["label"], len(m["brands"]), sum(len(b["posts"]) for b in m["brands"]), sum(len(b["stories"]) for b in m["brands"])) for m in out])
