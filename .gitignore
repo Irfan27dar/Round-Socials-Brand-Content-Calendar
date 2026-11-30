@@ -16,3 +16,4 @@ founder_sheet.jpg
 .DS_Store
 __pycache__/
 !grids/brand/*.png
+site/

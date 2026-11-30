@@ -1,8 +1,8 @@
 {
   "framework": null,
-  "buildCommand": "",
   "installCommand": "",
-  "outputDirectory": "grids",
-  "rewrites": [{ "source": "/", "destination": "/team.html" }],
+  "buildCommand": "rm -rf site && mkdir site && cp -R grids/. site/ && cp grids/team.html site/index.html && rm site/content-grids.html",
+  "outputDirectory": "site",
+  "cleanUrls": true,
   "headers": [{ "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }]
 }
