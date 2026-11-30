@@ -91,6 +91,10 @@ svg.ic{width:13px;height:13px;flex:none}
 .thread .who{font:600 12px var(--ui);display:flex;gap:8px;justify-content:space-between;align-items:center;color:var(--muted)}
 .thread p{margin:3px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .thread .del{font:500 11.5px var(--ui);background:none;border:0;color:var(--muted);cursor:pointer;text-decoration:underline;padding:0}
+.editform{display:grid;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px}
+.editform .fld input,.editform .fld textarea,.editform .fld select{width:100%;background:var(--panel)}
+.editform .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.btn.danger{color:var(--bad);border-color:var(--bad)}
 /* calendar */
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .dow{background:var(--bg);font:600 11px var(--ui);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:8px 10px}
@@ -155,7 +159,7 @@ function month(){return MONTHS[mi]}
 function drawMonths(){monthSel.innerHTML=MONTHS.map((m,i)=>`<option value="${i}">${esc(m.label)}${m.brands.length?'':' (not planned yet)'}</option>`).join('');monthSel.value=mi}
 function drawNav(){const b=month().brands;nav.hidden=!b.length;nav.innerHTML=b.map((x,i)=>`<button role="tab" aria-selected="${i===cur}" data-i="${i}"><i style="background:${x.pal.mid}"></i>@${esc(x.handle)}</button>`).join('')}
 function refList(a){return a.length?`<ul class="refs">${a.map(r=>`<li><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.u.replace('https://www.','').replace(/\/$/,''))}</a> <small>${esc(r.t)}</small></li>`).join('')}</ul>`:'<p>None yet</p>'}
-function detail(d){return `<aside class="detail" aria-live="polite">${d.img?`<img class="shot" src="${esc(d.img)}" alt="Mock-up for post ${d.n}">`:''}<div class="work" id="work"></div><div class="k">Post ${d.n} · ${esc(d.d)}</div><h3>${esc(d.h)}</h3><div class="tags"><span>${esc(d.f)}</span><span>${esc(d.p)}</span>${d.collab?'<span>Collab with main account</span>':''}</div>
+function detail(d){return `<aside class="detail" aria-live="polite">${d.img?`<img class="shot" src="${esc(d.img)}" alt="Mock-up for post ${d.n}">`:''}<div class="work" id="work"></div><div class="k">Post ${d.n} · ${esc(d.d)}</div><h3>${esc(d.h)}</h3><div class="tags"><span>${esc(d.f)}</span>${d.p?`<span>${esc(d.p)}</span>`:''}${d.edited?'<span>Edited on this page</span>':''}${d.collab?'<span>Collab with main account</span>':''}</div>
   <div class="k">Concept</div><p>${esc(d.c)}</p><div class="k">Caption draft</div><p>${esc(d.cap)}</p><div class="k">Shoot</div><p>${esc(d.shoot)}</p>
   <div class="k">Instagram reference</div>${refList(d.ig)}<div class="k">Pinterest reference</div>${refList(d.pin)}</aside>`}
 function gridView(b,posts,s){return `<div><div class="grid">${posts.map(x=>`<button class="tile ${x.f}${x.img?' img':''}" aria-pressed="${x.n===s}" data-n="${x.n}" aria-label="Post ${x.n}, ${x.f}, ${esc(x.d)}, ${esc(x.h)}">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy">`:`<span class="meta"><span>${esc(x.d)}</span>${ICON[x.f]}</span><span class="hl">${esc(x.h)}</span><span class="pil">${esc(x.p)}</span>${x.collab?'<span class="co">Collab</span>':''}`}<span class="bd" data-bd="${x.n}"></span></button>`).join('')}</div><p class="note">Newest post is top-left, the way Instagram shows a profile; the bottom row is the first week of the month.</p></div>`}
@@ -183,7 +187,7 @@ function draw(){
   $('v-grid').setAttribute('aria-pressed',mode==='grid'); $('v-cal').setAttribute('aria-pressed',mode==='cal'); $('v-st').setAttribute('aria-pressed',mode==='stories');
   if(!m.brands.length){curB=curD=curKey=null;$('lede').textContent='';view.removeAttribute('style');view.innerHTML=`<div class="empty"><b>No calendar yet for ${esc(m.label)}</b>It will appear here once that month is planned in the workbook.</div>`;return}
   if(cur>=m.brands.length)cur=0;
-  const b=m.brands[cur], p=b.pal, posts=[...b.posts].sort((x,y)=>y.n-x.n), key=mi+':'+cur, s=sel[key]??(mode==='grid'?posts[0].n:b.posts[0].n), d=b.posts.find(x=>x.n===s)||b.posts[0];
+  const b=effective(m.brands[cur]), p=b.pal, posts=[...b.posts].sort((x,y)=>(y.iso||'').localeCompare(x.iso||'')||y.n-x.n), key=mi+':'+cur, s=sel[key]??(mode==='grid'?posts[0].n:b.posts[0].n), d=b.posts.find(x=>x.n===s)||posts[0];
   $('lede').textContent=mode==='grid'?"How each account's profile will look once the month's posts are live. Tiles with photos are designed mock-ups built from the brand's own footage; plain colour tiles are layout stand-ins.":mode==='cal'?"The month day by day for the selected account: feed posts and the daily story.":"Every story planned this month for the selected account, week by week.";
   const si=Math.min(Math.max(sel['s'+key]||1,1),Math.max(b.stories.length,1));
   const mix=['Reel','Static','Carousel'].map(f=>`<span>${b.posts.filter(x=>x.f===f).length} ${f.toLowerCase()}s</span>`).join('')+`<span>${b.stories.length} stories</span>`;
@@ -232,9 +236,10 @@ function updateBadges(){if(!curB)return;view.querySelectorAll('[data-bd]').forEa
 async function fillNames(root){if(!user)return;const nodes=[...root.querySelectorAll('[data-uid]')], ids=[...new Set(nodes.map(n=>n.dataset.uid))];if(!ids.length)return;
   const ps=await user.profiles(ids);nodes.forEach(n=>{const p=ps[n.dataset.uid];n.textContent=(p&&p.name)||'Someone'})}
 function when(iso){const d=new Date(iso);return isNaN(d)?'':d.toLocaleString(undefined,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}
-function renderWork(){
+function renderWork(force){
   const box=$('work'); if(!box||!curB||!curKey)return;
-  const key=curKey, ta0=box.querySelector('textarea'), hadFocus=ta0&&document.activeElement===ta0; if(ta0)draft[key]=ta0.value;
+  if(!force&&editing&&box.querySelector('.editform')&&box.contains(document.activeElement))return;
+  const key=curKey, ta0=box.querySelector('#w-comment'), hadFocus=ta0&&document.activeElement===ta0; if(ta0)draft[key]=ta0.value;
   const q0=box.querySelector('input[type=search]'), qFocus=q0&&document.activeElement===q0, qVal=q0?q0.value:'';
   box.textContent='';
   if(liveState==='off'){box.append(el('p',{class:'msg',text:'Status, owners and comments appear when this page is opened in Claude by someone signed in.'}));return}
@@ -242,6 +247,7 @@ function renderWork(){
   const ro=canWrite===false, p=live.posts[key]||{}, st=statusOf(key);
   if(liveState==='slow')box.append(el('p',{class:'msg',text:'Shared status cannot be reached yet, so this may be out of date.'}));
   if(liveState==='error')box.append(el('p',{class:'msg err',text:'Shared status is unavailable right now.'}));
+  renderEdit(box,key,ro);
   const sel=el('select',{id:'w-status',disabled:ro,onchange:e=>savePost(key,{status:e.target.value})},STATUSES.map(s=>el('option',{value:s[0],text:s[1],selected:s[0]===st})));
   const due=el('input',{id:'w-due',type:'date',value:p.due||'',disabled:ro,onchange:e=>savePost(key,{due:e.target.value||''})});
   box.append(el('div',{class:'row'},[el('label',{class:'fld'},[el('span',{text:'Status'}),sel]),el('label',{class:'fld'},[el('span',{text:'Due'}),due]),
@@ -255,7 +261,7 @@ function renderWork(){
   const cs=commentsOf(key);
   const list=el('ul',{class:'thread'},cs.map(c=>el('li',{},[el('div',{class:'who'},[el('span',{},[c.by?el('span',{'data-uid':c.by,text:'…'}):el('span',{text:'Someone'}),document.createTextNode(' · '+when(c.at))]),
     (!ro&&me&&me.id&&c.by===me.id)&&el('button',{class:'del',text:confirmDel===c.id?'Confirm delete':'Delete',onclick:()=>{if(confirmDel===c.id)delComment(c.id);else{confirmDel=c.id;renderWork()}}})]),el('p',{text:c.text})])));
-  const ta=el('textarea',{id:'w-comment',placeholder:mode==='stories'?'Add a comment on this story':'Add a comment on this post',maxlength:'2000',disabled:ro});ta.value=draft[key]||'';
+  const ta=el('textarea',{id:'w-comment',placeholder:mode==='stories'?'Add a comment on this story':'Add a comment on this post',maxlength:'2000',disabled:ro,oninput:e=>{draft[key]=e.target.value}});ta.value=draft[key]||'';
   box.append(el('div',{class:'fld'},[el('h4',{text:cs.length?`Comments (${cs.length})`:'Comments'}),cs.length?list:el('p',{class:'msg',text:mode==='stories'?'No comments on this story yet.':'No comments on this post yet.'}),ta,
     !ro&&el('div',{class:'row'},[el('button',{class:'btn pri',text:'Post comment',onclick:()=>addComment(key,ta.value)})])]));
   if(ro)box.append(el('p',{class:'msg',text:'You have view access: you can read status and comments but not change them.'}));
@@ -264,15 +270,93 @@ function renderWork(){
   fillNames(box);
 }
 function refreshLive(){updateBadges();renderWork()}
+
+/* ---------- editable content: edits/<key> overrides the planned post or story; new posts are edits docs with isNew ---------- */
+const edits={}; let assets=null, editing=null, form=null, formMsg='', confirmDelPost=false;
+const FORMATS=['Reel','Static','Carousel'];
+function fmtD(iso){return new Date(iso+'T00:00:00Z').toLocaleDateString('en-GB',{timeZone:'UTC',weekday:'short',day:'numeric',month:'short'}).replace(',','')}
+function applyEdit(p,e){if(!e)return p; if(e.deleted)return null; const o={...p};
+  ['iso','f','p','c','h','cap','shoot'].forEach(k=>{if(typeof e[k]==='string')o[k]=e[k]});
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(o.iso))o.iso=p.iso; if(!FORMATS.includes(o.f))o.f=p.f;
+  if(Array.isArray(e.ig))o.ig=cleanRefs(e.ig); if(Array.isArray(e.pin))o.pin=cleanRefs(e.pin);
+  if(typeof e.img==='string'){if(/^[A-Za-z0-9_-]{8,64}$/.test(e.img))o.img='/_blob/'+e.img; else if(e.img==='')delete o.img}
+  o.d=fmtD(o.iso); o.edited=true; return o}
+function cleanRefs(a){return a.filter(r=>r&&typeof r.u==='string'&&r.u.startsWith('https://')).slice(0,12).map(r=>({u:r.u.slice(0,500),t:String(r.t||'open').slice(0,160)}))}
+function effective(b){
+  const pre=`${month().key}_${b.handle}_`, pad=n=>String(n).padStart(2,'0');
+  const posts=b.posts.map(p=>applyEdit(p,edits[pre+pad(p.n)])).filter(Boolean);
+  Object.keys(edits).forEach(k=>{const e=edits[k]; if(!e||!e.isNew||e.deleted||!k.startsWith(pre))return; const m=k.slice(pre.length).match(/^(\d+)$/); if(!m||b.posts.some(p=>p.n===+m[1]))return;
+    posts.push(applyEdit({n:+m[1],iso:month().key+'-01',f:'Static',p:'',c:'',h:'New post',cap:'',ig:[],pin:[],shoot:'',collab:false,isNew:true},e))});
+  const stories=b.stories.map((s,i)=>{const e=edits[pre+'s'+pad(i+1)]; return e&&!e.deleted?{...s,t:typeof e.t==='string'&&e.t?e.t:s.t,w:typeof e.w==='string'?e.w:s.w,edited:true}:s});
+  return {...b,posts,stories,base:b}}
+function refsToText(a){return (a||[]).map(r=>r.u+(r.t&&r.t!=='open'?' '+r.t:'')).join('\n')}
+function textToRefs(s){return cleanRefs(String(s||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const i=l.indexOf(' ');return i<0?{u:l,t:'open'}:{u:l.slice(0,i),t:l.slice(i+1).trim()||'open'}}))}
+function startEdit(key){
+  editing=key; formMsg=''; confirmDelPost=false;
+  if(mode==='stories'){const i=+key.slice(-2), s=curB.stories[i-1]; form={kind:'story',t:s.t,w:s.w}}
+  else{const d=curD; form={kind:'post',h:d.h||'',f:d.f,p:d.p||'',iso:d.iso,c:d.c||'',cap:d.cap||'',shoot:d.shoot||'',ig:refsToText(d.ig),pin:refsToText(d.pin),img:undefined}}
+  renderWork(true)}
+function writeEdit(key,data){edits[key]=data; return (chain['e'+key]=(chain['e'+key]||Promise.resolve()).then(()=>db.doc('edits/'+key).set(data)).catch(e=>{writeErr=errText(e);if(e&&e.code==='invalid_argument')canWrite=false;refreshLive()}))}
+function saveEdit(){
+  const key=editing, prev=edits[key]||{}, stamp={by:me&&me.id||null,at:new Date().toISOString()}; let data;
+  if(form.kind==='story'){if(!form.t.trim()){formMsg='Give the story a type.';renderWork(true);return} data={...prev,t:form.t.trim().slice(0,80),w:form.w.trim().slice(0,600),...stamp}}
+  else{if(!form.h.trim()){formMsg='Give the post a headline.';renderWork(true);return}
+    data={...prev,h:form.h.trim().slice(0,200),f:form.f,p:form.p.trim().slice(0,60),iso:form.iso,c:form.c.trim().slice(0,1500),cap:form.cap.trim().slice(0,2200),shoot:form.shoot.trim().slice(0,300),ig:textToRefs(form.ig),pin:textToRefs(form.pin),...stamp};
+    if(form.img!==undefined)data.img=form.img}
+  delete data.deleted; editing=null; form=null; writeErr=''; writeEdit(key,data); redraw(true)}
+function resetEdit(key){editing=null;form=null;delete edits[key];db.doc('edits/'+key).delete().catch(e=>{writeErr=errText(e)});redraw(true)}
+function addPost(){
+  const pre=`${month().key}_${curB.handle}_`; let n=Math.max(0,...curB.base.posts.map(p=>p.n),...Object.keys(edits).filter(k=>k.startsWith(pre)).map(k=>+(k.slice(pre.length).match(/^\d+$/)||[0])[0]))+1;
+  const today=new Date().toISOString().slice(0,10), iso=today.startsWith(month().key)?today:month().key+'-01', key=pkey(curB,n);
+  writeEdit(key,{isNew:true,h:'New post',f:'Static',p:'',c:'',cap:'',shoot:'',iso,ig:[],pin:[],by:me&&me.id||null,at:new Date().toISOString()});
+  sel[mi+':'+cur]=n; redraw(true); startEdit(key)}
+function deletePost(key){editing=null;form=null;confirmDelPost=false;writeEdit(key,{...(edits[key]||{}),deleted:true,at:new Date().toISOString()});delete sel[mi+':'+cur];redraw(true)}
+async function pickImage(file){
+  if(!file)return; if(!/^image\/(jpeg|png|webp)$/.test(file.type)){formMsg='Choose a JPG, PNG or WebP image.';renderWork(true);return}
+  if(file.size>20*1024*1024){formMsg='That image is over 20 MB. Choose a smaller one.';renderWork(true);return}
+  formMsg='Uploading image…';renderWork(true);
+  try{const r=await assets.upload(file);if(form){form.img=r.id;formMsg='Image uploaded. Select Save to apply it.'}}
+  catch(e){const c=e&&e.code;formMsg=c==='unsupported_type'?'That file type is not accepted here.':c==='quota_exceeded'?'Image storage for this page is full.':'The image could not be uploaded. Try again.'}
+  renderWork(true)}
+function renderEdit(box,key,ro){
+  if(ro||liveState==='off')return;
+  if(editing!==key){
+    box.append(el('div',{class:'row'},[el('button',{class:'btn',text:mode==='stories'?'Edit story':'Edit content',onclick:()=>startEdit(key)}),
+      mode!=='stories'&&el('button',{class:'btn',text:'Add post',onclick:addPost}),
+      edits[key]&&!edits[key].isNew&&el('button',{class:'btn',text:'Reset to plan',onclick:()=>resetEdit(key)})]));return}
+  const f=form, bind=k=>e=>{f[k]=e.target.value};
+  const inp=(label,k,props)=>el('label',{class:'fld'},[el('span',{text:label}),Object.assign(el('input',{type:'text',oninput:bind(k),...(props||{})}),{value:f[k]})]);
+  const area=(label,k,rows,ph)=>{const a=el('textarea',{rows:String(rows),placeholder:ph||'',oninput:bind(k)});a.value=f[k];return el('label',{class:'fld'},[el('span',{text:label}),a])};
+  const kids=[];
+  if(f.kind==='story'){kids.push(inp('Story type','t',{maxlength:'80'}),area('What it is','w',3))}
+  else{
+    const [Y,M]=month().key.split('-').map(Number), last=new Date(Date.UTC(Y,M,0)).getUTCDate();
+    kids.push(inp('Headline / on-screen text','h',{maxlength:'200'}),
+      el('div',{class:'two'},[el('label',{class:'fld'},[el('span',{text:'Format'}),el('select',{onchange:bind('f')},FORMATS.map(x=>el('option',{value:x,text:x,selected:x===f.f})))]),
+        inp('Publish date','iso',{type:'date',min:month().key+'-01',max:month().key+'-'+String(last).padStart(2,'0'),onchange:bind('iso')}),inp('Pillar','p',{maxlength:'60'})]),
+      area('Concept','c',3),area('Caption draft','cap',3),inp('Shoot note','shoot',{maxlength:'300'}),
+      area('Instagram references','ig',2,'One https link per line; add a note after a space'),area('Pinterest references','pin',2,'One https link per line; add a note after a space'));
+    if(assets)kids.push(el('div',{class:'fld'},[el('span',{text:'Tile image'}),el('div',{class:'row'},[el('input',{type:'file',id:'w-file',accept:'image/jpeg,image/png,image/webp',onchange:e=>pickImage(e.target.files[0])}),
+      (curD&&curD.img||f.img)&&el('button',{class:'btn',text:'Remove image',onclick:()=>{f.img='';formMsg='Image will be removed when you save.';renderWork(true)}})])]));
+    else kids.push(el('p',{class:'msg',text:'Replacing the tile image needs upload access on this page.'}));
+  }
+  if(formMsg)kids.push(el('p',{class:'msg',text:formMsg}));
+  const isNew=edits[key]&&edits[key].isNew;
+  kids.push(el('div',{class:'row'},[el('button',{class:'btn pri',text:'Save',onclick:saveEdit}),el('button',{class:'btn',text:'Cancel',onclick:()=>{editing=null;form=null;renderWork(true)}}),
+    isNew&&el('button',{class:'btn danger',text:confirmDelPost?'Confirm delete':'Delete post',onclick:()=>{if(confirmDelPost)deletePost(key);else{confirmDelPost=true;renderWork(true)}}})]));
+  box.append(el('div',{class:'editform'},kids));
+}
+
 (async function connect(){
   const use=window.claude&&window.claude.use; if(!use){liveState='off';refreshLive();return}
-  [db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
+  [db,user,assets]=await Promise.all([window.claude.use('db'),window.claude.use('user'),window.claude.use('assets')]);
   if(!db){liveState='off';refreshLive();return}
   if(user){me=await user.me();canWrite=await user.can('data.write')}
   const slow=setTimeout(()=>{if(liveState==='loading'){liveState='slow';refreshLive()}},10000);
   const ok=s=>{if(!s.metadata.fromCache){clearTimeout(slow);liveState='ok'}else if(liveState==='loading')liveState='ok'};
   const fail=()=>{clearTimeout(slow);liveState='error';refreshLive()};
   db.collection('posts').onSnapshot(s=>{const m={};s.docs.forEach(d=>{m[d.id]=d.data()});Object.keys(live.posts).forEach(k=>delete live.posts[k]);Object.assign(live.posts,m);ok(s);refreshLive()},fail);
+  db.collection('edits').onSnapshot(s=>{Object.keys(edits).forEach(k=>delete edits[k]);s.docs.forEach(d=>{edits[d.id]=d.data()});ok(s);if(editing)refreshLive();else redraw(true)},fail);
   db.collection('comments').orderBy('at').limit(1000).onSnapshot(s=>{live.comments=s.docs.map(d=>({id:d.id,...d.data()}));ok(s);refreshLive()},fail);
 })();
 (function init(){const k=load('plan-month'), i=MONTHS.findIndex(m=>m.key===k); mi=i>=0?i:0; {const v=load('plan-view'); if(v==='cal'||v==='stories')mode=v} const t=load('plan-tab'); if(t!==null&&+t>=0)cur=+t; drawMonths(); drawNav(); draw()})();
