@@ -58,6 +58,8 @@ svg.ic{width:13px;height:13px;flex:none}
 .stack .detail .shot{grid-row:1 / span 20;max-width:220px;margin:0}
 .stack .detail>*:not(.shot){grid-column:2}
 @media (max-width:820px){.detail{position:static}.stack .detail{display:block}.stack .detail .shot{max-width:300px;margin:0 0 16px}}
+.detail:has(#w-cap) .capro{display:none}
+#w-cap{min-height:120px}
 .detail .k{font:600 11px var(--ui);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:16px 0 4px}
 .detail .k:first-of-type{margin-top:0}
 .detail h3{margin:0;font:500 22px/1.2 var(--bf);text-wrap:balance}
@@ -210,7 +212,7 @@ function drawMonths(){monthSel.innerHTML=MONTHS.map((m,i)=>`<option value="${i}"
 function drawNav(){const b=month().brands;nav.hidden=!b.length;nav.innerHTML=b.map((x,i)=>`<button role="tab" aria-selected="${i===cur}" data-i="${i}"><i style="background:${x.pal.mid}"></i>@${esc(x.handle)}</button>`).join('')}
 function refList(a){return a.length?`<ul class="refs">${a.map(r=>`<li><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.u.replace('https://www.','').replace(/\/$/,''))}</a> <small>${esc(r.t)}</small></li>`).join('')}</ul>`:'<p>None yet</p>'}
 function detail(d){return `<aside class="detail" aria-live="polite">${d.img?`<img class="shot" src="${esc(d.img)}" alt="Mock-up for post ${d.n}">`:''}<div class="work" id="work"></div><div class="k">Post ${d.n} · ${esc(d.d)}</div><h3>${esc(d.h)}</h3><div class="tags"><span>${esc(d.f)}</span>${d.p?`<span>${esc(d.p)}</span>`:''}${d.edited?'<span>Edited on this page</span>':''}${d.collab?'<span>Collab with main account</span>':''}</div>
-  <div class="k">Concept</div><p>${esc(d.c)}</p><div class="k">Caption draft</div><p>${esc(d.cap)}</p><div class="k">Shoot</div><p>${esc(d.shoot)}</p>
+  <div class="k">Concept</div><p>${esc(d.c)}</p><div class="k capro">Caption</div><p class="capro">${esc(d.cap)||'None yet'}</p><div class="k">Shoot</div><p>${esc(d.shoot)}</p>
   <div class="k">Instagram reference</div>${refList(d.ig)}<div class="k">Pinterest reference</div>${refList(d.pin)}</aside>`}
 function gridView(b,posts,s){return `<div><div class="grid">${posts.map(x=>`<button class="tile ${x.f}${x.img?' img':''}" aria-pressed="${x.n===s}" data-n="${x.n}" aria-label="Post ${x.n}, ${x.f}, ${esc(x.d)}, ${esc(x.h)}">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy">`:`<span class="meta"><span>${esc(x.d)}</span>${ICON[x.f]}</span><span class="hl">${esc(x.h)}</span><span class="pil">${esc(x.p)}</span>${x.collab?'<span class="co">Collab</span>':''}`}<span class="bd" data-bd="${x.n}"></span></button>`).join('')}</div><p class="note">Newest post is top-left, the way Instagram shows a profile; the bottom row is the first week of the month.</p></div>`}
 function calView(b,s){
@@ -258,6 +260,7 @@ view.addEventListener('click',e=>{const r=e.target.closest('.srow');if(r){sel['s
 /* ---------- shared workflow state (db capability): posts/<key> = {status, owner, due}; comments/<id> = {post, by, text, at} ---------- */
 const STATUSES=[['idea','Idea','--idle'],['review','Client review','--info'],['changes','Changes requested','--bad'],['approved','Approved','--ok'],['shooting','Shooting','--warn'],['editing','Editing','--warn'],['ready','Ready','--ok'],['posted','Posted','--idle']];
 const ST=Object.fromEntries(STATUSES.map(s=>[s[0],s]));
+let capDraft={};
 let db=null, user=null, me=null, canWrite=null, liveState='loading', writeErr='', draft={}, hits=[], confirmDel=null;
 const live={posts:{},comments:[]}, chain={};
 const pkey=(b,n)=>`${month().key}_${b.handle}_${String(n).padStart(2,'0')}`;
@@ -289,6 +292,8 @@ function when(iso){const d=new Date(iso);return isNaN(d)?'':d.toLocaleString(und
 function renderWork(force){
   const box=$('work'); if(!box||!curB||!curKey)return;
   if(!force&&editing&&box.querySelector('.editform')&&box.contains(document.activeElement))return;
+  if(!force&&document.activeElement&&document.activeElement.id==='w-cap'&&box.contains(document.activeElement))return;
+  const c0=box.querySelector('#w-cap'), capFocus=c0&&document.activeElement===c0; if(c0)capDraft[c0.dataset.key]=c0.value;
   const key=curKey, ta0=box.querySelector('#w-comment'), hadFocus=ta0&&document.activeElement===ta0; if(ta0)draft[key]=ta0.value;
   const q0=box.querySelector('input[type=search]'), qFocus=q0&&document.activeElement===q0, qVal=q0?q0.value:'';
   box.textContent='';
@@ -298,6 +303,17 @@ function renderWork(force){
   if(liveState==='slow')box.append(el('p',{class:'msg',text:'Shared status cannot be reached yet, so this may be out of date.'}));
   if(liveState==='error')box.append(el('p',{class:'msg err',text:'Shared status is unavailable right now.'}));
   renderEdit(box,key,ro);
+  if(mode!=='stories'&&editing!==key&&curD){
+    const saved=curD.cap||''; if(!(key in capDraft))capDraft[key]=saved;
+    const cnt=el('span',{class:'msg',text:capDraft[key].length+' / 2200'});
+    const sv=el('button',{class:'btn pri',text:'Save caption',disabled:capDraft[key].trim()===saved.trim()});
+    const cta=el('textarea',{id:'w-cap','data-key':key,rows:'6',maxlength:'2200',disabled:ro,placeholder:'Write the Instagram caption for this post',
+      oninput:e=>{capDraft[key]=e.target.value;cnt.textContent=e.target.value.length+' / 2200';sv.disabled=e.target.value.trim()===saved.trim()}});
+    cta.value=capDraft[key]; sv.addEventListener('click',()=>saveCaption(key,cta.value));
+    const cp=el('button',{class:'btn',text:'Copy',onclick:async()=>{let ok=true;try{await navigator.clipboard.writeText(cta.value)}catch(_){ok=false}cp.textContent=ok?'Copied':'Copy failed';setTimeout(()=>{cp.textContent='Copy'},1500)}});
+    box.append(el('div',{class:'fld'},[el('h4',{text:'Caption'}),cta,el('div',{class:'row'},[!ro&&sv,cp,cnt])]));
+    if(capFocus){cta.focus();cta.setSelectionRange(cta.value.length,cta.value.length)}
+  }
   const sel=el('select',{id:'w-status',disabled:ro,onchange:e=>savePost(key,{status:e.target.value})},STATUSES.map(s=>el('option',{value:s[0],text:s[1],selected:s[0]===st})));
   const due=el('input',{id:'w-due',type:'date',value:p.due||'',disabled:ro,onchange:e=>savePost(key,{due:e.target.value||''})});
   box.append(el('div',{class:'row'},[el('label',{class:'fld'},[el('span',{text:'Status'}),sel]),el('label',{class:'fld'},[el('span',{text:'Due'}),due]),
@@ -347,7 +363,7 @@ function effective(b){
 function refsToText(a){return (a||[]).map(r=>r.u+(r.t&&r.t!=='open'?' '+r.t:'')).join('\n')}
 function textToRefs(s){return cleanRefs(String(s||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const i=l.indexOf(' ');return i<0?{u:l,t:'open'}:{u:l.slice(0,i),t:l.slice(i+1).trim()||'open'}}))}
 function startEdit(key){
-  editing=key; formMsg=''; confirmDelPost=false;
+  delete capDraft[key]; editing=key; formMsg=''; confirmDelPost=false;
   if(mode==='stories'){const i=+key.match(/s(\d+)$/)[1], s=curB.stories.find(x=>x.i===i)||{t:'',w:'',iso:month().key+'-01'}; form={kind:'story',t:s.t,w:s.w,txt:s.txt||'',iso:s.iso,img:undefined,hasImg:!!s.img}}
   else{const d=curD; form={kind:'post',h:d.h||'',f:d.f,p:d.p||'',iso:d.iso,c:d.c||'',cap:d.cap||'',shoot:d.shoot||'',ig:refsToText(d.ig),pin:refsToText(d.pin),img:undefined}}
   renderWork(true)}
@@ -359,7 +375,8 @@ function saveEdit(){
     data={...prev,h:form.h.trim().slice(0,200),f:form.f,p:form.p.trim().slice(0,60),iso:form.iso,c:form.c.trim().slice(0,1500),cap:form.cap.trim().slice(0,2200),shoot:form.shoot.trim().slice(0,300),ig:textToRefs(form.ig),pin:textToRefs(form.pin),...stamp};
     if(form.img!==undefined)data.img=form.img}
   delete data.deleted; editing=null; form=null; writeErr=''; writeEdit(key,data); redraw(true)}
-function resetEdit(key){editing=null;form=null;delete edits[key];db.doc('edits/'+key).delete().catch(e=>{writeErr=errText(e)});redraw(true)}
+function saveCaption(key,v){const prev=edits[key]||{};delete capDraft[key];writeErr='';writeEdit(key,{...prev,cap:String(v).trim().slice(0,2200),by:me&&me.id||null,at:new Date().toISOString()});redraw(true)}
+function resetEdit(key){editing=null;form=null;delete capDraft[key];delete edits[key];db.doc('edits/'+key).delete().catch(e=>{writeErr=errText(e)});redraw(true)}
 function addPost(){
   const pre=`${month().key}_${curB.handle}_`; let n=Math.max(0,...curB.base.posts.map(p=>p.n),...Object.keys(edits).filter(k=>k.startsWith(pre)).map(k=>+(k.slice(pre.length).match(/^\d+$/)||[0])[0]))+1;
   const today=new Date().toISOString().slice(0,10), iso=today.startsWith(month().key)?today:month().key+'-01', key=pkey(curB,n);
@@ -398,7 +415,7 @@ function renderEdit(box,key,ro){
     kids.push(inp('Headline / on-screen text','h',{maxlength:'200'}),
       el('div',{class:'two'},[el('label',{class:'fld'},[el('span',{text:'Format'}),el('select',{onchange:bind('f')},FORMATS.map(x=>el('option',{value:x,text:x,selected:x===f.f})))]),
         inp('Publish date','iso',{type:'date',min:month().key+'-01',max:month().key+'-'+String(last).padStart(2,'0'),onchange:bind('iso')}),inp('Pillar','p',{maxlength:'60'})]),
-      area('Concept','c',3),area('Caption draft','cap',3),inp('Shoot note','shoot',{maxlength:'300'}),
+      area('Concept','c',3),inp('Shoot note','shoot',{maxlength:'300'}),
       area('Instagram references','ig',2,'One https link per line; add a note after a space'),area('Pinterest references','pin',2,'One https link per line; add a note after a space'));
     if(assets)kids.push(el('div',{class:'fld'},[el('span',{text:'Tile image'}),el('div',{class:'row'},[el('input',{type:'file',id:'w-file',accept:'image/jpeg,image/png,image/webp',onchange:e=>pickImage(e.target.files[0])}),
       (curD&&curD.img||f.img)&&el('button',{class:'btn',text:'Remove image',onclick:()=>{f.img='';formMsg='Image will be removed when you save.';renderWork(true)}})])]));
