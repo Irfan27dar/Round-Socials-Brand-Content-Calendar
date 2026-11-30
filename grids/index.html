@@ -107,6 +107,17 @@ svg.ic{width:13px;height:13px;flex:none}
 .story{font-size:11.5px;color:var(--muted);line-height:1.3;padding-left:8px;border-left:2px solid var(--b-accent)}
 .story b{display:block;font:600 9.5px var(--ui);letter-spacing:.06em;text-transform:uppercase}
 @media (max-width:760px){.cal{grid-template-columns:minmax(0,1fr)}.dow,.day.out,.day.blank{display:none}.day{min-height:0;flex-direction:row;flex-wrap:wrap;align-items:flex-start}.day .num{width:100%}.post{flex:1 1 220px}.story{flex:1 1 160px}}
+/* stories */
+.week{margin:0 0 22px}
+.week h3{font:600 12px var(--ui);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.srow{display:grid;grid-template-columns:92px minmax(0,220px) minmax(0,1fr);gap:4px 16px;align-items:baseline;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--b-accent);border-radius:8px;padding:10px 14px;margin-bottom:6px}
+.srow .dt{font:600 13px var(--ui);font-variant-numeric:tabular-nums}
+.srow .ty{font-weight:600}
+.srow .wh{color:var(--muted);min-width:0;overflow-wrap:anywhere}
+.srow.has{border-left-color:var(--b-dark)}
+.srow small{display:block;font:500 11px var(--ui);color:var(--muted);margin-top:2px}
+@media (max-width:700px){.srow{grid-template-columns:minmax(0,1fr)}}
+.types{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}
 .empty{background:var(--panel);border:1px dashed var(--line);border-radius:10px;padding:40px 24px;text-align:center;color:var(--muted)}
 .empty b{display:block;color:var(--fg);font-size:17px;margin-bottom:4px}
 </style>
@@ -119,6 +130,7 @@ svg.ic{width:13px;height:13px;flex:none}
       <div class="seg" role="group" aria-label="View">
         <button id="v-grid" aria-pressed="true">Grid</button>
         <button id="v-cal" aria-pressed="false">Calendar</button>
+        <button id="v-st" aria-pressed="false">Stories</button>
       </div>
     </div>
   </div>
@@ -153,24 +165,32 @@ function calView(b,s){
     h+=`<div class="day${ps.length||ss.length?'':' blank'}"><div class="num">${d}</div>${ps.map(p=>`<button class="post ${p.f}" data-n="${p.n}" aria-pressed="${p.n===s}">${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy">`:''}<span><b>${ICON[p.f]}${esc(p.f)}</b>${esc(p.h)}<span class="bd" data-bd="${p.n}"></span></span></button>`).join('')}${ss.map(x=>`<div class="story"><b>Story</b>${esc(x.t)}</div>`).join('')}</div>`}
   const tail=(7-(lead+days)%7)%7; for(let i=0;i<tail;i++)h+='<div class="day out blank"></div>';
   return `<div><div class="cal">${h}</div><p class="note">Filled blocks are feed posts (select one for details); the line under each is that day's story.</p></div>`}
+function storiesView(b){
+  if(!b.stories.length)return `<div class="empty"><b>No stories planned for this account</b>Add a stories tab for this month in the workbook.</div>`;
+  const postDay={}; b.posts.forEach(p=>{postDay[p.iso]=p});
+  const cnt={}; b.stories.forEach(s=>{cnt[s.t]=(cnt[s.t]||0)+1});
+  const weeks={}; b.stories.forEach(s=>{const d=new Date(s.iso+'T00:00:00Z'), mon=new Date(d); mon.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7)); const k=mon.toISOString().slice(0,10); (weeks[k]=weeks[k]||[]).push(s)});
+  const fmt=(iso,o)=>new Date(iso+'T00:00:00Z').toLocaleDateString('en-GB',{timeZone:'UTC',...o});
+  return `<div><div class="types">${Object.keys(cnt).map(k=>`<span class="pill">${cnt[k]} × ${esc(k)}</span>`).join('')}</div>${Object.keys(weeks).sort().map(k=>`<div class="week"><h3>Week of ${esc(fmt(k,{day:'numeric',month:'long'}))}</h3>${weeks[k].map(s=>{const p=postDay[s.iso];return `<div class="srow${p?' has':''}"><span class="dt">${esc(fmt(s.iso,{weekday:'short',day:'numeric',month:'short'}))}</span><span class="ty">${esc(s.t)}</span><span class="wh">${esc(s.w)}${p?`<small>Same day as feed post ${p.n}: ${esc(p.h)}</small>`:''}</span></div>`}).join('')}</div>`).join('')}<p class="note">One story a day. Each type is a reusable template, so the team designs it once per brand and refills it.</p></div>`}
 function draw(){
   const m=month(); $('title').textContent=m.label+' content plan';
-  $('v-grid').setAttribute('aria-pressed',mode==='grid'); $('v-cal').setAttribute('aria-pressed',mode==='cal');
+  $('v-grid').setAttribute('aria-pressed',mode==='grid'); $('v-cal').setAttribute('aria-pressed',mode==='cal'); $('v-st').setAttribute('aria-pressed',mode==='stories');
   if(!m.brands.length){curB=curD=null;$('lede').textContent='';view.removeAttribute('style');view.innerHTML=`<div class="empty"><b>No calendar yet for ${esc(m.label)}</b>It will appear here once that month is planned in the workbook.</div>`;return}
   if(cur>=m.brands.length)cur=0;
   const b=m.brands[cur], p=b.pal, posts=[...b.posts].sort((x,y)=>y.n-x.n), key=mi+':'+cur, s=sel[key]??(mode==='grid'?posts[0].n:b.posts[0].n), d=b.posts.find(x=>x.n===s)||b.posts[0];
-  $('lede').textContent=mode==='grid'?"How each account's profile will look once the month's posts are live. Tiles with photos are designed mock-ups built from the brand's own footage; plain colour tiles are layout stand-ins.":"The month day by day for the selected account: feed posts and the daily story.";
+  $('lede').textContent=mode==='grid'?"How each account's profile will look once the month's posts are live. Tiles with photos are designed mock-ups built from the brand's own footage; plain colour tiles are layout stand-ins.":mode==='cal'?"The month day by day for the selected account: feed posts and the daily story.":"Every story planned this month for the selected account, week by week.";
   const mix=['Reel','Static','Carousel'].map(f=>`<span>${b.posts.filter(x=>x.f===f).length} ${f.toLowerCase()}s</span>`).join('')+`<span>${b.stories.length} stories</span>`;
   view.style.cssText=`--b-dark:${p.dark};--b-mid:${p.mid};--b-light:${p.light};--b-accent:${p.accent};--b-onmid:${lum(p.mid)>0.6?p.dark:p.light};--bf:${p.font}`;
   view.className=p.caps?'caps':'';
   view.innerHTML=`<div class="head"><div class="avatar" style="background:${p.dark};color:${p.light};font-family:${p.font}">${esc(b.name[0])}</div><div><h2>@${esc(b.handle)}</h2><p>${esc(b.name)} · ${esc(b.niche)}</p></div><div class="mix">${mix}</div></div><div class="stsum" id="stsum"></div>
-  <div class="cols${mode==='cal'?' stack':''}">${mode==='grid'?gridView(b,posts,s):calView(b,s)}${detail(d)}</div>`;
-  curB=b; curD=d; refreshLive();
+  ${mode==='stories'?storiesView(b):`<div class="cols${mode==='cal'?' stack':''}">${mode==='grid'?gridView(b,posts,s):calView(b,s)}${detail(d)}</div>`}`;
+  curB=b; curD=mode==='stories'?null:d; refreshLive();
 }
 function redraw(keep){const y=scrollY;drawNav();draw();if(keep)scrollTo(0,y)}
 monthSel.addEventListener('change',()=>{mi=+monthSel.value;store('plan-month',month().key);redraw()});
 $('v-grid').addEventListener('click',()=>{mode='grid';store('plan-view',mode);redraw(true)});
 $('v-cal').addEventListener('click',()=>{mode='cal';store('plan-view',mode);redraw(true)});
+$('v-st').addEventListener('click',()=>{mode='stories';store('plan-view',mode);redraw(true)});
 nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;store('plan-tab',cur);redraw()});
 view.addEventListener('click',e=>{const t=e.target.closest('.tile,.post');if(!t)return;sel[mi+':'+cur]=+t.dataset.n;redraw(true)});
 
@@ -247,6 +267,6 @@ function refreshLive(){updateBadges();renderWork()}
   db.collection('posts').onSnapshot(s=>{const m={};s.docs.forEach(d=>{m[d.id]=d.data()});Object.keys(live.posts).forEach(k=>delete live.posts[k]);Object.assign(live.posts,m);ok(s);refreshLive()},fail);
   db.collection('comments').orderBy('at').limit(1000).onSnapshot(s=>{live.comments=s.docs.map(d=>({id:d.id,...d.data()}));ok(s);refreshLive()},fail);
 })();
-(function init(){const k=load('plan-month'), i=MONTHS.findIndex(m=>m.key===k); mi=i>=0?i:0; if(load('plan-view')==='cal')mode='cal'; const t=load('plan-tab'); if(t!==null&&+t>=0)cur=+t; drawMonths(); drawNav(); draw()})();
+(function init(){const k=load('plan-month'), i=MONTHS.findIndex(m=>m.key===k); mi=i>=0?i:0; {const v=load('plan-view'); if(v==='cal'||v==='stories')mode=v} const t=load('plan-tab'); if(t!==null&&+t>=0)cur=+t; drawMonths(); drawNav(); draw()})();
 </script>
 </body></html>
