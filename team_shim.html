@@ -78,8 +78,13 @@
       b.append(E('strong',{text:'Team sign-in'}),em,pw,E('button',{class:'btn pri',text:'Sign in',disabled:busy,onclick:signIn}),
         E('button',{class:'btn',text:'First time or forgot password?',disabled:busy,onclick:link}))}
     if(msg)b.append(E('p',{class:'authmsg',text:msg}))}
+  let checked='';
   sb.auth.onAuthStateChange((ev,s)=>{session=s;window.__signedIn=!!s;if(ev==='PASSWORD_RECOVERY')pwMode='reset';if(s&&pwMode&&pwMode!=='set')focusPw=true;
-    setTimeout(bar);if(s&&!started){started=true;readyRes()}});
+    setTimeout(bar);
+    if(s&&checked!==s.user.id){checked=s.user.id;const uid=s.user.id;
+      setTimeout(async()=>{const {data,error}=await sb.rpc('cal_is_member',{uid});
+        if(!error&&data===false){await sb.auth.signOut();session=null;window.__signedIn=false;pwMode=null;msg='This account was not invited to the team, so it cannot open the plan. Ask the page owner for an invite.';bar();return}
+        if(!started){started=true;readyRes()}})}});
   document.addEventListener('DOMContentLoaded',bar);
 })();
 </script>

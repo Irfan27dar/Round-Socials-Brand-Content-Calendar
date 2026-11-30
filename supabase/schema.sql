@@ -79,3 +79,14 @@ revoke truncate, references, trigger on public.cal_posts, public.cal_edits, publ
 grant select, insert, update, delete on public.cal_posts, public.cal_edits to authenticated;
 grant select, insert, delete on public.cal_comments to authenticated;
 grant select, update (name) on public.cal_profiles to authenticated;
+
+-- invited people only: a self-made account (sign-up) is never a team member, even if sign-ups get switched on
+create or replace function public.cal_is_member(uid uuid) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select exists(select 1 from auth.users u where u.id = uid and u.invited_at is not null and u.deleted_at is null and (u.banned_until is null or u.banned_until < now()));
+$$;
+revoke execute on function public.cal_is_member(uuid) from public, anon;
+grant execute on function public.cal_is_member(uuid) to authenticated;
+-- every policy above is then re-created with (select public.cal_is_member(auth.uid())) added to its check;
+-- cal_profiles rows are only visible for members; artwork upload also requires membership.
+-- (applied as migration content_calendar_invited_only)
