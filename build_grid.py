@@ -83,5 +83,7 @@ tpl = open("grid_template.html").read()
 page = tpl.replace("/*DATA*/", json.dumps(out, ensure_ascii=False))
 open("grids/content-grids.html", "w").write(page)
 # Stand-alone copy for static hosting (GitHub Pages etc.). Status, owners and comments only work inside Claude.
-open("grids/index.html", "w").write('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>' + page + "</body></html>")
+note = '<p class="viewonly" style="margin:0 0 16px;font:700 12px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--fg);background:var(--chip);border:2px solid var(--ink);border-radius:999px;padding:8px 14px;display:inline-block">View only. To edit, comment or change status, open the <a href="https://claude.ai/artifact/XbTBMyXWMMZbrC9PeBaeob" style="color:inherit">team page in Claude</a>.</p>'
+static_page = page.replace('<p class="lede" id="lede"></p>', note + '<p class="lede" id="lede"></p>', 1)
+open("grids/index.html", "w").write('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>' + static_page + "</body></html>")
 print([(m["label"], len(m["brands"]), sum(len(b["posts"]) for b in m["brands"]), sum(len(b["stories"]) for b in m["brands"])) for m in out])
