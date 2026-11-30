@@ -1,0 +1,251 @@
+<title>Social Content Plans</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,500&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Schibsted+Grotesk:wght@400;500;600&family=Jost:wght@400;500&family=Montserrat:wght@500;600&family=Playfair+Display:ital,wght@0,500;1,500&family=Rosario:wght@500;600&display=swap">
+<style>
+/* Layout: month selector + view switch, sticky handle switcher, then one handle at a time as either a profile grid (newest first) or a month calendar, with a detail panel for the selected post. */
+:root{--bg:#f4f3f1;--panel:#ffffff;--fg:#1c1b1a;--muted:#6b6763;--line:#dedad5;--chip:#e9e6e1;--focus:#2b5fd9;--lift:rgba(0,0,0,.12);--ok:#1f7a4d;--warn:#a86200;--bad:#b3382c;--info:#2b5fd9;--idle:#77726c;--ov-bg:rgba(20,18,16,.72);--ov-fg:#ffffff;--ui:'Schibsted Grotesk',system-ui,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#141413;--panel:#1e1d1c;--fg:#efece8;--muted:#a09b95;--line:#34322f;--chip:#2a2927;--focus:#8fb0ff;--lift:rgba(0,0,0,.5);--ok:#58c08a;--warn:#e0a24a;--bad:#ee7b6e;--info:#8fb0ff;--idle:#a09b95;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141413;--panel:#1e1d1c;--fg:#efece8;--muted:#a09b95;--line:#34322f;--chip:#2a2927;--focus:#8fb0ff;--lift:rgba(0,0,0,.5);--ok:#58c08a;--warn:#e0a24a;--bad:#ee7b6e;--info:#8fb0ff;--idle:#a09b95;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--ui);font-size:15px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between;margin-bottom:8px}
+h1{font-size:26px;font-weight:600;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.controls label{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+select{font:500 14px var(--ui);color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.seg{display:flex;background:var(--chip);border-radius:8px;padding:3px}
+.seg button{font:500 13px var(--ui);color:var(--fg);background:transparent;border:0;border-radius:6px;padding:6px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--panel);box-shadow:0 1px 2px var(--lift)}
+.lede{color:var(--muted);max-width:70ch;margin:0 0 16px}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:24px}
+.nav button{flex:none;font:500 13px var(--ui);color:var(--fg);background:var(--chip);border:1px solid transparent;border-radius:999px;padding:7px 13px;cursor:pointer;display:flex;align-items:center;gap:7px}
+.nav button i{width:10px;height:10px;border-radius:50%;display:block}
+.nav button[aria-selected="true"]{background:var(--fg);color:var(--bg)}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-bottom:18px}
+.avatar{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:24px;flex:none}
+.head h2{margin:0;font-size:19px;font-weight:600}
+.head p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+.mix{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.mix span{font-size:12px;background:var(--chip);border-radius:6px;padding:4px 8px;color:var(--muted)}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+.cols.stack{grid-template-columns:minmax(0,1fr)}
+@media (max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:var(--panel);padding:3px;border-radius:4px}
+.tile{position:relative;aspect-ratio:3/4;max-width:100%;border:0;padding:9% 9% 8%;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;font-family:var(--bf)}
+.tile .meta{display:flex;justify-content:space-between;align-items:center;font:500 10px var(--ui);letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+.tile .hl{font-size:clamp(11px,1.55vw,17px);line-height:1.18;text-wrap:balance;overflow-wrap:anywhere}
+.caps .tile .hl{text-transform:uppercase;letter-spacing:.09em;font-size:clamp(9.5px,1.25vw,13.5px);line-height:1.35}
+.tile .pil{font:500 9.5px var(--ui);letter-spacing:.05em;text-transform:uppercase;opacity:.72}
+svg.ic{width:13px;height:13px;flex:none}
+.tile.Reel{background:linear-gradient(160deg,var(--b-dark),color-mix(in srgb,var(--b-dark) 72%,#000));color:var(--b-light)}
+.tile.Reel .hl{font-style:italic}
+.caps .tile.Reel .hl{font-style:normal}
+.tile.Static{background:var(--b-mid);color:var(--b-onmid)}
+.tile.Carousel{background:var(--b-light);color:var(--b-dark);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--b-dark) 14%,transparent)}
+.tile.Carousel::after{content:"";position:absolute;left:9%;right:9%;bottom:5%;height:2px;background:var(--b-accent)}
+.tile[aria-pressed="true"]{outline:3px solid var(--b-accent);outline-offset:-3px}
+.tile .co{position:absolute;right:8%;top:16%;font:600 8.5px var(--ui);letter-spacing:.06em;text-transform:uppercase;background:var(--b-accent);color:var(--b-dark);padding:2px 5px;border-radius:3px}
+.tile.img{padding:0;background:var(--b-dark)}
+.tile.img img{width:100%;height:100%;object-fit:cover;display:block}
+.tile.img::after{display:none}
+.shot{width:100%;max-width:300px;border-radius:6px;display:block;margin:0 0 16px}
+.note{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+.detail{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px 22px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px)}
+.stack .detail{position:static;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 24px}
+.stack .detail .shot{grid-row:1 / span 20;max-width:220px;margin:0}
+.stack .detail>*:not(.shot){grid-column:2}
+@media (max-width:820px){.detail{position:static}.stack .detail{display:block}.stack .detail .shot{max-width:300px;margin:0 0 16px}}
+.detail .k{font:600 11px var(--ui);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:16px 0 4px}
+.detail .k:first-of-type{margin-top:0}
+.detail h3{margin:0;font:500 22px/1.2 var(--bf);text-wrap:balance}
+.detail p{margin:0;max-width:60ch}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+.tags span{font-size:12px;background:var(--chip);border-radius:6px;padding:3px 8px}
+.refs{display:flex;flex-direction:column;gap:5px;margin:0;padding:0;list-style:none}
+.refs a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;overflow-wrap:anywhere}
+.refs small{color:var(--muted)}
+/* workflow: status, owner, due date, comments */
+.bd{position:absolute;left:6px;bottom:6px;display:flex;gap:4px;flex-wrap:wrap;pointer-events:none}
+.bd span{font:600 10px var(--ui);background:var(--ov-bg);color:var(--ov-fg);border-radius:999px;padding:2px 7px;display:flex;gap:4px;align-items:center;letter-spacing:.02em}
+.bd i,.pill i{width:8px;height:8px;border-radius:50%;background:var(--st);flex:none}
+.post .bd{position:static;margin-top:4px}
+.stsum{display:flex;gap:6px;flex-wrap:wrap;margin:-6px 0 16px}
+.pill{display:inline-flex;align-items:center;gap:6px;font:600 11.5px var(--ui);border-radius:999px;padding:3px 10px;background:var(--chip);color:var(--fg)}
+.work{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:16px;display:grid;gap:12px;min-width:0}
+.work .row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end}
+.fld{display:grid;gap:4px;min-width:0}
+.fld>span,.work h4{font:600 11px var(--ui);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0}
+.work select,.work input,.work textarea{font:400 14px var(--ui);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px;max-width:100%}
+.work textarea{width:100%;min-height:64px;resize:vertical}
+.btn{font:500 13px var(--ui);border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:8px;padding:7px 12px;cursor:pointer}
+.btn.pri{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.btn:disabled,.work select:disabled,.work input:disabled,.work textarea:disabled{opacity:.55;cursor:not-allowed}
+.hits{display:flex;flex-wrap:wrap;gap:6px}
+.msg{font-size:12.5px;color:var(--muted);margin:0}
+.msg.err{color:var(--bad)}
+.thread{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.thread li{background:var(--bg);border-radius:8px;padding:8px 10px;min-width:0}
+.thread .who{font:600 12px var(--ui);display:flex;gap:8px;justify-content:space-between;align-items:center;color:var(--muted)}
+.thread p{margin:3px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.thread .del{font:500 11.5px var(--ui);background:none;border:0;color:var(--muted);cursor:pointer;text-decoration:underline;padding:0}
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.dow{background:var(--bg);font:600 11px var(--ui);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:8px 10px}
+.day{background:var(--panel);min-height:132px;padding:8px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.day.out{background:var(--bg)}
+.day .num{font:600 12px var(--ui);color:var(--muted);font-variant-numeric:tabular-nums}
+.post{display:flex;gap:8px;align-items:flex-start;text-align:left;border:0;border-radius:6px;padding:6px;cursor:pointer;background:var(--b-dark);color:var(--b-light);font:500 12px/1.25 var(--ui);min-width:0;width:100%}
+.post.Static{background:var(--b-mid);color:var(--b-onmid)}
+.post.Carousel{background:var(--b-light);color:var(--b-dark);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--b-dark) 18%,transparent)}
+.post[aria-pressed="true"]{outline:3px solid var(--b-accent);outline-offset:1px}
+.post img{width:30px;aspect-ratio:3/4;object-fit:cover;border-radius:3px;flex:none}
+.post span{min-width:0;overflow-wrap:anywhere}
+.post b{display:flex;align-items:center;gap:4px;font:600 9.5px var(--ui);letter-spacing:.06em;text-transform:uppercase;opacity:.85;margin-bottom:2px}
+.story{font-size:11.5px;color:var(--muted);line-height:1.3;padding-left:8px;border-left:2px solid var(--b-accent)}
+.story b{display:block;font:600 9.5px var(--ui);letter-spacing:.06em;text-transform:uppercase}
+@media (max-width:760px){.cal{grid-template-columns:minmax(0,1fr)}.dow,.day.out,.day.blank{display:none}.day{min-height:0;flex-direction:row;flex-wrap:wrap;align-items:flex-start}.day .num{width:100%}.post{flex:1 1 220px}.story{flex:1 1 160px}}
+.empty{background:var(--panel);border:1px dashed var(--line);border-radius:10px;padding:40px 24px;text-align:center;color:var(--muted)}
+.empty b{display:block;color:var(--fg);font-size:17px;margin-bottom:4px}
+</style>
+<div class="wrap">
+  <div class="top">
+    <h1 id="title">Content plan</h1>
+    <div class="controls">
+      <label for="month">Month</label>
+      <select id="month"></select>
+      <div class="seg" role="group" aria-label="View">
+        <button id="v-grid" aria-pressed="true">Grid</button>
+        <button id="v-cal" aria-pressed="false">Calendar</button>
+      </div>
+    </div>
+  </div>
+  <p class="lede" id="lede"></p>
+  <div class="nav" role="tablist" id="nav"></div>
+  <section id="view"></section>
+</div>
+<script>
+const MONTHS=/*DATA*/;
+const ICON={Reel:'<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>',Carousel:'<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="4.5" width="9" height="9" rx="1.5" fill="currentColor"/><path d="M5 2.5h7.5A1.5 1.5 0 0 1 14 4v7.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',Static:'<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function lum(h){const n=parseInt(h.slice(1),16);return (0.299*(n>>16)+0.587*((n>>8)&255)+0.114*(n&255))/255}
+const $=id=>document.getElementById(id);
+const nav=$('nav'), view=$('view'), monthSel=$('month');
+let mi=0, cur=0, mode='grid', sel={}, curB=null, curD=null;
+function store(k,v){try{localStorage.setItem(k,v)}catch(_){}}
+function load(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function month(){return MONTHS[mi]}
+function drawMonths(){monthSel.innerHTML=MONTHS.map((m,i)=>`<option value="${i}">${esc(m.label)}${m.brands.length?'':' (not planned yet)'}</option>`).join('');monthSel.value=mi}
+function drawNav(){const b=month().brands;nav.hidden=!b.length;nav.innerHTML=b.map((x,i)=>`<button role="tab" aria-selected="${i===cur}" data-i="${i}"><i style="background:${x.pal.mid}"></i>@${esc(x.handle)}</button>`).join('')}
+function refList(a){return a.length?`<ul class="refs">${a.map(r=>`<li><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.u.replace('https://www.','').replace(/\/$/,''))}</a> <small>${esc(r.t)}</small></li>`).join('')}</ul>`:'<p>None yet</p>'}
+function detail(d){return `<aside class="detail" aria-live="polite">${d.img?`<img class="shot" src="${esc(d.img)}" alt="Mock-up for post ${d.n}">`:''}<div class="work" id="work"></div><div class="k">Post ${d.n} · ${esc(d.d)}</div><h3>${esc(d.h)}</h3><div class="tags"><span>${esc(d.f)}</span><span>${esc(d.p)}</span>${d.collab?'<span>Collab with main account</span>':''}</div>
+  <div class="k">Concept</div><p>${esc(d.c)}</p><div class="k">Caption draft</div><p>${esc(d.cap)}</p><div class="k">Shoot</div><p>${esc(d.shoot)}</p>
+  <div class="k">Instagram reference</div>${refList(d.ig)}<div class="k">Pinterest reference</div>${refList(d.pin)}</aside>`}
+function gridView(b,posts,s){return `<div><div class="grid">${posts.map(x=>`<button class="tile ${x.f}${x.img?' img':''}" aria-pressed="${x.n===s}" data-n="${x.n}" aria-label="Post ${x.n}, ${x.f}, ${esc(x.d)}, ${esc(x.h)}">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy">`:`<span class="meta"><span>${esc(x.d)}</span>${ICON[x.f]}</span><span class="hl">${esc(x.h)}</span><span class="pil">${esc(x.p)}</span>${x.collab?'<span class="co">Collab</span>':''}`}<span class="bd" data-bd="${x.n}"></span></button>`).join('')}</div><p class="note">Newest post is top-left, the way Instagram shows a profile; the bottom row is the first week of the month.</p></div>`}
+function calView(b,s){
+  const [Y,M]=month().key.split('-').map(Number), first=new Date(Date.UTC(Y,M-1,1)), days=new Date(Date.UTC(Y,M,0)).getUTCDate(), lead=(first.getUTCDay()+6)%7;
+  const byDay={}, stDay={}; b.posts.forEach(p=>{(byDay[p.iso]=byDay[p.iso]||[]).push(p)}); b.stories.forEach(x=>{(stDay[x.iso]=stDay[x.iso]||[]).push(x)});
+  let h=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="dow">${d}</div>`).join('');
+  for(let i=0;i<lead;i++)h+='<div class="day out blank"></div>';
+  for(let d=1;d<=days;d++){const iso=`${Y}-${String(M).padStart(2,'0')}-${String(d).padStart(2,'0')}`, ps=byDay[iso]||[], ss=stDay[iso]||[];
+    h+=`<div class="day${ps.length||ss.length?'':' blank'}"><div class="num">${d}</div>${ps.map(p=>`<button class="post ${p.f}" data-n="${p.n}" aria-pressed="${p.n===s}">${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy">`:''}<span><b>${ICON[p.f]}${esc(p.f)}</b>${esc(p.h)}<span class="bd" data-bd="${p.n}"></span></span></button>`).join('')}${ss.map(x=>`<div class="story"><b>Story</b>${esc(x.t)}</div>`).join('')}</div>`}
+  const tail=(7-(lead+days)%7)%7; for(let i=0;i<tail;i++)h+='<div class="day out blank"></div>';
+  return `<div><div class="cal">${h}</div><p class="note">Filled blocks are feed posts (select one for details); the line under each is that day's story.</p></div>`}
+function draw(){
+  const m=month(); $('title').textContent=m.label+' content plan';
+  $('v-grid').setAttribute('aria-pressed',mode==='grid'); $('v-cal').setAttribute('aria-pressed',mode==='cal');
+  if(!m.brands.length){curB=curD=null;$('lede').textContent='';view.removeAttribute('style');view.innerHTML=`<div class="empty"><b>No calendar yet for ${esc(m.label)}</b>It will appear here once that month is planned in the workbook.</div>`;return}
+  if(cur>=m.brands.length)cur=0;
+  const b=m.brands[cur], p=b.pal, posts=[...b.posts].sort((x,y)=>y.n-x.n), key=mi+':'+cur, s=sel[key]??(mode==='grid'?posts[0].n:b.posts[0].n), d=b.posts.find(x=>x.n===s)||b.posts[0];
+  $('lede').textContent=mode==='grid'?"How each account's profile will look once the month's posts are live. Tiles with photos are designed mock-ups built from the brand's own footage; plain colour tiles are layout stand-ins.":"The month day by day for the selected account: feed posts and the daily story.";
+  const mix=['Reel','Static','Carousel'].map(f=>`<span>${b.posts.filter(x=>x.f===f).length} ${f.toLowerCase()}s</span>`).join('')+`<span>${b.stories.length} stories</span>`;
+  view.style.cssText=`--b-dark:${p.dark};--b-mid:${p.mid};--b-light:${p.light};--b-accent:${p.accent};--b-onmid:${lum(p.mid)>0.6?p.dark:p.light};--bf:${p.font}`;
+  view.className=p.caps?'caps':'';
+  view.innerHTML=`<div class="head"><div class="avatar" style="background:${p.dark};color:${p.light};font-family:${p.font}">${esc(b.name[0])}</div><div><h2>@${esc(b.handle)}</h2><p>${esc(b.name)} · ${esc(b.niche)}</p></div><div class="mix">${mix}</div></div><div class="stsum" id="stsum"></div>
+  <div class="cols${mode==='cal'?' stack':''}">${mode==='grid'?gridView(b,posts,s):calView(b,s)}${detail(d)}</div>`;
+  curB=b; curD=d; refreshLive();
+}
+function redraw(keep){const y=scrollY;drawNav();draw();if(keep)scrollTo(0,y)}
+monthSel.addEventListener('change',()=>{mi=+monthSel.value;store('plan-month',month().key);redraw()});
+$('v-grid').addEventListener('click',()=>{mode='grid';store('plan-view',mode);redraw(true)});
+$('v-cal').addEventListener('click',()=>{mode='cal';store('plan-view',mode);redraw(true)});
+nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;store('plan-tab',cur);redraw()});
+view.addEventListener('click',e=>{const t=e.target.closest('.tile,.post');if(!t)return;sel[mi+':'+cur]=+t.dataset.n;redraw(true)});
+
+/* ---------- shared workflow state (db capability): posts/<key> = {status, owner, due}; comments/<id> = {post, by, text, at} ---------- */
+const STATUSES=[['idea','Idea','--idle'],['review','Client review','--info'],['changes','Changes requested','--bad'],['approved','Approved','--ok'],['shooting','Shooting','--warn'],['editing','Editing','--warn'],['ready','Ready','--ok'],['posted','Posted','--idle']];
+const ST=Object.fromEntries(STATUSES.map(s=>[s[0],s]));
+let db=null, user=null, me=null, canWrite=null, liveState='loading', writeErr='', draft={}, hits=[], confirmDel=null;
+const live={posts:{},comments:[]}, chain={};
+const pkey=(b,n)=>`${month().key}_${b.handle}_${String(n).padStart(2,'0')}`;
+function el(tag,props,kids){const e=document.createElement(tag);for(const k in (props||{})){const v=props[k];if(k==='text')e.textContent=v;else if(k==='class')e.className=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(k,v===true?'':v)}(kids||[]).forEach(c=>c&&e.append(c));return e}
+function statusOf(key){return (live.posts[key]&&ST[live.posts[key].status])?live.posts[key].status:'idea'}
+function commentsOf(key){return live.comments.filter(c=>c.post===key)}
+function errText(e){const c=e&&e.code;return c==='invalid_argument'?'You have view access, so this change was not saved. Ask the owner for Contributor access.':c==='quota_exceeded'?'Storage for this page is full, so this was not saved.':'Could not save just now. Try again in a moment.'}
+function savePost(key,patch){
+  if(!db)return; const next={...(live.posts[key]||{}),...patch,by:me&&me.id||null,at:new Date().toISOString()};
+  live.posts[key]=next; writeErr=''; refreshLive();
+  chain[key]=(chain[key]||Promise.resolve()).then(()=>db.doc('posts/'+key).set(next)).catch(e=>{writeErr=errText(e);if(e&&e.code==='invalid_argument')canWrite=false;refreshLive()});
+}
+async function addComment(key,text){
+  text=text.trim().slice(0,2000); if(!text||!db)return;
+  try{await db.collection('comments').add({post:key,by:me&&me.id||null,text,at:new Date().toISOString()});draft[key]='';writeErr=''}catch(e){writeErr=errText(e);if(e&&e.code==='invalid_argument')canWrite=false}
+  refreshLive();
+}
+async function delComment(id){try{await db.doc('comments/'+id).delete();writeErr=''}catch(e){writeErr=errText(e)}confirmDel=null;refreshLive()}
+function badgeHtml(key){const s=ST[statusOf(key)], n=commentsOf(key).length, show=s[0]!=='idea';
+  return (show?`<span style="--st:var(${s[2]})"><i></i>${esc(s[1])}</span>`:'')+(n?`<span>${n} comment${n>1?'s':''}</span>`:'')}
+function updateBadges(){if(!curB)return;view.querySelectorAll('[data-bd]').forEach(x=>{x.innerHTML=db?badgeHtml(pkey(curB,+x.dataset.bd)):''});
+  const box=$('stsum'); if(!box)return; if(!db){box.innerHTML='';return}
+  const cnt={}; curB.posts.forEach(p=>{const s=statusOf(pkey(curB,p.n));cnt[s]=(cnt[s]||0)+1});
+  box.innerHTML=STATUSES.filter(s=>cnt[s[0]]).map(s=>`<span class="pill" style="--st:var(${s[2]})"><i></i>${cnt[s[0]]} ${esc(s[1].toLowerCase())}</span>`).join('')}
+async function fillNames(root){if(!user)return;const nodes=[...root.querySelectorAll('[data-uid]')], ids=[...new Set(nodes.map(n=>n.dataset.uid))];if(!ids.length)return;
+  const ps=await user.profiles(ids);nodes.forEach(n=>{const p=ps[n.dataset.uid];n.textContent=(p&&p.name)||'Someone'})}
+function when(iso){const d=new Date(iso);return isNaN(d)?'':d.toLocaleString(undefined,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}
+function renderWork(){
+  const box=$('work'); if(!box||!curB||!curD)return;
+  const key=pkey(curB,curD.n), ta0=box.querySelector('textarea'), hadFocus=ta0&&document.activeElement===ta0; if(ta0)draft[key]=ta0.value;
+  const q0=box.querySelector('input[type=search]'), qFocus=q0&&document.activeElement===q0, qVal=q0?q0.value:'';
+  box.textContent='';
+  if(liveState==='off'){box.append(el('p',{class:'msg',text:'Status, owners and comments appear when this page is opened in Claude by someone signed in.'}));return}
+  if(liveState==='loading'){box.append(el('p',{class:'msg',text:'Loading status and comments…'}));return}
+  const ro=canWrite===false, p=live.posts[key]||{}, st=statusOf(key);
+  if(liveState==='slow')box.append(el('p',{class:'msg',text:'Shared status cannot be reached yet, so this may be out of date.'}));
+  if(liveState==='error')box.append(el('p',{class:'msg err',text:'Shared status is unavailable right now.'}));
+  const sel=el('select',{id:'w-status',disabled:ro,onchange:e=>savePost(key,{status:e.target.value})},STATUSES.map(s=>el('option',{value:s[0],text:s[1],selected:s[0]===st})));
+  const due=el('input',{id:'w-due',type:'date',value:p.due||'',disabled:ro,onchange:e=>savePost(key,{due:e.target.value||''})});
+  box.append(el('div',{class:'row'},[el('label',{class:'fld'},[el('span',{text:'Status'}),sel]),el('label',{class:'fld'},[el('span',{text:'Due'}),due]),
+    !ro&&el('button',{class:'btn',text:'Approve',onclick:()=>savePost(key,{status:'approved'})}),!ro&&el('button',{class:'btn',text:'Request changes',onclick:()=>savePost(key,{status:'changes'})})]));
+  const ownerName=p.owner?el('span',{class:'pill','data-uid':p.owner,text:'…'}):el('span',{class:'msg',text:'Nobody yet'});
+  const search=el('input',{id:'w-find',type:'search',placeholder:'Find a teammate',value:qVal,disabled:ro,oninput:async e=>{hits=user?await user.search(e.target.value):[];drawHits()},onfocus:async e=>{if(user&&!hits.length){hits=await user.search(e.target.value);drawHits()}}});
+  const hitBox=el('div',{class:'hits',id:'w-hits'});
+  function drawHits(){hitBox.textContent='';hits.forEach(h=>hitBox.append(el('button',{class:'btn',text:h.name,onclick:()=>{hits=[];savePost(key,{owner:h.id})}})))}
+  box.append(el('div',{class:'fld'},[el('span',{text:'Owner'}),el('div',{class:'row'},[ownerName,!ro&&me&&me.id&&p.owner!==me.id&&el('button',{class:'btn',text:'Assign to me',onclick:()=>savePost(key,{owner:me.id})}),!ro&&p.owner&&el('button',{class:'btn',text:'Clear',onclick:()=>savePost(key,{owner:''})}),!ro&&user&&search]),hitBox]));
+  drawHits();
+  const cs=commentsOf(key);
+  const list=el('ul',{class:'thread'},cs.map(c=>el('li',{},[el('div',{class:'who'},[el('span',{},[c.by?el('span',{'data-uid':c.by,text:'…'}):el('span',{text:'Someone'}),document.createTextNode(' · '+when(c.at))]),
+    (!ro&&me&&me.id&&c.by===me.id)&&el('button',{class:'del',text:confirmDel===c.id?'Confirm delete':'Delete',onclick:()=>{if(confirmDel===c.id)delComment(c.id);else{confirmDel=c.id;renderWork()}}})]),el('p',{text:c.text})])));
+  const ta=el('textarea',{id:'w-comment',placeholder:'Add a comment on this post',maxlength:'2000',disabled:ro});ta.value=draft[key]||'';
+  box.append(el('div',{class:'fld'},[el('h4',{text:cs.length?`Comments (${cs.length})`:'Comments'}),cs.length?list:el('p',{class:'msg',text:'No comments on this post yet.'}),ta,
+    !ro&&el('div',{class:'row'},[el('button',{class:'btn pri',text:'Post comment',onclick:()=>addComment(key,ta.value)})])]));
+  if(ro)box.append(el('p',{class:'msg',text:'You have view access: you can read status and comments but not change them.'}));
+  if(writeErr)box.append(el('p',{class:'msg err',text:writeErr}));
+  if(hadFocus){ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)} else if(qFocus){search.focus()}
+  fillNames(box);
+}
+function refreshLive(){updateBadges();renderWork()}
+(async function connect(){
+  const use=window.claude&&window.claude.use; if(!use){liveState='off';refreshLive();return}
+  [db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
+  if(!db){liveState='off';refreshLive();return}
+  if(user){me=await user.me();canWrite=await user.can('data.write')}
+  const slow=setTimeout(()=>{if(liveState==='loading'){liveState='slow';refreshLive()}},10000);
+  const ok=s=>{if(!s.metadata.fromCache){clearTimeout(slow);liveState='ok'}else if(liveState==='loading')liveState='ok'};
+  const fail=()=>{clearTimeout(slow);liveState='error';refreshLive()};
+  db.collection('posts').onSnapshot(s=>{const m={};s.docs.forEach(d=>{m[d.id]=d.data()});Object.keys(live.posts).forEach(k=>delete live.posts[k]);Object.assign(live.posts,m);ok(s);refreshLive()},fail);
+  db.collection('comments').orderBy('at').limit(1000).onSnapshot(s=>{live.comments=s.docs.map(d=>({id:d.id,...d.data()}));ok(s);refreshLive()},fail);
+})();
+(function init(){const k=load('plan-month'), i=MONTHS.findIndex(m=>m.key===k); mi=i>=0?i:0; if(load('plan-view')==='cal')mode='cal'; const t=load('plan-tab'); if(t!==null&&+t>=0)cur=+t; drawMonths(); drawNav(); draw()})();
+</script>

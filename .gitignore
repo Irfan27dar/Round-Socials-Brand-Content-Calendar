@@ -1,0 +1,17 @@
+# large working files that can be regenerated from the client footage
+*.png
+frames/
+thumbs/
+_old/
+files.json
+*check*.jpg
+*sheet*.jpg
+cand.jpg
+teasers.jpg
+stills.jpg
+pdf.jpg
+logos.jpg
+ky_v2.jpg
+founder_sheet.jpg
+.DS_Store
+__pycache__/

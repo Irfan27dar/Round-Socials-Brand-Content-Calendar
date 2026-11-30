@@ -1,0 +1,83 @@
+"""Build the content-plan page (grids/content-grids.html) from the planning workbook.
+Months are discovered from tab names: '<Brand> <Mon> posts' and '<Brand> <Mon> stories'.
+Run: uv run --with openpyxl python build_grid.py"""
+import json, re, os, datetime as dt
+from openpyxl import load_workbook
+
+WORKBOOK = "Content_Planning_Dec_2026.xlsx"
+wb = load_workbook(WORKBOOK)
+# handle, display name, niche, tab prefix, image folder, palette
+H = [
+    ("the_aurique", "Aurique", "Skincare", "Aurique", "aurique",
+     dict(dark="#0C5158", mid="#4A918B", light="#FAF8F5", accent="#D8B868", font="'Rosario', Georgia, serif", caps=0)),
+    ("mea.beauty.lounge", "mea Beauty Lounge", "Boutique salon", "mea", "mea",
+     dict(dark="#2F3A37", mid="#6F8780", light="#F3EFEA", accent="#C9907C", font="'Cormorant Garamond', Georgia, serif", caps=0)),
+    ("floareauae", "Floarea", "Luxury flowers", "Floarea", "floarea",
+     dict(dark="#3A0F16", mid="#7A1F2B", light="#F6EDE8", accent="#D9A7A0", font="'Playfair Display', Georgia, serif", caps=0)),
+    ("floarea.events", "Floarea Events", "Weddings, parties, corporate", "Floarea Events", "floarea-events",
+     dict(dark="#26302A", mid="#7F8E79", light="#F5F1EA", accent="#C9A66B", font="'Playfair Display', Georgia, serif", caps=0)),
+    ("kyshmyshdubai", "Kyshmysh", "Printed cotton womenswear", "Kyshmysh", "kyshmysh",
+     dict(dark="#232323", mid="#B8860B", light="#FAF4EA", accent="#D9467A", font="'Jost', 'Helvetica Neue', sans-serif", caps=0)),
+    ("empress.balinese.massage", "Empress Balinese Massage", "Home massage", "Empress", "empress",
+     dict(dark="#2E2422", mid="#CBA590", light="#F8F1EA", accent="#F0D3CA", font="'Bodoni Moda', Georgia, serif", caps=0)),
+    ("elanbynickelloh", "Élan by Nickelloh", "Luxury beauty salon, pre-launch", "Élan", "elan",
+     dict(dark="#2D2B23", mid="#917A4A", light="#F2EEE6", accent="#C1642F", font="'Montserrat', 'Helvetica Neue', sans-serif", caps=1)),
+]
+FIRST_MONTH = "2026-12"  # image folders for this month have no suffix; later months use '<folder>-YYYY-MM'
+
+
+def refs(s):
+    out = []
+    for part in (s or "").split(" ; "):
+        m = re.match(r"(https?://\S+)\s*(?:\((.*)\))?\s*$", part.strip())
+        if m:
+            out.append({"u": m.group(1), "t": m.group(2) or "open"})
+    return out
+
+
+months = {}
+for handle, name, niche, prefix, folder, pal in H:
+    for sheet in wb.sheetnames:
+        m = re.match(rf"^{re.escape(prefix)} ([A-Z][a-z]{{2}}) posts$", sheet)
+        if not m:
+            continue
+        s = wb[sheet]
+        h = [c.value for c in s[1]]
+        g = lambda r, k: s.cell(r, h.index(k) + 1).value
+        posts, key = [], None
+        for r in range(2, s.max_row + 1):
+            d = dt.date.fromisoformat(g(r, "Publish date"))
+            key = key or d.strftime("%Y-%m")
+            n = g(r, "Post #")
+            p = {"n": n, "iso": d.isoformat(), "d": d.strftime("%a %-d %b"), "f": g(r, "Format"), "p": g(r, "Pillar"),
+                 "c": g(r, "Concept"), "h": g(r, "On-screen text / headline"), "cap": g(r, "Caption draft"),
+                 "ig": refs(g(r, "Instagram reference")), "pin": refs(g(r, "Pinterest reference")), "shoot": g(r, "Needs shoot?"),
+                 "collab": ("Collab" in (g(r, "Account") or "")) if "Account" in h else False}
+            img = f"{folder if key == FIRST_MONTH else folder + '-' + key}/{n:02d}.jpg"
+            if os.path.exists("grids/" + img):
+                p["img"] = img
+            posts.append(p)
+        stories = []
+        st = f"{prefix} {m.group(1)} stories"
+        if st in wb.sheetnames:
+            t = wb[st]
+            th = [c.value for c in t[1]]
+            for r in range(2, t.max_row + 1):
+                stories.append({"iso": t.cell(r, th.index("Date") + 1).value, "t": t.cell(r, th.index("Type") + 1).value,
+                                "w": t.cell(r, th.index("What it is") + 1).value})
+        label = dt.date.fromisoformat(key + "-01").strftime("%B %Y")
+        months.setdefault(key, {"key": key, "label": label, "brands": []})["brands"].append(
+            {"handle": handle, "name": name, "niche": niche, "pal": pal, "posts": posts, "stories": stories})
+
+out = [months[k] for k in sorted(months)]
+last = dt.date.fromisoformat(out[-1]["key"] + "-01")
+nxt = (last.replace(day=28) + dt.timedelta(days=5)).replace(day=1)
+out.append({"key": nxt.strftime("%Y-%m"), "label": nxt.strftime("%B %Y"), "brands": []})  # next month, not planned yet
+
+os.makedirs("grids", exist_ok=True)
+tpl = open("grid_template.html").read()
+page = tpl.replace("/*DATA*/", json.dumps(out, ensure_ascii=False))
+open("grids/content-grids.html", "w").write(page)
+# Stand-alone copy for static hosting (GitHub Pages etc.). Status, owners and comments only work inside Claude.
+open("grids/index.html", "w").write('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>' + page + "</body></html>")
+print([(m["label"], len(m["brands"]), sum(len(b["posts"]) for b in m["brands"]), sum(len(b["stories"]) for b in m["brands"])) for m in out])
