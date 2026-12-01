@@ -285,6 +285,10 @@ svg.ic{width:13px;height:13px;flex:none}
 .hero{background:var(--accent);color:var(--on-accent);border:2px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);padding:18px 22px 22px;margin-bottom:20px}
 .brandbar{display:flex;align-items:center;gap:10px;margin-bottom:18px}
 .rlogo{width:36px;height:36px;border-radius:9px;display:block}
+.rhome{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;border-radius:10px}
+.rhome:hover .rlogo{transform:rotate(-8deg)}
+.rlogo{transition:transform .2s ease}
+.rhome:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
 .rname{font:900 15px var(--ui);letter-spacing:.02em}
 .rtag{margin-left:auto;font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--panel);color:var(--fg);border:2px solid var(--ink);border-radius:999px;padding:4px 12px}
 .hero .top{margin-bottom:0;align-items:flex-end}
@@ -324,7 +328,7 @@ select:disabled{cursor:not-allowed}
 </style>
 <div class="wrap">
   <div class="hero">
-  <div class="brandbar"><img class="rlogo" src="brand/round-logo.png" alt="Round Social logo"><span class="rname">ROUND SOCIAL</span><span class="rtag">Content calendar</span></div>
+  <div class="brandbar"><a class="rhome" id="rhome" href="./" title="Reload the page"><img class="rlogo" src="brand/round-logo.png" alt=""><span class="rname">ROUND SOCIAL</span></a><span class="rtag">Content calendar</span></div>
   <div class="top">
     <h1 id="title">Content plan</h1>
     <div class="controls">
@@ -585,6 +589,7 @@ function renderEdit(box,key,ro){
   db.collection('edits').onSnapshot(s=>{Object.keys(edits).forEach(k=>delete edits[k]);s.docs.forEach(d=>{edits[d.id]=d.data()});ok(s);if(editing)refreshLive();else redraw(true)},fail);
   db.collection('comments').orderBy('at').limit(1000).onSnapshot(s=>{live.comments=s.docs.map(d=>({id:d.id,...d.data()}));ok(s);refreshLive()},fail);
 })();
+document.getElementById('rhome').addEventListener('click',e=>{e.preventDefault();location.reload()});
 (function init(){const k=load('plan-month'), i=MONTHS.findIndex(m=>m.key===k); mi=i>=0?i:0; {const v=load('plan-view'); if(v==='cal'||v==='stories')mode=v} const t=load('plan-tab'); if(t!==null&&+t>=0)cur=+t; drawMonths(); drawNav(); draw()})();
 </script>
 </body></html>
