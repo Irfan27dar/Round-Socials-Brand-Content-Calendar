@@ -73,9 +73,9 @@ ul.clean li{margin-bottom:8px;max-width:68ch}
 .gridwrap{display:grid;grid-template-columns:minmax(280px,430px) 1fr;gap:36px;align-items:start}
 @media(max-width:860px){.gridwrap{grid-template-columns:1fr}}
 .phone{background:#fff;border:1px solid var(--line);border-radius:26px;padding:14px;box-shadow:0 18px 50px -30px rgba(60,20,20,.35)}
-.phone .ph{display:flex;align-items:center;gap:10px;padding:4px 4px 12px;font-size:14px;font-weight:600}
-.phone .ph img{height:13px}
-.phone .ph span{margin-left:auto;font-weight:400;color:var(--mute);font-size:12px}
+.phone>.ph{display:flex;align-items:center;gap:10px;padding:4px 4px 12px;font-size:14px;font-weight:600}
+.phone>.ph img{height:13px}
+.phone>.ph span{margin-left:auto;font-weight:400;color:var(--mute);font-size:12px}
 .feed{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
 .tile{position:relative;aspect-ratio:4/5;overflow:hidden;cursor:pointer;border:0;padding:0;font:inherit;color:inherit;text-align:center;display:block;width:100%;container-type:inline-size}
 .tile:focus-visible{outline:3px solid var(--wine);outline-offset:-3px}
@@ -103,7 +103,8 @@ ul.clean li{margin-bottom:8px;max-width:68ch}
 .tile.photo .in.ink .hd{color:var(--ink);text-shadow:none}
 .tile.photo .in:has(+.stand):not(.top){padding-bottom:15cqw}
 .tile .stand{position:absolute;left:50%;transform:translateX(-50%);bottom:4.5cqw;white-space:nowrap;background:#fff;color:var(--wine);font-size:3.6cqw;font-weight:600;padding:1cqw 2.4cqw;border-radius:99px}
-.tile .no{position:absolute;left:5px;top:5px;background:rgba(255,255,255,.92);color:var(--ink);font-size:11px;font-weight:600;border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 6px;z-index:2}
+.mini .no{display:none!important}
+.tile .no{position:absolute;left:5px;bottom:5px;background:rgba(255,255,255,.92);color:var(--ink);font-size:11px;font-weight:600;border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 6px;z-index:2}
 .tile .fm{position:absolute;right:6px;top:6px;z-index:2;width:16px;height:16px;fill:#fff;filter:drop-shadow(0 0 2px rgba(0,0,0,.6))}
 .tile.white .fm,.tile.cream .fm,.tile.blush .fm{fill:var(--ink);filter:none;opacity:.7}
 .tile.live{background:#E9E2DE;color:var(--mute);cursor:default}
@@ -142,9 +143,9 @@ footer{padding:36px 0 60px;font-size:13.5px;color:var(--mute)}
 <body>
 <header class="top"><div class="wrap">
   <img src="img/logo-black.png" alt="Floarea">
-  <p class="eyebrow">@floareauae · December 2026 · prepared 3 Dec 2026</p>
+  <p class="eyebrow">@floareauae · December 2026 · updated 4 Dec 2026</p>
   <h1>A bright, white December with <em>one red accent</em></h1>
-  <p class="lede">What the 180 posts on Floarea's grid show about content, colour and reach, and a December plan built on it: 20 dated posts from 4 to 31 December, 9 spare posts, and Instagram and Pinterest references for every one.</p>
+  <p class="lede">What the 180 posts on Floarea's grid show about content, colour and reach, and a December plan built on it: 20 dated posts from 4 to 31 December, 11 spare posts, and Instagram and Pinterest references for every one.</p>
   <div class="stats">
     <div class="stat"><b>180</b><span>posts read on the grid</span></div>
     <div class="stat"><b>112 / 49 / 19</b><span>reels / single images / carousels</span></div>
@@ -246,9 +247,9 @@ footer{padding:36px 0 60px;font-size:13.5px;color:var(--mute)}
       <div class="feed" id="feed"></div>
     </div>
     <div class="gnotes">
-      <div class="rule"><b>Reading the mock-up</b>Every tile uses Floarea's own photos: the online shop, the client's Drive or our footage. A "To shoot" tag means the photo is a stand-in until that post is shot.</div>
+      <div class="rule"><b>Reading the mock-up</b>Every tile is a real Floarea photo or a plain frame from our 4K footage. We have not put any of them through AI. A tag on a tile means that photo is a stand-in.</div>
       <div class="rule"><b>Rhythm</b>Photo-led all month, the way Venus et Fleur runs its festive grid. Close-ups, boxes on the plinth and people take turns, and the month opens and closes on white roses.</div>
-      <div class="rule"><b>Mix</b>8 reels, 8 single images, 4 carousels. Reels lean on the formats that have worked for this account: a challenge, a joke, a collab, a surprise story.</div>
+      <div class="rule"><b>Mix</b>8 reels, 8 single images, 4 carousels. Every reel runs 10 to 15 seconds, and 7 of the 8 are cut from shoots already done.</div>
       <div class="rule"><b>Already live this month</b>National Day card and bouquet (1 Dec) and the pink car reel (2 Dec). The plan starts on Friday 4 December.</div>
       <div class="rule warn"><b>Scope</b>This is the main account only. @floarea.events keeps its own plan in the team calendar.</div>
     </div>
@@ -259,12 +260,23 @@ footer{padding:36px 0 60px;font-size:13.5px;color:var(--mute)}
   <p class="eyebrow">4 · Calendar</p>
   <h2>20 posts, 4 to 31 December</h2>
   <div class="calscroll"><div class="cal" id="cal"></div></div>
+  <h3>Shoots already done, and where they are used</h3>
+  <div class="panel scroll"><table>
+    <thead><tr><th>Shoot</th><th>What is in it</th><th>Posts</th></tr></thead>
+    <tbody>
+      <tr><td>August, white studio</td><td>Model with bouquets, arranging by hand, single stems, red festive basket</td><td>10, 19</td></tr>
+      <tr><td>September, boutique</td><td>Shop front, ribbon, forever roses in domes, close-ups</td><td>19, E4</td></tr>
+      <tr><td>October, yacht</td><td>Skyline, balloons going up, finished cabin</td><td>17, 19</td></tr>
+      <tr><td>Five, hotel</td><td>Rose bags, ribbon tying, corridor delivery, birthday room</td><td>2, 5, 10, 14, 19, E3, E4, E11</td></tr>
+      <tr><td>November, proposal</td><td>Rose arch, proposal, FLAYA dresses, bouquets</td><td>12, 19, E8</td></tr>
+    </tbody></table></div>
+  <p class="note" style="margin:12px 0 28px">No stills that have been upscaled or enhanced with AI. Keep the flowers' own colour: correct yellow light, do not add saturation. Some Five clips are in the November Forever Roses reel, so use the parts it left out.</p>
   <div class="posts" id="posts"></div>
 </div></section>
 
 <section id="extras"><div class="wrap">
   <p class="eyebrow">5 · Extra posts</p>
-  <h2>9 spares, ready to swap in or add</h2>
+  <h2>11 spares, ready to swap in or add</h2>
   <p>Use these if a shoot slips, if the client rejects a post, or to post more often in the last ten days.</p>
   <div class="posts" id="xposts"></div>
 </div></section>
@@ -302,9 +314,10 @@ footer{padding:36px 0 60px;font-size:13.5px;color:var(--mute)}
   <ul class="clean">
     <li>Delivery hours and order cut-off on 24, 25 and 31 December, and whether 1-hour priority runs on those days (posts 13 and 18).</li>
     <li>Care steps for forever roses beyond "no water, no maintenance" (post 9).</li>
-    <li>Which creator or brand for the collab (post 12), and whether FIVE will take part.</li>
-    <li>Whether Yazan and Joelle are available for the challenge (post 2) and the count game (post 17).</li>
-    <li>A prize for the count game, if any.</li>
+    <li>FLAYA: whether they accept the Collab, and which of their sounds to use (post 12).</li>
+    <li>That music from TikTok or another account is cleared for a business account before each reel goes out.</li>
+    <li>Whether Yazan and Joelle are available for the challenge (post 7).</li>
+    <li>How many roses are in the pink heart (spare E11).</li>
     <li>The Christmas Collection: launch date, products and prices (spare E9). Nothing in the online shop is listed as Christmas yet.</li>
     <li>Which December grid is final. "Floarea grid (2).pdf" in the client's Drive overlaps this one.</li>
     <li>Permission to show a customer's message (spare E2).</li>
@@ -326,20 +339,20 @@ const POSTS=[
  ig:[["DfW410TxtGO","Floarea's own card, \"The language of flowers\""],["DgX7Fj_A-7a","Venus et Fleur, white festive detail"]],
  pin:[["1001417667159970010","Minimal flower-shop feed, white and light"],["631348441525341184","Soft pink type-led florist post"]],
  tile:{k:"photo",img:"img/s01.jpg",pos:"50% 50%",at:"top",ink:1,h:"December,<br>in bloom."}},
-{n:2,d:5,w:"Sat",f:"Reel",p:"Challenge",t:"The 60-second Christmas bouquet",
- c:"Yazan and Joelle each get 60 seconds to build a festive bouquet from the shop floor. Timer on screen, quick cuts, the two results side by side, viewers vote in the comments. Third in the series that gave the 4.1M reel.",
- x:"60 seconds. One bouquet.",cap:"Christmas bouquet challenge at our Dubai flower shop. Who made the better one, Yazan or Joelle? Vote below."+KW+"christmas bouquet · dubai florist · flower challenge",
- s:"In store, 45 min. Both presenters. Bright side of the shop, away from the gold shelves.",
- ig:[["DZKr6tHETW2","Floarea blindfold challenge, 4.1M"],["DbTIdYVAdlr","Floarea guess-the-stem challenge, 37.8K"]],
- pin:[["1003880573239664019","Bouquet-making session poster, bouquet held up"]],
- tile:{k:"photo",img:"img/s02.jpg",pos:"50% 50%",at:"top",stand:1,h:"60 seconds.<br>One bouquet."}},
+{n:2,d:5,w:"Sat",f:"Reel",p:"Product, with a wink",t:"My bag collection",
+ c:"12 seconds. A drawer slides open, but the bags inside are made of roses. She lifts one out by its pearl handle, the light catches it, the drawer closes. No talking.",
+ x:"My bag collection.",cap:"The bag that never goes out of season. Forever Rose Bag in pink or red, AED 630, delivered in Dubai."+KW+"forever roses dubai · rose bag · christmas gift for her dubai",
+ s:"No shoot. Five footage: C1116 (drawer and bag), C1118 (pearl handle), C1119 and C1120 (both colours).",snd:"A current TikTok sound, chosen on edit day.",
+ ig:[["DakkQgtj-dD","Floarea \"intrusive thoughts\", 152K"],["Dds1c8zAf0W","Amore trend-style fast edit, 117K"]],
+ pin:[["1089941547344678543","Rose dome unboxing, video"]],
+ tile:{k:"photo",img:"img/s02.jpg",pos:"50% 50%",at:"top",h:"My bag collection."}},
 {n:3,d:7,w:"Mon",f:"Static",p:"Product hero",t:"The red rose box",
  c:"The Dome Red Roses Box: 100 red roses, white box, white Floarea ribbon. The festive hero of the month: red, white, nothing else.",
  x:"One box. A hundred roses.",cap:"A red rose box for Christmas in Dubai: 100 red roses, tied with our ribbon. Dome Red Roses Box, AED 890."+KW+"red roses box dubai · 100 red roses · christmas gift dubai",
- s:"No shoot. Photo from the client's Drive. These are fresh roses, so do not call them forever roses.",
+ s:"No shoot. Floarea shop photo. These are fresh roses, so do not call them forever roses.",
  ig:[["DfbqySARd1y","Floarea rose reel"],["DflBpI_AtDR","Venus et Fleur, red rose dome held against black and cream"]],
  pin:[["811703532824776230","Red rose hat box held, tree and glasses behind"],["1139058930778874965","White box, ribbon, red roses"]],
- tile:{k:"photo",img:"img/d3.jpg",pos:"50% 40%",h:"One box. A hundred roses."}},
+ tile:{k:"photo",img:"img/s03.jpg",pos:"50% 50%",h:"One box.<br>A hundred roses."}},
 {n:4,d:8,w:"Tue",f:"Carousel",p:"Gift guide",t:"The Festive Gift Guide",
  c:"Cover: pink roses with the black ribbon on deep red. Then four slides: for her, for mum, for the host, for the team. One product per slide on white with its name and price: for her, Forever Rose Bag Pink, AED 630. For mum, 30 Pink Roses Bouquet, AED 399. For the host, 30 White Roses Bouquet, AED 399. For the team, Small White Forever Rose, AED 310 each.",
  x:"The Festive Gift Guide",cap:"Christmas gift ideas in Dubai, sorted by who you are buying for. From AED 310, with same-day delivery in Dubai."+KW+"christmas gifts dubai · flower gift guide · luxury flowers dubai",
@@ -347,27 +360,27 @@ const POSTS=[
  ig:[["Dd_l7UzoSMH","Darcey designed campaign cover"],["DgVYp1jk7EY","Venus et Fleur stacked gift boxes with ribbon"]],
  pin:[["54465476742835830","Christmas gift guide carousel cover"]],
  tile:{k:"photo",img:"img/s04.jpg",pos:"50% 50%",at:"top",h:"The Festive<br>Gift Guide"}},
-{n:5,d:10,w:"Thu",f:"Reel",p:"Service story",t:"Ordered 6:02. At her door 6:58.",
- c:"Order to doorbell in five shots with a clock on screen: phone order, hands wrapping, ribbon tied, car door, her door opening. Sells the 1-hour priority delivery (AED 50 extra) in the busiest gifting month.",
- x:"Ordered 6:02. At her door 6:58.",cap:"1-hour flower delivery in Dubai. Choose priority for AED 50, and this is what that hour looks like from our side."+KW+"1 hour flower delivery dubai · same day flowers dubai · christmas delivery",
- s:"Shop, driver and a doorstep, 1 hour. The pink car if available.",
+{n:5,d:10,w:"Thu",f:"Reel",p:"Service story",t:"Room service",
+ c:"14 seconds. She taps an order on her phone. A Floarea florist walks the hotel corridor with a huge rose heart. The door opens, she smiles, she pulls out the card. Sells delivery without a single price on screen.",
+ x:"Room service.",cap:"Flower delivery in Dubai, right to the door. Same day, or add 1-hour priority for AED 50."+KW+"flower delivery dubai · same day flowers dubai · forever roses dubai",
+ s:"No shoot. Five footage: C1112 (phone), C1133 and C1132 (corridor), C1134 or C1138 (the door), C1142 (card).",snd:"A current TikTok sound, chosen on edit day.",
  ig:[["DgDD0gJxk0c","Floarea delivery reel"],["DfWf_tJtw8b","Flowers.ae same-day birthday delivery, 379K"]],
  pin:[["1113655814147683240","Courier holding a festive rose box, video"]],
- tile:{k:"photo",img:"img/s05.jpg",pos:"50% 50%",at:"top",stand:1,h:"6:02 → 6:58"}},
+ tile:{k:"photo",img:"img/s05.jpg",pos:"50% 50%",at:"top",ink:1,h:"Room service."}},
 {n:6,d:11,w:"Fri",f:"Static",p:"Signature detail",t:"Tied by hand",
  c:"Close-up of the black Floarea ribbon on a white heart box of roses. The ribbon is the most repeated brand element on the grid, so it gets its own post.",
  x:"None. The ribbon carries it.",cap:"Luxury flowers in Dubai, finished by hand. Every Floarea box leaves with this ribbon."+KW+"luxury flowers dubai · gift wrapping · floarea",
- s:"No shoot. Floarea shop photo. Swap in hands tying the bow if it is filmed with post 10.",
+ s:"No shoot. Floarea shop photo. Post 10 shows the ribbon being tied.",
  ig:[["DdJ0d3ysWEt","Floarea black ribbon post"],["DfUJJltR5V8","Floarea white ribbon post"],["DgQD662ATA-","Venus et Fleur, hands on the box"]],
  pin:[["4599653081929673088","White box, black ribbon, white linen"],["967007351247392116","White box with satin ribbon and a rose"]],
  tile:{k:"photo",img:"img/s06.jpg",pos:"50% 50%",at:"none",h:""}},
-{n:7,d:12,w:"Sat",f:"Reel",p:"Humour",t:"He came in for 12",
- c:"A customer asks for a dozen roses, sees the big bouquet, and walks out hidden behind 200. Three shots and one line of text. Builds on the pinned \"200 scream it\" reel and the 152K \"intrusive thoughts\" joke.",
- x:"He came in for 12. He left with 200.",cap:"Big rose bouquets in Dubai for when a dozen will not do. Go big this Christmas."+KW+"200 roses bouquet · big bouquet dubai · roses delivery dubai",
- s:"In store, 30 min. One male customer or team member.",
- ig:[["DakkQgtj-dD","Floarea \"intrusive thoughts\", 152K"],["DI1TYm6T8ua","Floarea \"200 scream it\""]],
- pin:[["1112248439256896668","Large red rose bouquet held in both arms"]],
- tile:{k:"photo",img:"img/s07.jpg",pos:"50% 50%",h:"He came in for 12.",reel:1}},
+{n:7,d:12,w:"Sat",f:"Reel",p:"Challenge",t:"The 60-second Christmas bouquet",
+ c:"Yazan and Joelle each get 60 seconds to build a festive bouquet from the shop floor, cut down to 15 seconds: timer on screen, the two results side by side, viewers vote in the comments. Third in the series that gave the 4.1M reel.",
+ x:"60 seconds. One bouquet.",cap:"Christmas bouquet challenge at our Dubai flower shop. Who made the better one, Yazan or Joelle? Vote below."+KW+"christmas bouquet · dubai florist · flower challenge",
+ s:"The only reel that needs a new shoot. In store, 45 min, both presenters, bright side of the shop. If it slips, use spare E11.",snd:"Their voices and the timer.",
+ ig:[["DZKr6tHETW2","Floarea blindfold challenge, 4.1M"],["DbTIdYVAdlr","Floarea guess-the-stem challenge, 37.8K"]],
+ pin:[["1003880573239664019","Bouquet-making session poster, bouquet held up"]],
+ tile:{k:"photo",img:"img/s07.jpg",pos:"50% 50%",at:"top",stand:1,h:"60 seconds.<br>One bouquet."}},
 {n:8,d:14,w:"Mon",f:"Static",p:"Card series",t:"More than just a flower: the red rose",
  c:"Next in Floarea's own \"More than just a flower\" series. Red roses fill the frame, with the title in thin white serif. What a red rose says goes in the caption.",
  x:"More than just a flower. The red rose.",cap:"What a red rose means: love said plainly. The most sent flower in Dubai this month, and every month."+KW+"red rose meaning · language of flowers · roses dubai",
@@ -382,27 +395,27 @@ const POSTS=[
  ig:[["DfO0z4DROHk","Floarea rose in a glass dome"],["DfW410TxtGO","Floarea card style"]],
  pin:[["1128644356637589667","Blush florist post templates"]],
  tile:{k:"photo",img:"img/s09.jpg",pos:"50% 50%",at:"top",ink:1,h:"Make them last."}},
-{n:10,d:17,w:"Thu",f:"Reel",p:"Making-of",t:"From our hands to your door",
- c:"Hands only: stems trimmed, red roses placed, ribbon cut and tied, card slipped in. Close, slow, sound-led. No faces, no talking.",
- x:"Made by hand.",cap:"How a Floarea Christmas arrangement is made, start to ribbon. Sound on."+KW+"florist dubai · christmas flower arrangement · behind the scenes",
- s:"Studio, 30 min. No foam or empty parts of a stand in frame.",
+{n:10,d:17,w:"Thu",f:"Reel",p:"Making-of",t:"Made by hand",
+ c:"12 seconds, close and slow. Stems go into the box in the white studio, then hands tie the black Floarea ribbon over a rose heart. The last bow pulls tight on the beat.",
+ x:"Made by hand.",cap:"How a Floarea gift is made in Dubai, first stem to last bow. Sound on."+KW+"florist dubai · christmas flower arrangement · behind the scenes",
+ s:"No shoot. August white studio: C0279 (arranging), C0272, C0365 (florist in apron). Five footage: C1104 (tying the ribbon).",snd:"Natural sound: stems, scissors, ribbon. Soft music under it.",
  ig:[["DfQGFHTA2T5","Venus et Fleur \"From our hands to your home\""],["DfPr1_bsdPC","Darcey florists at work with a text hook"],["DeHNPgHAJMZ","Amore making clip"]],
  pin:[["504614333270215719","Florist building a red rose arrangement"]],
- tile:{k:"photo",img:"img/s10.jpg",pos:"50% 50%",at:"bot",stand:1,h:"Made by hand."}},
+ tile:{k:"photo",img:"img/s10.jpg",pos:"50% 50%",at:"bot",h:"Made by hand."}},
 {n:11,d:18,w:"Fri",f:"Static",p:"Editorial",t:"For the one who has everything",
- c:"A woman holds a large pink bouquet so the flowers fill the frame. More flowers, less model.",
- x:"For the one who has everything.",cap:"Pink roses bouquet in Dubai, for the one who is impossible to buy for."+KW+"pink roses bouquet · luxury bouquet dubai · christmas gift for her",
- s:"No shoot needed. Photo from the client's Drive, cropped close to lose the neon sign. Use the full-size original.",
+ c:"Pale pink roses fill the frame, wrapped in blush paper on Floarea's deep red.",
+ x:"None. The roses carry it.",cap:"Pink roses bouquet in Dubai, for the one who is impossible to buy for."+KW+"pink roses bouquet · luxury bouquet dubai · christmas gift for her",
+ s:"No shoot. Floarea shop photo (30 Pink Roses Bouquet).",
  ig:[["DfRqXGqx8VS","Floarea pink bouquet portrait"],["DfOr39JIWa9","Darcey, hand resting on the roses"]],
  pin:[["920141767640917588","Pink bouquet filling the frame"],["967359194984627370","Woman hugging a pink bouquet indoors"],["1057431187530558669","Pink blazer and pink bouquet"]],
- tile:{k:"photo",img:"img/d11.jpg",pos:"50% 50%",h:"For the one who has everything."}},
-{n:12,d:19,w:"Sat",f:"Reel",p:"Collab",t:"Festive collab",
- c:"A Collab post with a creator or a fashion or jewellery brand: their piece, Floarea's flowers, one moment. Collabs are the account's second-best source of reach (2.3M, 893K, 30K).",
- x:"(one short line agreed with the partner)",cap:"(Partner's caption, posted as a Collab so it reaches both audiences.)"+KW+"christmas in dubai · luxury flowers dubai · gift ideas",
- s:"Needs a partner and client approval. Half a day.",
- ig:[["DXtWGGLjO0W","Floarea with Waseem Shaban, 2.3M"],["DZe8-LUszuI","Floarea creator birthday set-up, 893K"],["Df17epaOHvj","Floarea with FLAYA, 30.4K"]],
- pin:[["1115274295259561403","Woman in a dark jacket with pink roses"],["1003106517029623326","Model at a table of red roses"]],
- tile:{k:"photo",img:"img/s12.jpg",pos:"50% 50%",at:"bot",stand:1,h:"Floarea × …"}},
+ tile:{k:"photo",img:"img/s11.jpg",pos:"50% 50%",at:"none",h:""}},
+{n:12,d:19,w:"Sat",f:"Reel",p:"Collab",t:"The proposal, with FLAYA",
+ c:"15 seconds from the proposal shoot: the rose arch, petals on the floor, her hands in his, then everyone with their bouquets. A new cut, so do not repeat shots from the first FLAYA reel. Post it as a Collab so it reaches both audiences.",
+ x:"And then she said yes.",cap:"A proposal in Dubai, with a rose arch and every bouquet in the room. Flowers by Floarea, dresses by FLAYA."+KW+"proposal dubai · marry me decoration dubai · luxury flowers dubai",
+ s:"No shoot. November proposal footage. FLAYA needs to accept the Collab.",snd:"A sound from FLAYA's own account.",
+ ig:[["Df17epaOHvj","Floarea with FLAYA, 30.4K"],["Dfeh5-4R_Wb","Proposal Dubai hook reel, 174K"]],
+ pin:[["863283822378201846","Rose arch \"will you marry me\", video"]],
+ tile:{k:"photo",img:"img/s12.jpg",pos:"50% 50%",at:"bot",h:"And then<br>she said yes."}},
 {n:13,d:21,w:"Mon",f:"Static",p:"Last orders",t:"Last orders for Christmas",
  c:"White roses on Floarea's deep red. The delivery hours for 24 and 25 December and the 1-hour priority option (AED 50) go under the headline. The festive version of Floarea's own \"Forgot the flowers?\" post.",
  x:"Forgot the flowers? There is still time.",cap:"Last-minute Christmas flowers in Dubai. Order by (time) on the 24th for same-day delivery, or add 1-hour priority for AED 50."+KW+"last minute christmas gift dubai · same day flower delivery dubai",
@@ -410,13 +423,13 @@ const POSTS=[
  ig:[["Dd9Xj_8MqdM","Floarea \"Forgot the flowers?\""],["Dgb5q4GRTB3","Floarea National Day burgundy card"]],
  pin:[["911838255824879464","White box with a burgundy printed ribbon"]],
  tile:{k:"photo",img:"img/s13.jpg",pos:"50% 50%",at:"top",h:"Forgot the<br>flowers?"}},
-{n:14,d:22,w:"Tue",f:"Reel",p:"Surprise story",t:"He said it was just dinner",
- c:"The story reel the client asked for: he takes her hands, her eyes are closed, the room is revealed, her reaction. Then the flowers and decor. Small white serif text, centred.",
- x:"He said it was just dinner.",cap:"Surprise room decoration in Dubai with roses, petals and balloons. Some plans are worth keeping secret."+KW+"surprise decoration dubai · romantic room setup · rose petals",
- s:"A couple and a full set-up, half a day. Or re-cut from the Product 6 footage.",
- ig:[["DfmELiTx9WR","The Pop Shop reveal, 177K"],["DgPv16kxX3N","Marry Me Dubai, 229K"]],
- pin:[["796011302918208737","Couple in a candle-lit room, video"],["1013309984905159254","Red bouquet hiding her face"]],
- tile:{k:"photo",img:"img/s14.jpg",pos:"50% 50%",at:"bot",stand:1,h:"He said it was just dinner."}},
+{n:14,d:22,w:"Tue",f:"Reel",p:"Surprise story",t:"She thought everyone forgot",
+ c:"15 seconds. She walks into a hotel room full of balloons and petals, covers her mouth, then sits on the bed and opens the rose heart. Small white serif text, centred.",
+ x:"She thought everyone forgot.",cap:"Birthday surprise decoration in Dubai, with balloons, petals and roses waiting when the door opens."+KW+"birthday surprise dubai · room decoration dubai · balloons and flowers",
+ s:"No shoot. Five footage: C1154 (walking in), C1156 (her reaction), C1159 and C1161 (opening the heart).",snd:"A current TikTok sound, chosen on edit day.",
+ ig:[["DZe8-LUszuI","Floarea creator birthday set-up, 893K"],["DfmELiTx9WR","The Pop Shop reveal, 177K"]],
+ pin:[["796011302918208737","Couple in a candle-lit room, video"]],
+ tile:{k:"photo",img:"img/s14.jpg",pos:"50% 50%",at:"bot",h:"She thought<br>everyone forgot."}},
 {n:15,d:23,w:"Wed",f:"Carousel",p:"Festive table",t:"Dress the table",
  c:"Three table centrepieces for Christmas dinner: all white, red and white, blush. One slide each, shot from the same angle so the swipe feels like one table changing.",
  x:"Dress the table.",cap:"Christmas table flowers in Dubai: three centrepieces, delivered in time for dinner."+KW+"christmas table flowers · centrepiece dubai · festive flowers",
@@ -431,13 +444,13 @@ const POSTS=[
  ig:[["Dgd43ttMjR4","Venus et Fleur tree with rose boxes"],["DfAg7IvATNw","Venus et Fleur stacked gift boxes"]],
  pin:[["1142506999241690533","White roses on a white gift box"],["1039276051522752664","White wrapped gift, warm lights behind"]],
  tile:{k:"photo",img:"img/s16.jpg",pos:"50% 50%",at:"top",h:"Merry Christmas,<br>from Floarea."}},
-{n:17,d:26,w:"Sat",f:"Reel",p:"Game",t:"Guess how many roses",
- c:"The biggest bouquet in the shop built stem by stem in fast cuts. The count stays hidden until the end; the closest guess in the comments wins.",
- x:"Guess how many roses.",cap:"How many roses are in this bouquet? Closest guess wins. Giant rose bouquets, made in Dubai."+KW+"giant rose bouquet · 500 roses · dubai florist",
- s:"Studio, 45 min. Prize needs approval.",
- ig:[["DbTIdYVAdlr","Floarea guess-the-stem, 37.8K"],["DegTXYLipxp","Flowers.ae oversized gift, 458K"],["DctGH61oSjN","Darcey very large red bouquet"]],
- pin:[["955466877223921574","Large bouquet held, video"]],
- tile:{k:"photo",img:"img/s17.jpg",pos:"50% 50%",h:"Guess how many roses.",reel:1}},
+{n:17,d:26,w:"Sat",f:"Reel",p:"Decoration",t:"Before the guests arrive",
+ c:"15 seconds on the yacht: the marina skyline, an empty cabin, balloons going up one by one, hands tying ribbons, then the finished room. Timed for people planning New Year's Eve.",
+ x:"Before the guests arrive.",cap:"Yacht decoration in Dubai, finished before you step on board. New Year's Eve dates with @floarea.events."+KW+"yacht decoration dubai · new years eve dubai · balloon decoration",
+ s:"No shoot. October yacht footage: C5235 (skyline), C5239 and C5241 (balloons and hands), C5263, C5268 (finished cabin). Take the cover from these clips.",snd:"A current TikTok sound, chosen on edit day.",
+ ig:[["DfmELiTx9WR","The Pop Shop reveal, 177K"],["DZe8-LUszuI","Floarea creator birthday set-up, 893K"]],
+ pin:[["863283822378201846","Decorated set-up reveal, video"]],
+ tile:{k:"photo",img:"img/s17.jpg",pos:"50% 50%",at:"top",stand:"Cover from yacht clips",h:"Before the<br>guests arrive."}},
 {n:18,d:28,w:"Mon",f:"Carousel",p:"New Year's Eve",t:"The New Year's Eve Edit",
  c:"Cover: the 24K Gold Forever Rose from above. Then four pieces for the 31st in white, red and a touch of champagne. 30 White Roses Heart Box, AED 445. 60 Red Roses Heart Box, AED 745. Large White Forever Rose, AED 700. 24K Gold Forever Rose, AED 745. Pre-order message with the cut-off time on the last slide.",
  x:"The New Year's Eve Edit",cap:"New Year's Eve flowers in Dubai. Pre-order for the 31st, from AED 445."+KW+"new years eve flowers dubai · nye gift · roses and champagne",
@@ -446,12 +459,12 @@ const POSTS=[
  pin:[["933582197772883321","White roses in a gold box, layout only"],["811703532824776230","Rose box with champagne glasses"]],
  tile:{k:"photo",img:"img/s18.jpg",pos:"50% 50%",at:"top",ink:1,h:"The New Year's<br>Eve Edit"}},
 {n:19,d:29,w:"Tue",f:"Reel",p:"Year recap",t:"2026, in bloom",
- c:"The year in fast cuts: the blindfold challenge, the proposal room, National Day, the pink car, the biggest bouquets. Ends on the wordmark.",
+ c:"15 seconds, one shot per beat: the white studio, the boutique, the yacht, the hotel delivery, the proposal, the blindfold challenge, the pink car. Ends on the wordmark.",
  x:"2026, in bloom.",cap:"A year of luxury flowers in Dubai: every proposal, birthday and \"just because\". Thank you for 2026."+KW+"dubai florist · year in review · luxury flowers dubai",
- s:"No shoot. Edit from existing reels.",
+ s:"No shoot. One or two clips from every 2026 shoot, none of them already used this month.",snd:"A current TikTok sound, chosen on edit day.",
  ig:[["DZKr6tHETW2","Floarea, clip to include"],["DgcbDgVxBOL","Floarea pink car, clip to include"],["Dds1c8zAf0W","Amore trend-style fast edit, 117K"]],
  pin:[["585608757825993695","Soft pink florist feed, cover mood"]],
- tile:{k:"photo",img:"img/s19.jpg",pos:"50% 50%",h:"2026, in bloom.",reel:1}},
+ tile:{k:"photo",img:"img/s19.jpg",pos:"50% 50%",at:"bot",h:"2026, in bloom."}},
 {n:20,d:31,w:"Thu",f:"Static",p:"New Year",t:"Here's to a year in full bloom",
  c:"Three white forever roses, shot like post 1, so the month opens with one bloom and closes in full bloom.",
  x:"Here's to a year in full bloom. 2027.",cap:"Happy New Year from Floarea. Here's to a 2027 in full bloom, Dubai."+KW+"happy new year dubai · new year flowers",
@@ -462,21 +475,23 @@ const POSTS=[
 ];
 const EXTRAS=[
 {n:"E1",f:"Reel",p:"Series",t:"Flowers on four wheels",c:"Follow the pink Floarea car on a delivery run through Dubai. The 2 December car reel reached 20.6K in two days, so make it a series.",x:"Spotted in Dubai.",cap:"The pink flower car in Dubai. If you see it, someone nearby is about to have a very good day."+KW+"flower delivery dubai · pink car dubai",s:"Half a day with the car.",ig:[["DgcbDgVxBOL","Floarea pink car reel, 20.6K"]],pin:[["747175394481513536","Bouquet in a car, candid"]],tile:{k:"shoot",tone:"blush",h:"Spotted in Dubai.",sb:"Pink car, daylight"}},
-{n:"E2",f:"Static",p:"Proof",t:"The messages we keep",c:"A real customer message set as a clean card over a soft bouquet still.",x:"\"(real customer message)\"",cap:"What our customers in Dubai say after the doorbell rings."+KW+"flower delivery dubai reviews · floarea",s:"Design. Needs the customer's permission.",ig:[["DdMVvc9Ms61","Floarea petal card post"]],pin:[["908179081092491875","Large serif over roses"]],tile:{k:"photo",img:"img/p3.jpg",pos:"50% 45%",h:"The messages we keep."}},
-{n:"E3",f:"Reel",p:"Trend",t:"The angles trend, festive",c:"The front, the back, the side, the top: the voiceover trend already built for Products 2 and 7, re-shot on a Christmas piece.",x:"The front. Stunning.",cap:"Every angle of a Floarea Christmas box."+KW+"forever roses dubai · christmas gift dubai",s:"Studio, 20 min, six angles.",ig:[["Dds1c8zAf0W","Amore trend reel, 117K"]],pin:[["1089941547344678543","Rose dome unboxing, video"]],tile:{k:"photo",img:"img/s103.jpg",pos:"50% 50%",stand:1,h:"The front. Stunning."}},
-{n:"E4",f:"Static",p:"Locations",t:"Find us at FIVE",c:"A bright still of the boutique at FIVE Palm Jumeirah or FIVE Luxe JBR with one line.",x:"Find us at FIVE Palm Jumeirah and FIVE Luxe JBR.",cap:"Flower shop at FIVE Palm Jumeirah and FIVE Luxe JBR, Dubai. Walk in, or order for same-day delivery."+KW+"flower shop palm jumeirah · florist jbr",s:"No shoot. Boutique photo from the client's Drive. Confirm which branch it shows.",ig:[["DctLCoSMFEC","Floarea \"Buy her flowers\" sign post"]],pin:[["1094163672043225863","Luxury flower boutique look"]],tile:{k:"photo",img:"img/d4.jpg",pos:"50% 50%",h:"Find us at FIVE."}},
+{n:"E2",f:"Static",p:"Proof",t:"The messages we keep",c:"A real customer message set as a clean line over the Floarea gift card.",x:"\"(real customer message)\"",cap:"What our customers in Dubai say after the doorbell rings."+KW+"flower delivery dubai reviews · floarea",s:"Design. Needs the customer's permission.",ig:[["DdMVvc9Ms61","Floarea petal card post"]],pin:[["908179081092491875","Large serif over roses"]],tile:{k:"photo",img:"img/s102.jpg",pos:"50% 50%",at:"bot",h:"The messages we keep."}},
+{n:"E3",f:"Reel",p:"Trend",t:"The angles trend, black and gold",c:"The front, the back, the side, the top: the voiceover trend already built for Products 2 and 7, cut to 12 seconds on the black rose with gold leaf.",x:"The front. Stunning.",cap:"Every angle of a black forever rose with gold leaf."+KW+"forever roses dubai · christmas gift dubai",s:"No shoot. Five footage: C1123 to C1130.",ig:[["Dds1c8zAf0W","Amore trend reel, 117K"]],pin:[["1089941547344678543","Rose dome unboxing, video"]],tile:{k:"photo",img:"img/s103.jpg",pos:"50% 50%",h:"The front. Stunning."}},
+{n:"E4",f:"Static",p:"Locations",t:"Find us at FIVE",c:"A florist carries an order through the hotel, the Floarea name on the back of the shirt.",x:"Find us at FIVE Palm Jumeirah and FIVE Luxe JBR.",cap:"Flower shop at FIVE Palm Jumeirah and FIVE Luxe JBR, Dubai. Walk in, or order for same-day delivery."+KW+"flower shop palm jumeirah · florist jbr",s:"No shoot. Frame from the Five footage (C1133). September boutique photos in the Drive are an alternative.",ig:[["DctLCoSMFEC","Floarea \"Buy her flowers\" sign post"]],pin:[["1094163672043225863","Luxury flower boutique look"]],tile:{k:"photo",img:"img/s104.jpg",pos:"50% 50%",at:"bot",h:"Find us at FIVE."}},
 {n:"E5",f:"Reel",p:"Humour, Arabic",t:"Arabic shop joke",c:"A short Arabic-language joke filmed in the shop, in the style of the reel that reached 174K.",x:"(Arabic line)",cap:"(Arabic caption.)"+KW+"ورد دبي · توصيل ورد دبي",s:"In store, 20 min.",ig:[["DZPs__KAYa_","Floarea Arabic reel, 174K"]],pin:[["1126885138052461777","Candid portrait with a blush bouquet"]],tile:{k:"shoot",tone:"cream",h:"يا حرام",sb:"Shop joke, bright side of the store"}},
-{n:"E6",f:"Carousel",p:"Add-ons",t:"Make it a gift",c:"Flowers, balloons, chocolates: the three things in the bio, one slide each, on white.",x:"Flowers. Balloons. Chocolates.",cap:"Flowers, balloons and chocolates in Dubai, delivered together the same day. Bouquets from AED 185, balloons from AED 35."+KW+"balloons delivery dubai · chocolate and flowers dubai",s:"First slide from the client's Drive. Stills for the rest. Chocolates are not in the online shop: confirm product and price.",ig:[["De_s4mUsV_u","Floarea flat lay with ribbon and scissors"]],pin:[["1016828422291794251","White box, red ribbon and gift bag"]],tile:{k:"photo",img:"img/d6.jpg",pos:"50% 50%",h:"Make it a gift."}},
+{n:"E6",f:"Carousel",p:"Add-ons",t:"Make it a gift",c:"Flowers, balloons, chocolates: the three things in the bio, one slide each, on white.",x:"Flowers. Balloons. Chocolates.",cap:"Flowers, balloons and chocolates in Dubai, delivered together the same day. Bouquets from AED 185, balloons from AED 35."+KW+"balloons delivery dubai · chocolate and flowers dubai",s:"First slide is a Floarea shop photo. Stills for the rest. Chocolates are not in the online shop: confirm product and price.",ig:[["De_s4mUsV_u","Floarea flat lay with ribbon and scissors"]],pin:[["1016828422291794251","White box, red ribbon and gift bag"]],tile:{k:"photo",img:"img/s106.jpg",pos:"50% 50%",at:"top",h:"Make it a gift."}},
 {n:"E7",f:"Static",p:"Macro",t:"One is enough",c:"A single bloom, very close, on white. Rest for the eye between busy tiles.",x:"One is enough.",cap:"A single forever rose, Dubai's smallest big gesture. From AED 310."+KW+"single rose gift · forever rose dubai",s:"No shoot. Floarea shop photo.",ig:[["De90fPiAqiO","Venus et Fleur single bloom"],["Df4jn8yoefK","Darcey petal close-up"]],pin:[["631348441525341184","Soft pink, type-led post"]],tile:{k:"photo",img:"img/s107.jpg",pos:"50% 50%",h:"One is enough."}},
-{n:"E8",f:"Reel",p:"Proposal",t:"A New Year's Eve question",c:"Teaser of a proposal room for the 31st that hands over to @floarea.events for bookings.",x:"Ask before midnight.",cap:"Proposal decoration in Dubai for New Year's Eve. Set-ups by @floarea.events."+KW+"proposal dubai · marry me decoration dubai",s:"Existing Product 6 footage.",ig:[["Df17epaOHvj","Floarea with FLAYA, 30.4K"],["Dfeh5-4R_Wb","Proposal Dubai hook reel, 174K"]],pin:[["863283822378201846","Rose arch \"will you marry me\", video"]],tile:{k:"photo",img:"img/p6.jpg",pos:"50% 50%",h:"Ask before midnight.",reel:1}},
-{n:"E9",f:"Static",p:"Teaser",t:"Christmas Collection, coming soon",c:"The client's own teaser: pale roses, fir and a Christmas Collection tag. Post it only before the collection goes on sale.",x:"Christmas Collection. Coming soon.",cap:"A Christmas flower collection is coming to Dubai. Roses, fir and a little gold."+KW+"christmas flowers dubai · christmas bouquet dubai",s:"No shoot. Photo from the client's Drive. Confirm the launch date, and that this bouquet will really be sold.",ig:[["DgX7Fj_A-7a","Venus et Fleur, white festive detail"]],pin:[["631348441525341184","Soft, type-led florist post"]],tile:{k:"photo",img:"img/d9.jpg",pos:"50% 50%",h:""}}
+{n:"E8",f:"Reel",p:"Proposal",t:"A New Year's Eve question",c:"Teaser of a proposal room for the 31st that hands over to @floarea.events for bookings.",x:"Ask before midnight.",cap:"Proposal decoration in Dubai for New Year's Eve. Set-ups by @floarea.events."+KW+"proposal dubai · marry me decoration dubai",s:"No shoot. November proposal footage, using shots post 12 leaves out.",ig:[["Df17epaOHvj","Floarea with FLAYA, 30.4K"],["Dfeh5-4R_Wb","Proposal Dubai hook reel, 174K"]],pin:[["863283822378201846","Rose arch \"will you marry me\", video"]],tile:{k:"photo",img:"img/s108.jpg",pos:"50% 50%",at:"bot",h:"Ask before midnight."}},
+{n:"E9",f:"Static",p:"Teaser",t:"Christmas Collection, coming soon",c:"Red roses with eucalyptus on white. Swap in a real photo of the collection once there is one, and post it only before the collection goes on sale.",x:"Christmas Collection. Coming soon.",cap:"A Christmas flower collection is coming to Dubai. Red roses, greenery and white ribbon."+KW+"christmas flowers dubai · christmas bouquet dubai",s:"No shoot. Floarea shop photo as a stand-in. Confirm the launch date and what will be sold.",ig:[["DgX7Fj_A-7a","Venus et Fleur, white festive detail"]],pin:[["631348441525341184","Soft, type-led florist post"]],tile:{k:"photo",img:"img/s109.jpg",pos:"50% 50%",at:"top",ink:1,stand:"Stand-in photo",h:"Coming soon."}},
+{n:"E10",f:"Reel",p:"Humour",t:"He came in for 12",c:"10 seconds, three shots. A customer asks for a dozen roses, sees the big bouquet, and walks out hidden behind 150.",x:"He came in for 12. He left with 150.",cap:"Big rose bouquets in Dubai for when a dozen will not do."+KW+"150 roses bouquet · big bouquet dubai · roses delivery dubai",s:"In store, 30 min. One male customer or team member.",ig:[["DakkQgtj-dD","Floarea \"intrusive thoughts\", 152K"],["DI1TYm6T8ua","Floarea \"200 scream it\""]],pin:[["1112248439256896668","Large red rose bouquet held in both arms"]],tile:{k:"photo",img:"img/s110.jpg",pos:"50% 50%",at:"top",stand:1,h:"He came in for 12."}},
+{n:"E11",f:"Reel",p:"Game",t:"Guess how many roses",c:"10 seconds. A slow turn around the rose heart, then the question. The answer goes up in the comments the next day.",x:"Guess how many roses.",cap:"How many roses are in this heart? Closest guess gets the bragging rights. Forever roses, made in Dubai."+KW+"forever roses dubai · rose heart · dubai florist",s:"No shoot. Five footage: C1106, C1107, C1158. Ask the client for the exact count first.",snd:"A current TikTok sound, chosen on edit day.",ig:[["DbTIdYVAdlr","Floarea guess-the-stem, 37.8K"]],pin:[["955466877223921574","Large bouquet held, video"]],tile:{k:"photo",img:"img/s111.jpg",pos:"50% 50%",at:"bot",h:"Guess how many roses."}}
 ];
 
 const ICON={Reel:'<svg class="fm" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',Carousel:'<svg class="fm" viewBox="0 0 24 24"><path d="M4 8h12v12H4z"/><path d="M8 4h12v12h-2V6H8z"/></svg>',Static:''};
 function tileHTML(p,tag){
   const t=p.tile, cls="tile "+(t.k=="photo"?"photo":t.k=="shoot"?"shoot "+t.tone:t.tone);
   let inner="";
-  if(t.k=="photo") inner=`<img class="ph" src="${t.img}" alt="" style="object-position:${t.pos}"><span class="in ${t.at||""}${t.ink?" ink":""}"><span class="hd">${t.h}</span></span>${t.stand?`<span class="stand">To shoot</span>`:""}`;
+  if(t.k=="photo") inner=`<img class="ph" src="${t.img}" alt="" style="object-position:${t.pos}"><span class="in ${t.at||""}${t.ink?" ink":""}"><span class="hd">${t.h}</span></span>${t.stand?`<span class="stand">${t.stand===1?"To shoot":t.stand}</span>`:""}`;
   else if(t.k=="shoot") inner=`<span class="in"><span class="tag">To shoot</span><span class="hd">${t.h}</span><span class="sb">${t.sb}</span></span>`;
   else inner=`<img class="lg" src="img/logo-${t.tone=="wine"?"white":"black"}.png" alt=""><span class="in"><span class="hd">${t.h}</span><span class="sb">${t.sb||""}</span></span>`;
   const label=`Post ${p.n}: ${p.t}`;
@@ -492,7 +507,7 @@ function card(p,dated){
   return `<article class="post" id="p${p.n}"><div class="mini">${tileHTML(p,"div")}</div><div>
   <div class="meta"><span class="chip ${p.f}">${p.f}</span>${dated?`<b>${p.w} ${p.d} Dec</b>`:"<b>Spare</b>"}<span>${p.p}</span></div>
   <h4>${p.n}. ${p.t}</h4><p>${p.c}</p>
-  <dl><dt>On-screen text</dt><dd>${p.x}</dd><dt>Caption</dt><dd class="cap">${p.cap}</dd><dt>Shoot</dt><dd>${p.s}</dd>
+  <dl><dt>On-screen text</dt><dd>${p.x}</dd><dt>Caption</dt><dd class="cap">${p.cap}</dd><dt>Shoot</dt><dd>${p.s}</dd>${p.snd?`<dt>Sound</dt><dd>${p.snd}</dd>`:""}
   <dt>Instagram</dt><dd class="refs">${refs(p.ig,IG)}</dd><dt>Pinterest</dt><dd class="refs">${refs(p.pin,PIN)}</dd></dl></div></article>`;
 }
 document.getElementById("posts").innerHTML=POSTS.map(p=>card(p,true)).join("");

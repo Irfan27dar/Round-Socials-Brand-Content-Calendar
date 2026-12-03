@@ -15,7 +15,7 @@ s.delete_rows(2, s.max_row)
 for p in posts:
     day = dt.date(2026, 12, p["d"])
     s.append(["Floarea", "@floareauae", p["n"], day.isoformat(), day.strftime("%a"), p["f"], p["p"], f"{p['t']}: {p['c']}", p["x"], p["cap"],
-              " ; ".join(f"{IG}{i}/ ({l})" for i, l in p["ig"]), " ; ".join(f"{PIN}{i}/ ({l})" for i, l in p["pin"]), p["s"], None, None, "Pending", "Not started"])
+              " ; ".join(f"{IG}{i}/ ({l})" for i, l in p["ig"]), " ; ".join(f"{PIN}{i}/ ({l})" for i, l in p["pin"]), p["s"] + (f" Sound: {p['snd']}" if p.get("snd") else ""), None, None, "Pending", "Not started"])
     for c in s[s.max_row]: c.alignment = Alignment(wrap_text=True, vertical="top")
     Image.open(f"floarea-dec/tiles/{p['n']:02d}.png").convert("RGB").save(f"grids/floarea/{p['n']:02d}.jpg", quality=86)
 s.auto_filter.ref = s.dimensions

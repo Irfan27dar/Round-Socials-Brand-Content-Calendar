@@ -1,5 +1,6 @@
 """Crop and grade the photo behind each December tile -> img/sNN.jpg (1080x1350).
-Sources: Floarea's own shop product photos (public product feed) and frames of the client's footage.
+Sources: Floarea's own shop product photos (public product feed) and frames of the client's footage, plain and full size.
+Never AI-upscaled frames: the client dislikes the look.
 Run: uv run --with pillow --with numpy python photos.py [post numbers]"""
 import json, subprocess, sys, pathlib
 import numpy as np
@@ -13,14 +14,14 @@ def src(s):
     p = C / (s["id"] + ".jpg")
     if not p.exists():
         if "url" in s: subprocess.run(["curl", "-sfL", "-o", str(p), s["url"] + ("&" if "?" in s["url"] else "?") + "width=2600"], check=True)
-        else: subprocess.run([FF, "-v", "error", "-y", "-ss", str(s["t"]), "-i", FOOT + s["clip"], "-frames:v", "1", "-vf", "transpose=2", "-q:v", "2", str(p)], check=True, stdin=subprocess.DEVNULL)
+        else: subprocess.run([FF, "-v", "error", "-y", "-ss", str(s["t"]), "-i", FOOT + s["clip"], "-frames:v", "1", "-vf", "null" if s.get("up") else "transpose=2", "-q:v", "2", str(p)], check=True, stdin=subprocess.DEVNULL)
     return ImageOps.exif_transpose(Image.open(p)).convert("RGB")
 only = sys.argv[1:]
 for n, s in SPEC.items():
     if only and n not in only: continue
     im = src(s)
     if "pad" in s:                                                # extend the plain studio background upwards for the headline
-        w, h = im.size; n_ = round(h * s["pad"]); q = round(h * .11); strip = im.crop((0, 0, w, q)); big = Image.new("RGB", (w, h + n_))
+        w, h = im.size; n_ = round(h * s["pad"]); q = round(h * s.get("strip", .11)); strip = im.crop((0, 0, w, q)); big = Image.new("RGB", (w, h + n_))
         y_ = n_; flip = True                                      # only the top 11% is mirrored, so no product shows up twice
         while y_ > 0: y_ -= q; big.paste(ImageOps.flip(strip) if flip else strip, (0, y_)); flip = not flip
         big.paste(im, (0, n_)); im = big
