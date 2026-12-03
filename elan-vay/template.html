@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Élan December Grid</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a working plan in Élan's own toolkit colours. Analysis first, then the grid beside a detail panel, then calendar and list. */
+:root{
+  --cream:#F2EEE6; --paper:#FBF9F4; --oak:#2D2B23; --sand:#917A4A; --terra:#C1642F; --slate:#B5C6CB;
+  --line:#DCD4C4; --muted:#6B6657;
+  --display:"Montserrat","Avenir Next","Helvetica Neue",Arial,sans-serif;
+  --body:"Inter","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--cream);color:var(--oak);font:15px/1.55 var(--body)}
+main{max-width:1180px;margin:0 auto;padding:40px 20px 80px;display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:.14em;margin:0;text-wrap:balance}
+h1{font-size:30px;line-height:1.3}
+h2{font-size:18px;padding-bottom:12px;border-bottom:1px solid var(--oak)}
+h3{font-size:12px;letter-spacing:.16em;color:var(--muted)}
+p{margin:0;max-width:68ch}
+a{color:inherit}
+section{display:flex;flex-direction:column;gap:22px}
+.lede{font-size:17px;max-width:62ch}
+.eyebrow{font:500 12px var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--sand)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.stat{background:var(--paper);padding:16px;display:flex;flex-direction:column;gap:4px}
+.stat b{font:500 26px var(--display);font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.card{background:var(--paper);border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:14px}
+ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px}
+.sw{display:flex;flex-wrap:wrap;gap:8px}
+.sw div{flex:1 1 84px;min-width:84px;height:74px;display:flex;flex-direction:column;justify-content:flex-end;padding:6px 8px;font:500 11px var(--display);letter-spacing:.06em;border:1px solid var(--line)}
+.ladder{height:26px;border:1px solid var(--line);background:linear-gradient(90deg,#2D2B23,#604830 30%,#A07C54 55%,#D8C6AA 80%,#F2EEE6)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 11px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.scroll{overflow-x:auto}
+.chip{display:inline-block;font:600 10px var(--display);letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border:1px solid var(--oak);white-space:nowrap}
+.chip.Reel{background:var(--oak);color:var(--cream)}
+.chip.Carousel{background:var(--sand);color:var(--cream);border-color:var(--sand)}
+.chip.Static{background:transparent}
+.work{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:28px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:var(--paper);padding:3px;border:1px solid var(--line)}
+.tile{position:relative;padding:0;border:0;background:none;cursor:pointer;display:block;aspect-ratio:4/5;overflow:hidden}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile .n{position:absolute;left:6px;bottom:6px;background:var(--cream);color:var(--oak);font:600 10px var(--display);letter-spacing:.08em;padding:2px 6px}
+.tile[aria-pressed="true"]{outline:3px solid var(--terra);outline-offset:-3px}
+.tile:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+.detail{position:sticky;top:16px;background:var(--paper);border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:14px}
+.detail h3+p{margin-top:-8px}
+.detail .title{font:500 22px/1.3 var(--display);letter-spacing:.1em;text-transform:uppercase}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.cap{white-space:pre-wrap;background:var(--cream);padding:12px;font-size:14px}
+.dot{display:inline-block;width:14px;height:14px;border:1px solid var(--line);vertical-align:-2px;margin-right:6px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(118px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);min-width:840px}
+.cal .dow{background:var(--oak);color:var(--cream);font:500 11px var(--display);letter-spacing:.16em;text-transform:uppercase;padding:8px}
+.day{background:var(--paper);min-height:128px;padding:8px;display:flex;flex-direction:column;gap:6px;font-size:12px}
+.day.off{background:var(--cream)}
+.day .d{font:500 13px var(--display);font-variant-numeric:tabular-nums;color:var(--muted)}
+.day button{all:unset;cursor:pointer;display:flex;gap:8px;align-items:flex-start}
+.day img{width:38px;height:48px;object-fit:cover;flex:none}
+.day .t{display:flex;flex-direction:column;gap:4px;font-weight:500;line-height:1.3}
+.extras{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.note{border-left:3px solid var(--terra);padding:4px 0 4px 14px}
+@media (max-width:860px){.work{grid-template-columns:1fr}.detail{position:static}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<main>
+<header style="display:flex;flex-direction:column;gap:14px">
+  <span class="eyebrow">Élan by Nickelloh · December 2026</span>
+  <h1>December grid, built on the VAY Beauty method</h1>
+  <p class="lede">VAY's grid looks expensive for one reason: all 35 posts sit in a single warm colour band, and no tile is a flat colour card. This plan applies that discipline to Élan's own toolkit colours, with 25 dated posts and 8 spares. The month opens with the space, using the interior design renders.</p>
+</header>
+
+<section>
+  <h2>1 · What VAY Beauty does</h2>
+  <p><a href="https://www.instagram.com/vaybeauty.uae/">@vaybeauty.uae</a> is a Downtown Dubai beauty and wellness salon that opens this month. Like Élan it is pre-launch, so its whole feed is brand-building without a single price or offer. Read on 3 December 2026: 35 posts, 329 followers.</p>
+  <div class="stats">
+    <div class="stat"><b>20 · 14 · 1</b><span>reels, carousels, single images</span></div>
+    <div class="stat"><b>34 of 35</b><span>tiles with a median hue between 21° and 42° (orange-brown). The other one is black and white.</span></div>
+    <div class="stat"><b>2%</b><span>of all pixels on the grid are a cool colour</span></div>
+    <div class="stat"><b>0.37</b><span>average saturation. Muted, never grey.</span></div>
+    <div class="stat"><b>2 to 3</b><span>posts a week through November</span></div>
+  </div>
+  <div class="two">
+    <div class="card">
+      <h3>Their palette, measured from the grid</h3>
+      <div class="sw" id="vaysw"></div>
+      <p>Seven clusters, all the same hue at different brightness. Blacks stop at espresso and whites stop at warm cream, so nothing on the grid is pure black or pure white.</p>
+      <h3>How they hold it</h3>
+      <ul>
+        <li>Every tile is a photograph, a render or a soft abstract texture. Text cards sit on amber shadow or silk, never on a flat fill.</li>
+        <li>Light and dark tiles alternate. Tile brightness swings between about 28% and 73%, which gives the grid its rhythm.</li>
+        <li>Props are chosen for colour before the shoot: travertine, brass, cream leather, sand, palo santo, amber glass.</li>
+        <li>Colour that does not belong is removed or turned into the accent. One navy backdrop and one red nail are the only strong breaks.</li>
+        <li>One thin white capital typeface on everything, a big headline with a tiny sub-line, and a small header strip (brand, hairline, 2026/27) on carousels.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>What they post (my reading of the 35 posts)</h3>
+      <div class="scroll"><table>
+        <tr><th>Pillar</th><th>About</th><th>Examples</th></tr>
+        <tr><td>The space taking shape</td><td>12</td><td>"VAY is coming" parts 1 to 3, first-look renders, construction updates</td></tr>
+        <tr><td>Founder</td><td>5</td><td>"Valeriya", "What is VAY?", who it is for, the story behind one object</td></tr>
+        <tr><td>Brand philosophy</td><td>5</td><td>"Beauty as a way back to yourself", poetic type on soft shadow</td></tr>
+        <tr><td>Services and expert edits</td><td>5</td><td>"Our services", "Beauty rituals", "Brands", "New Year's nail trends"</td></tr>
+        <tr><td>A signature concept</td><td>3</td><td>"Meet The Pause", "The VAY ritual"</td></tr>
+        <tr><td>Announcements</td><td>5</td><td>Coming soon, location, hiring, a partner event</td></tr>
+      </table></div>
+      <h3>Captions</h3>
+      <ul>
+        <li>Short lines, calm voice, one idea. They end with the location, "Opening December 2026" and a follow prompt.</li>
+        <li>Trend carousels ask one question and tell people to save the post.</li>
+        <li>They use five hashtags. Élan's captions below use search keywords instead, as agreed for all our brands.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>2 · The same method in Élan's colours</h2>
+  <div class="two">
+    <div class="card">
+      <h3>Élan toolkit palette and its job on the grid</h3>
+      <div class="sw">
+        <div style="background:#F2EEE6">Cream<br>highlights, text</div>
+        <div style="background:#917A4A;color:#F2EEE6">Sand<br>mid-tones</div>
+        <div style="background:#C1642F;color:#F2EEE6">Terracotta<br>skin, lips, light</div>
+        <div style="background:#2D2B23;color:#F2EEE6">Oak<br>shadows, text</div>
+        <div style="background:#B5C6CB">Slate<br>accent only</div>
+      </div>
+      <h3>The tonal ladder every post is graded onto</h3>
+      <div class="ladder" role="img" aria-label="Gradient from Oak through warm brown and Sand to Cream"></div>
+      <p>Shadows land on Oak, mid-tones on Sand and warm brown, highlights on Cream. Élan's band sits a little more golden than VAY's (about 25° to 45°), which is what keeps it Élan and not a copy.</p>
+      <h3>What changes from the current Élan grid</h3>
+      <ul>
+        <li>Flat Terracotta, Sand, Slate and Oak cards go. Type sits on silk, plaster, sand or leaf-shadow textures in the same colours.</li>
+        <li>Neutral black-and-white founder covers go. They are toned onto the ladder so they sit with the glam shots.</li>
+        <li>Slate appears at most once in nine tiles, as a prop or backdrop, never as a card.</li>
+        <li>Tiles alternate light and dark so any nine in a row read as a checkerboard.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Grade recipe for editors (Lightroom or Resolve)</h3>
+      <ul>
+        <li>White balance warm: temperature +8 to +12, tint +3.</li>
+        <li>Blacks lifted to about 8%, whites held at 92 to 94%. No pure black, no pure white. This also keeps reels bright with open shadows.</li>
+        <li>Blue, aqua, purple and green saturation down 60 to 80. Grey apartment walls and doors should turn warm stone.</li>
+        <li>Orange saturation down 10, luminance up 5, so skin stays rich without going orange.</li>
+        <li>Split tone: shadows hue 40 at 15, highlights hue 45 at 10.</li>
+        <li>Overall saturation around 0.30 to 0.40. If one colour jumps out, it must be the subject (a red lip), and only one per tile.</li>
+      </ul>
+      <h3>Type on the tile</h3>
+      <ul>
+        <li>Wide-tracked capitals in Cream on dark tiles and Oak on light tiles, as the toolkit requires.</li>
+        <li>Header strip on every tile: wordmark, hairline, 2026/27. Borrowed from VAY and the cheapest way to make the grid look like one system.</li>
+        <li>Three or four words in the headline. Anything longer goes in the caption.</li>
+      </ul>
+      <h3>Shoot with the palette</h3>
+      <p>Bring cream silk, a travertine or sandstone slab, brass tools, dried palm, and a terracotta wall or backdrop. Dress models in cream, black or chocolate. Then the grade only has to finish the job.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>3 · The December grid</h2>
+  <p>As it will look on the profile on 31 December, newest post first. Posts are numbered 1 to 25 in posting order. The five space posts (1, 4, 5, 10 and 11) open the month. Select a tile for its brief. Tiles are mock-ups: photos and renders are real Élan material on the new grade, and textures stand in for material still to be shot.</p>
+  <div class="work">
+    <div class="grid" id="grid"></div>
+    <aside class="detail" id="detail" aria-live="polite"></aside>
+  </div>
+</section>
+
+<section>
+  <h2>4 · December calendar</h2>
+  <p>25 posts from Friday 4 December, with rest days on the 21st, 24th and 27th. 11 reels, 9 carousels, 5 statics. The space series runs in the first eleven days.</p>
+  <div class="scroll"><div class="cal" id="cal"></div></div>
+</section>
+
+<section>
+  <h2>5 · Extra posts</h2>
+  <p>Eight spares in the same system, two of them from the space renders. Use them if a post slips, or when the client confirms the missing details.</p>
+  <div class="extras" id="extras"></div>
+</section>
+
+<section>
+  <h2>6 · All posts</h2>
+  <div class="scroll"><table id="list"><tr><th>#</th><th>Date</th><th>Format</th><th>Pillar</th><th>Headline</th><th>Visual direction</th><th>Status</th></tr></table></div>
+</section>
+
+<section>
+  <h2>7 · Needed before this can run</h2>
+  <div class="two">
+    <div class="card"><h3>From the client</h3><ul>
+      <li>Opening date and location (post 24 and extra E5 stay "coming soon" until then).</li>
+      <li>Confirmation that the renders still match what is being built, and that they can be shown publicly. The floor plan in post 4 shows the full layout.</li>
+      <li>A waiting-list link for post 18.</li>
+      <li>Approval of the copy for posts 7, 16 and 22, and Nickelloh's five skin-prep steps for post 9.</li>
+      <li>Whether Élan is hiring (extra E1) and which brands are in the kit (extra E2).</li>
+    </ul></div>
+    <div class="card"><h3>To shoot (half a day)</h3><ul>
+      <li>Textures: cream silk drape, sand or linen in raking light, plaster wall with a palm shadow. These replace the generated stand-ins on posts 2, 12, 18, 20, 22 and 24.</li>
+      <li>Kit flat-lay on dark stone for post 15 and extra E2.</li>
+      <li>The space posts use the design renders dated 27 November 2025. Real footage of the finished space, nails and hair replaces them when the fit-out is done.</li>
+    </ul></div>
+  </div>
+  <p class="note">The headlines and captions are drafts in the brand voice. Facts they rely on (services, dates, location) are limited to what is already confirmed.</p>
+</section>
+</main>
+
+<script>
+const DATA = /*DATA*/[];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const VAY = [["#231812",17],["#523B2A",18],["#7D5E44",18],["#9A8065",15],["#B89A7B",12],["#BCAD9C",12],["#DACDBD",8]];
+$('#vaysw').innerHTML = VAY.map(([c,p],i)=>`<div style="background:${c};color:${i<4?'#F2EEE6':'#2D2B23'}">${c}<br>${p}%</div>`).join('');
+const posts = DATA.filter(p=>!p.extra), extras = DATA.filter(p=>p.extra);
+let current = null;
+function show(id){
+  const p = DATA.find(x=>x.id===id); current = id;
+  document.querySelectorAll('[data-id]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.id===id));
+  $('#detail').innerHTML = `
+    <div class="meta"><span class="chip ${p.fmt}">${p.fmt}</span><span>${esc(p.extra?'Extra '+p.id:'Post '+p.id+' · '+p.date)}</span><span>${esc(p.pillar)}</span></div>
+    <div class="title">${esc(p.head)}</div>
+    ${p.sub?`<p>${esc(p.sub)}</p>`:''}
+    <h3>Visual direction</h3><p>${esc(p.visual)}</p>
+    <h3>Caption draft</h3><div class="cap">${esc(p.caption)}</div>
+    <h3>Status</h3><p>${esc(p.status)}</p>
+    <h3>Colour</h3><p><span class="dot" style="background:${p.avg}"></span>${p.value} tile, average ${p.avg}</p>
+    <h3>Modelled on</h3><p><a href="${p.refurl}">${esc(p.ref)}</a></p>`;
+}
+const tile = p => `<button class="tile" data-id="${p.id}" aria-pressed="false" aria-label="${esc((p.extra?'Extra ':'Post ')+p.id+': '+p.head)}"><img src="${p.img}" alt=""><span class="n">${p.id}</span></button>`;
+$('#grid').innerHTML = [...posts].reverse().map(tile).join('');
+const last = posts[posts.length-1].id;
+$('#extras').innerHTML = extras.map(tile).join('');
+// calendar: December 2026 starts on a Tuesday
+const byDay = {}; posts.forEach(p=>byDay[p.day]=p);
+let cal = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="dow">${d}</div>`).join('') + '<div class="day off"></div>';
+for(let d=1;d<=31;d++){ const p=byDay[d];
+  cal += `<div class="day${p?'':' off'}"><span class="d">${d}</span>${p?`<button data-id="${p.id}" aria-pressed="false"><img src="${p.img}" alt=""><span class="t"><span class="chip ${p.fmt}">${p.fmt}</span>${esc(p.head)}</span></button>`:''}</div>`; }
+cal += '<div class="day off"></div>'.repeat(3);
+$('#cal').innerHTML = cal;
+$('#list').insertAdjacentHTML('beforeend', DATA.map(p=>`<tr><td>${p.id}</td><td style="white-space:nowrap">${esc(p.date)}</td><td><span class="chip ${p.fmt}">${p.fmt}</span></td><td>${esc(p.pillar)}</td><td>${esc(p.head)}</td><td>${esc(p.visual)}</td><td>${esc(p.status)}</td></tr>`).join(''));
+document.addEventListener('click', e=>{ const b=e.target.closest('[data-id]'); if(!b) return; show(b.dataset.id);
+  if(!b.closest('#grid')) $('#detail').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth', block:'nearest'}); });
+show(last);
+</script>
+</body>
+</html>

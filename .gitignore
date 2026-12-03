@@ -17,3 +17,8 @@ founder_sheet.jpg
 __pycache__/
 !grids/brand/*.png
 site/
+
+elan-tiles/space/
+elan-tiles/tiles-vay/
+elan-tiles/check_*.jpg
+elan-vay/index.html
