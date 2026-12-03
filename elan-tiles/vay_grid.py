@@ -86,23 +86,30 @@ def headline(im, head, sub, col, y=None, size=58, bottom=True):
         _, y1 = caps(d, W / 2, y, head, size, col, lead=1.42, track=size * 0.16, wt=400)
         if sub: d.line((W / 2 - 36, y1 + 26, W / 2 + 36, y1 + 26), fill=col, width=2); caps(d, W / 2, y1 + 60, sub, 22, col, track=6, wt=500)
 
-def soft(img, focus=(0.5, 0.5), zoom=1.0, r=40, k=0.5, lo=0.0, hi=1.0, gamma=1.0, motion=0):
+def lift(im, face, amt=0.6, rx=0.17, ry=0.14):
+    """Keep Nickelloh's face bright: a soft local lift on the face only (user rule: never a dark face, blurred or not)."""
+    if not face: return im
+    g = np.exp(-(((Xn - face[0]) / rx) ** 2 + ((Yn - face[1]) / ry) ** 2))[..., None]
+    a = np.asarray(im).astype(np.float32) / 255
+    return Image.fromarray(((a.clip(1e-4, 1) ** (1 / (1 + amt * g))) * 255).clip(0, 255).astype(np.uint8))
+
+def soft(img, focus=(0.5, 0.5), zoom=1.0, r=40, k=0.5, lo=0.0, hi=1.0, gamma=1.0, motion=0, face=None, amt=0.6):
     """Out-of-focus background for the 'coming soon' tiles: the picture is there, but you cannot quite see it yet."""
     im = cover(img, (W, H), focus, zoom)
     if motion: im = im.resize((max(2, W // motion), H), Image.BILINEAR).resize((W, H), Image.BICUBIC)
-    im = tone(im.filter(ImageFilter.GaussianBlur(r)), k, gamma=gamma, lo=lo, hi=hi)
+    im = lift(tone(im.filter(ImageFilter.GaussianBlur(r)), k, gamma=gamma, lo=lo, hi=hi), face, amt, 0.2, 0.17)
     return grain(np.asarray(im).astype(np.float32) / 255, 0.012) * 255
 
-def P(n, img, head, sub=None, focus=(0.5, 0.3), zoom=1.0, dark=False, k=0.45, g=None, spot=None, blur=0):
+def P(n, img, head, sub=None, focus=(0.5, 0.3), zoom=1.0, dark=False, k=0.45, g=None, spot=None, blur=0, face=None, amt=0.6):
     im = cover(img, (W, H), focus, zoom)
     if blur: im = im.filter(ImageFilter.GaussianBlur(blur))
     if dark and spot:   # low-key tile that keeps the face bright: light the face, let the room fall away
-        im = tone(im, k, gamma=0.95, hi=0.96); d = np.sqrt(((Xn - spot[0]) / 0.42) ** 2 + ((Yn - spot[1]) / 0.34) ** 2)
+        im = lift(tone(im, k, gamma=0.95, hi=0.96), face or spot, amt); d = np.sqrt(((Xn - spot[0]) / 0.42) ** 2 + ((Yn - spot[1]) / 0.34) ** 2)
         m = (0.5 + 0.5 * np.exp(-d ** 2 * 0.9))[..., None]
         im = Image.fromarray((np.asarray(im) * m + np.array(OAK) * (1 - m) * 0.55).clip(0, 255).astype(np.uint8))
         im = fade(im, OAK, 0.9, 0.5, top=0.25); hc = CREAM
     elif dark: im = fade(tone(im, k, gamma=g or 1.25, hi=0.86 if not g else 0.72), OAK, 0.92, 0.42, top=0.45); hc = CREAM
-    else: im = fade(tone(im, k, gamma=0.9, lo=0.16), (52, 44, 34), 0.93, 0.44); hc = OAK
+    else: im = fade(lift(tone(im, k, gamma=0.9, lo=0.16), face, amt, *((0.22, 0.19) if blur else (0.17, 0.14))), (52, 44, 34), 0.93, 0.44); hc = OAK
     header(im, hc); headline(im, head, sub, CREAM); save(im, n)
 def T(n, arr, head, sub=None, col=CREAM, lock=False, size=58):
     im = tex(arr); header(im, col)
@@ -212,28 +219,28 @@ def plan_tile(n, head, sub):
 # ---------- render ----------
 T(1, soft(space(5), (0.45, 0.5), 1.0, r=46, k=0.55, lo=0.5, hi=1.0), "Coming soon", "Dubai · 2027", OAK, lock=True)
 P(2, teaser("1_4"), "Red lip\nglam", "The first look", focus=(0.5, 0.36), zoom=1.35, dark=True, k=0.3)
-P(3, still(4622), "Meet the\nfounder", "The woman behind Élan", focus=(0.5, 0.3), zoom=1.15, blur=20)
+P(3, still(4622), "Meet the\nfounder", "The woman behind Élan", focus=(0.5, 0.3), zoom=1.15, blur=14, face=(0.51, 0.42), amt=1.1)
 T(4, plaster(21, 0.02, 0.36, pool=(0.7, 0.2)), "Opulence.\nIndulgence.\nElegance.", "Three words · swipe")
-P(5, still(4628), "Why Élan", "In her words", focus=(0.5, 0.25), zoom=1.15)
+P(5, still(4628), "Why Élan", "In her words", focus=(0.5, 0.25), zoom=1.15, face=(0.47, 0.37))
 P(6, teaser("2_2"), "Skin\nbefore glam", "Five steps · save this", focus=(0.5, 0.42), zoom=1.3, dark=True, k=0.4)
-scattered(7, soft(still(4610), (0.5, 0.35), 1.0, r=14, k=0.6, lo=0.5, hi=0.98, motion=28), [(150, 380, "Where"), (300, 470, "elegance"), (520, 600, "meets"), (330, 730, "extravagance")], OAK)
+scattered(7, soft(still(4610), (0.5, 0.35), 1.0, r=14, k=0.6, lo=0.5, hi=0.98, motion=28, face=(0.5, 0.2), amt=0.9), [(150, 380, "Where"), (300, 470, "elegance"), (520, 600, "meets"), (330, 730, "extravagance")], OAK)
 P(8, teaser("2_5"), "Bridal\nglow", "Soft, lit from within", focus=(0.5, 0.32), zoom=1.25, dark=True, k=0.3)
-P(9, still(4630), "Five things\nI live by", focus=(0.5, 0.25), zoom=1.2)
+P(9, still(4630), "Five things\nI live by", focus=(0.5, 0.25), zoom=1.2, face=(0.55, 0.4))
 T(10, leafshadow(41, 0.05, 0.42), "The details\nmatter", "Inside the kit")
-P(11, still(4606), "Who is\nÉlan for?", "Swipe", focus=(0.5, 0.28), zoom=1.1)
+P(11, still(4606), "Who is\nÉlan for?", "Swipe", focus=(0.5, 0.28), zoom=1.1, face=(0.5, 0.42))
 P(12, teaser("1_3"), "Behind\nthe brush", "Sound on", focus=(0.5, 0.38), zoom=1.3, dark=True, k=0.4)
 T(13, leafshadow(51, 0.6, 0.97), "Be first\nin the chair", "Join the list · link in bio", OAK)
-P(14, still(4605), "On being\nunderestimated", focus=(0.5, 0.3), zoom=1.1, dark=True, k=0.45, spot=(0.49, 0.32))
+P(14, still(4605), "On being\nunderestimated", focus=(0.5, 0.3), zoom=1.1, dark=True, k=0.45, spot=(0.47, 0.4), face=(0.44, 0.46), amt=0.9)
 T(15, silk(61, 0.66, 0.99, ang=0.5, freq=7), "A season of\nindulgence", "With love, Élan", OAK)
 P(16, teaser("1_5"), "New Year's Eve\nglam", "The Élan edit", focus=(0.5, 0.34), zoom=1.3, dark=True, k=0.3)
 T(17, sand(71, 0.52, 0.9), "The Élan\nritual", "What to expect", OAK)
 P(18, still(4610), "2026,\nin the making", focus=(0.5, 0.35), zoom=1.0, dark=True, k=0.45, spot=(0.51, 0.3))
-P(19, still(4611), "A letter to\nthe woman I was", focus=(0.5, 0.3), zoom=1.0)
+P(19, still(4611), "A letter to\nthe woman I was", focus=(0.5, 0.3), zoom=1.0, face=(0.47, 0.28))
 T(20, soft(space(14), (0.6, 0.5), 1.0, r=34, k=0.55, hi=0.62, gamma=1.15), "2027. The year of Élan.", "Coming soon", lock=True)
 T(21, plaster(91, 0.6, 0.97), "Join the\nartists", "Élan is hiring", OAK)
 T(22, leafshadow(92, 0.04, 0.4), "What we\nwork with", "Good glam starts with good choices")
-P(23, still(4621), "“Founder quote\ngoes here”", "Nickelloh Ferguson", focus=(0.5, 0.3), zoom=1.15)
-P(24, still(4588), "POV: you're\nbuilding a brand", focus=(0.5, 0.33), zoom=1.3, dark=True, k=0.45, spot=(0.45, 0.62))
+P(23, still(4621), "“Founder quote\ngoes here”", "Nickelloh Ferguson", focus=(0.5, 0.3), zoom=1.15, face=(0.5, 0.47))
+P(24, still(4588), "POV: you're\nbuilding a brand", focus=(0.5, 0.33), zoom=1.3, dark=True, k=0.45, spot=(0.45, 0.62), amt=0.9)
 T(25, sand(93, 0.02, 0.38), "Find us\n(location)", "Dubai")
 P(26, teaser("1_5"), "The finished\nlook", focus=(0.5, 0.36), zoom=1.15, dark=True, k=0.3)
 
