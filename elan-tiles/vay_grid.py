@@ -86,30 +86,31 @@ def headline(im, head, sub, col, y=None, size=58, bottom=True):
         _, y1 = caps(d, W / 2, y, head, size, col, lead=1.42, track=size * 0.16, wt=400)
         if sub: d.line((W / 2 - 36, y1 + 26, W / 2 + 36, y1 + 26), fill=col, width=2); caps(d, W / 2, y1 + 60, sub, 22, col, track=6, wt=500)
 
-def lift(im, face, amt=0.6, rx=0.17, ry=0.14):
-    """Keep Nickelloh's face bright: a soft local lift on the face only (user rule: never a dark face, blurred or not)."""
+def lift(im, orig, face, amt=0.9, rx=0.17, ry=0.14):
+    """Keep Nickelloh's skin natural: inside a soft mask over the face the grade is taken off and the
+    original photo shows through (user rule: never a dark face, never a washed-out one, blurred or not)."""
     if not face: return im
-    g = np.exp(-(((Xn - face[0]) / rx) ** 2 + ((Yn - face[1]) / ry) ** 2))[..., None]
-    a = np.asarray(im).astype(np.float32) / 255
-    return Image.fromarray(((a.clip(1e-4, 1) ** (1 / (1 + amt * g))) * 255).clip(0, 255).astype(np.uint8))
+    g = np.exp(-(((Xn - face[0]) / rx) ** 2 + ((Yn - face[1]) / ry) ** 2))[..., None] ** 0.7 * min(amt, 1.0)
+    a = np.asarray(im).astype(np.float32); o = np.asarray(orig).astype(np.float32)
+    return Image.fromarray((a * (1 - g) + o * g).clip(0, 255).astype(np.uint8))
 
 def soft(img, focus=(0.5, 0.5), zoom=1.0, r=40, k=0.5, lo=0.0, hi=1.0, gamma=1.0, motion=0, face=None, amt=0.6):
     """Out-of-focus background for the 'coming soon' tiles: the picture is there, but you cannot quite see it yet."""
     im = cover(img, (W, H), focus, zoom)
     if motion: im = im.resize((max(2, W // motion), H), Image.BILINEAR).resize((W, H), Image.BICUBIC)
-    im = lift(tone(im.filter(ImageFilter.GaussianBlur(r)), k, gamma=gamma, lo=lo, hi=hi), face, amt, 0.2, 0.17)
+    im = im.filter(ImageFilter.GaussianBlur(r)); im = lift(tone(im, k, gamma=gamma, lo=lo, hi=hi), im, face, amt, 0.2, 0.17)
     return grain(np.asarray(im).astype(np.float32) / 255, 0.012) * 255
 
 def P(n, img, head, sub=None, focus=(0.5, 0.3), zoom=1.0, dark=False, k=0.45, g=None, spot=None, blur=0, face=None, amt=0.6):
     im = cover(img, (W, H), focus, zoom)
     if blur: im = im.filter(ImageFilter.GaussianBlur(blur))
     if dark and spot:   # low-key tile that keeps the face bright: light the face, let the room fall away
-        im = lift(tone(im, k, gamma=0.95, hi=0.96), face or spot, amt); d = np.sqrt(((Xn - spot[0]) / 0.42) ** 2 + ((Yn - spot[1]) / 0.34) ** 2)
+        im = lift(tone(im, k, gamma=0.95, hi=0.96), im, face or spot, amt); d = np.sqrt(((Xn - spot[0]) / 0.42) ** 2 + ((Yn - spot[1]) / 0.34) ** 2)
         m = (0.5 + 0.5 * np.exp(-d ** 2 * 0.9))[..., None]
         im = Image.fromarray((np.asarray(im) * m + np.array(OAK) * (1 - m) * 0.55).clip(0, 255).astype(np.uint8))
         im = fade(im, OAK, 0.9, 0.5, top=0.25); hc = CREAM
     elif dark: im = fade(tone(im, k, gamma=g or 1.25, hi=0.86 if not g else 0.72), OAK, 0.92, 0.42, top=0.45); hc = CREAM
-    else: im = fade(lift(tone(im, k, gamma=0.9, lo=0.16), face, amt, *((0.22, 0.19) if blur else (0.17, 0.14))), (52, 44, 34), 0.93, 0.44); hc = OAK
+    else: im = fade(lift(tone(im, k, gamma=0.9, lo=0.16), im, face, amt, *((0.22, 0.19) if blur else (0.17, 0.14))), (52, 44, 34), 0.93, 0.44); hc = OAK
     header(im, hc); headline(im, head, sub, CREAM); save(im, n)
 def T(n, arr, head, sub=None, col=CREAM, lock=False, size=58):
     im = tex(arr); header(im, col)
