@@ -14,7 +14,7 @@ PINS = {"coming": ("897905244478994028", "'coming soon' salon announcement"), "f
 # tile number per serial comes from the running order in vay_grid.py
 src = open("elan-tiles/vay_grid.py").read()
 order = eval(re.search(r"ORDER = (\[.*?\])\n", src, re.S).group(1))
-TILE = {**{i + 1: i + 1 for i in range(20)}, "S1": 27, "S2": 28, "S3": 29, "S4": 30, "S5": 31}
+TILE = {**{i + 1: i + 1 for i in range(20)}, "S1": 27, "S2": 28, "S3": 29, "S4": 30, "S5": 31, "N1": 34, "N2": 35, "N3": 36, "N4": 37}
 wb = load_workbook(F); s = wb["Élan Dec posts"]
 head = [c.value for c in s[1]]; s.delete_rows(2, s.max_row)
 for i, p in enumerate(posts):

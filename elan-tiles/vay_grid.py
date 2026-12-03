@@ -204,10 +204,27 @@ EXTRAS += [
  ("E7", "Extra", "Static", "Space", "Dark", "Take\na seat", "Hair at Élan", "Hair stations render. Spare for the space series.", "Hair styling stations at Élan, a luxury beauty salon in Dubai.", RS, "space"),
  ("E8", "Extra", "Static", "Space", "Light", "Every corner,\nconsidered", None, "Corridor render with the fluted wall and lit shelving.", "Interior details of a luxury beauty salon in Dubai.", RS, "space"),
 ]
+# ---------- site shoot, 26 Nov (Ankit): two carousels and two reels that replace founder portraits ----------
+REF.update({"rituals": ("VAY 'Beauty Rituals' carousel", IG + "p/Df377vIDQDj/"), "vsreal": ("VAY 'What people think opening a salon looks like' reel", IG + "reel/DfexVJct75r/"),
+            "valeriya": ("VAY 'Valeriya' carousel", IG + "p/DfZLFk6DdZF/"), "site": ("VAY site details reel", IG + "reel/Dbcy6_atkKL/")})
+SITE = [
+ ("N1", "", "Carousel", "Space", "Dark", "Coming\nsoon", "You're not meant to see it yet", "Five slides from the site shoot: Coming soon, The plan, The hands, The hair, then the lockup over a blurred arch. Her back and hands only, no face.",
+  "Something new is coming to Dubai: a luxury beauty salon for hair, nails and beauty.\nYou're not meant to see it yet.", "Ready; copy for client approval", "rituals"),
+ ("N2", "", "Carousel", "Founder", "Light", "Nickelloh", "Founder of Élan by Nickelloh", "Five slides: one portrait, then four lines in her own words from the 'Why Élan' recording, over the site. Replaces three separate founder reels.",
+  "Meet Nickelloh, founder of Élan, a luxury beauty salon coming to Dubai.\n\"A name had to do more than sound beautiful. It had to describe a feeling.\"", "Ready; copy for client approval", "valeriya"),
+ ("N3", "", "Reel", "Space", "Light", "Something\nis coming", "Sound on", "15 second reel cut to the beat: grinder, plaster, floor plan, hair, the pink skirt through the doorway. Opens and closes out of focus.",
+  "Inside the build of a new luxury beauty salon in Dubai.\nSomething is coming.", "Reel ready (v1)", "site"),
+ ("N4", "", "Reel", "Founder", "Dark", "Opening a salon\nvs reality", "Sound on", "19 second reel: the outfit, the bag, the hair, then a dark card and what it actually looks like. She walks out of the salon small in the frame on the cover.",
+  "What people think opening a beauty salon in Dubai looks like, and what it actually looks like.\nWhich part surprised you?", "Reel ready (v1); labels for client approval", "vsreal"),
+]
+EXTRAS += [("E9", "Extra", "Reel", "Hair", "Dark", "Twelve months\nfor this hair", "Her words", "Nickelloh on site, holding the extensions: 12 months of sourcing. Clip 468 is the cleanest take. Confirm the 'only provider in the UAE' claim before it is used.",
+  "Raw human hair extensions in Dubai: twelve months of sourcing, in the founder's words.", "To edit from site footage", "site")]
+for e_, k_ in (("E10", 3), ("E11", 5), ("E12", 14), ("E13", 6)):      # moved out of the dated grid: too many founder portraits
+    p_ = next(p for p in POSTS if p[0] == k_); EXTRAS.append((e_, "Extra") + p_[2:])
 # running order: the space series opens the month; the original 20 keep their order. Light and dark still alternate.
 import datetime
-ORDER = [("S1", 4), (1, 5), (2, 6), ("S2", 7), ("S3", 8), (3, 9), (4, 10), (5, 11), (6, 12), ("S4", 13), ("S5", 14), (7, 15), (8, 16), (9, 17), (10, 18),
-         (11, 19), (12, 20), (13, 22), (14, 23), (15, 25), (16, 26), (17, 28), (18, 29), (20, 30), (19, 31)]
+ORDER = [("S1", 4), (1, 5), (2, 6), ("S2", 7), ("S3", 8), ("N2", 9), (4, 10), ("N3", 11), ("N1", 12), ("S4", 13), ("S5", 14), (7, 15), (8, 16), (9, 17), (10, 18),
+         (11, 19), (12, 20), (13, 22), ("N4", 23), (15, 25), (16, 26), (17, 28), (18, 29), (20, 30), (19, 31)]
 def space(n): return Image.open(f"space/r-{n:02d}.jpg").convert("RGB")
 def plan_tile(n, head, sub):
     im = tex(silk(15, 0.7, 0.99, ang=0.7, freq=6)); header(im, OAK)
@@ -224,18 +241,20 @@ P(3, still(4622), "Meet the\nfounder", "The woman behind Élan", focus=(0.5, 0.3
 T(4, plaster(21, 0.02, 0.36, pool=(0.7, 0.2)), "Opulence.\nIndulgence.\nElegance.", "Three words · swipe")
 P(5, still(4628), "Why Élan", "In her words", focus=(0.5, 0.25), zoom=1.15, face=(0.47, 0.37))
 P(6, teaser("2_2"), "Skin\nbefore glam", "Five steps · save this", focus=(0.5, 0.42), zoom=1.3, dark=True, k=0.4)
-scattered(7, soft(still(4610), (0.5, 0.35), 1.0, r=14, k=0.6, lo=0.5, hi=0.98, motion=28, face=(0.5, 0.2), amt=0.9), [(150, 380, "Where"), (300, 470, "elegance"), (520, 600, "meets"), (330, 730, "extravagance")], OAK)
+from site_lib import grab, expose
+def site(n, t, ev=1.0): return expose(grab(n, t), ev)
+scattered(7, soft(site(479, 1.2), (0.5, 0.4), 1.0, r=26, k=0.7, lo=0.5, hi=0.98), [(150, 380, "Where"), (300, 470, "elegance"), (520, 600, "meets"), (330, 730, "extravagance")], OAK)
 P(8, teaser("2_5"), "Bridal\nglow", "Soft, lit from within", focus=(0.5, 0.32), zoom=1.25, dark=True, k=0.3)
-P(9, still(4630), "Five things\nI live by", focus=(0.5, 0.25), zoom=1.2, face=(0.55, 0.4))
+P(9, site(457, 1.6), "Five things\nI live by", focus=(0.5, 0.3), k=0.3)
 T(10, leafshadow(41, 0.05, 0.42), "The details\nmatter", "Inside the kit")
-P(11, still(4606), "Who is\nÉlan for?", "Swipe", focus=(0.5, 0.28), zoom=1.1, face=(0.5, 0.42))
+P(11, site(436, 2.5), "Who is\nÉlan for?", "Swipe", focus=(0.5, 0.62), k=0.3)
 P(12, teaser("1_3"), "Behind\nthe brush", "Sound on", focus=(0.5, 0.38), zoom=1.3, dark=True, k=0.4)
 T(13, leafshadow(51, 0.6, 0.97), "Be first\nin the chair", "Join the list · link in bio", OAK)
 P(14, still(4605), "On being\nunderestimated", focus=(0.5, 0.3), zoom=1.1, dark=True, k=0.45, spot=(0.47, 0.4), face=(0.44, 0.46), amt=0.9)
 T(15, silk(61, 0.66, 0.99, ang=0.5, freq=7), "A season of\nindulgence", "With love, Élan", OAK)
 P(16, teaser("1_5"), "New Year's Eve\nglam", "The Élan edit", focus=(0.5, 0.34), zoom=1.3, dark=True, k=0.3)
 T(17, sand(71, 0.52, 0.9), "The Élan\nritual", "What to expect", OAK)
-P(18, still(4610), "2026,\nin the making", focus=(0.5, 0.35), zoom=1.0, dark=True, k=0.45, spot=(0.51, 0.3))
+P(18, site(476, 6.4), "2026,\nin the making", focus=(0.5, 0.45), dark=True, k=0.5, g=1.1)
 P(19, still(4611), "A letter to\nthe woman I was", focus=(0.5, 0.3), zoom=1.0, face=(0.47, 0.28))
 T(20, soft(space(14), (0.6, 0.5), 1.0, r=34, k=0.55, hi=0.62, gamma=1.15), "2027. The year of Élan.", "Coming soon", lock=True)
 T(21, plaster(91, 0.6, 0.97), "Join the\nartists", "Élan is hiring", OAK)
@@ -252,7 +271,12 @@ P(30, space(13), "Élan is\ncoming", "Part 3 · The VIP room", focus=(0.6, 0.5),
 P(31, space(14), "The\ncafé bar", "Stay a little longer", focus=(0.6, 0.5), dark=True, k=0.5, g=1.1)
 P(32, space(10), "Take\na seat", "Hair at Élan", focus=(0.7, 0.5), dark=True, k=0.5, g=1.1)
 P(33, space(11), "Every corner,\nconsidered", focus=(0.5, 0.5), k=0.5)
-TILE = {**{i + 1: i + 1 for i in range(20)}, **{f"E{i + 1}": 21 + i for i in range(6)}, "S1": 27, "S2": 28, "S3": 29, "S4": 30, "S5": 31, "E7": 32, "E8": 33}
+for n_, c_ in ((34, "a1"), (35, "b1")): Image.open(f"carousels/{c_}.jpg").save(f"{OUT}/{n_}.jpg", quality=94)
+P(36, site(428, 2.85, 0.8), "Something\nis coming", "Sound on", focus=(0.5, 0.36), k=0.6)
+im = fade(cover(site(472, 3.3, 1.5), (W, H), (0.7, 0.835), 1.15), (45, 38, 30), 0.9, 0.5, top=0.35)   # whole-frame exposure only, so her face stays natural
+header(im, CREAM); headline(im, "Opening a salon\nvs reality", "Sound on", CREAM); save(im, 37)
+P(38, site(471, 2.2), "Twelve months\nfor this hair", "Her words", focus=(0.5, 0.5), dark=True, k=0.4, g=1.0)
+TILE = {**{i + 1: i + 1 for i in range(20)}, **{f"E{i + 1}": 21 + i for i in range(6)}, "S1": 27, "S2": 28, "S3": 29, "S4": 30, "S5": 31, "E7": 32, "E8": 33, "N1": 34, "N2": 35, "N3": 36, "N4": 37, "E9": 38, "E10": 3, "E11": 5, "E12": 14, "E13": 6}
 
 # ---------- preview sheet: 3 columns, newest first, as Instagram shows it ----------
 tw_, th = 360, 450
@@ -261,7 +285,7 @@ S = Image.new("RGB", (3 * tw_ + 8, 9 * (th + 4)), (255, 255, 255))
 for k_, n in enumerate(seq):
     S.paste(Image.open(f"{OUT}/{n:02d}.jpg").resize((tw_, th), Image.LANCZOS), ((k_ % 3) * (tw_ + 4), (k_ // 3) * (th + 4)))
 S.save("vay_grid_preview.jpg", quality=88)
-E = Image.new("RGB", (8 * (tw_ + 4), th), (255, 255, 255))
+E = Image.new("RGB", (len(EXTRAS) * (tw_ + 4), th), (255, 255, 255))
 for i, e in enumerate(EXTRAS): E.paste(Image.open(f"{OUT}/{TILE[e[0]]:02d}.jpg").resize((tw_, th), Image.LANCZOS), (i * (tw_ + 4), 0))
 E.save("vay_extras_preview.jpg", quality=88)
 
@@ -274,12 +298,18 @@ def b64(n, w=540):
     im = Image.open(f"{OUT}/{n:02d}.jpg").resize((w, round(w * 1.25)), Image.LANCZOS); b = io.BytesIO(); im.save(b, "JPEG", quality=80)
     return "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode()
 data = []
-byid = {p[0]: p for p in POSTS + SPACE + EXTRAS}
+byid = {p[0]: p for p in POSTS + SPACE + SITE + EXTRAS}
+def slides(k):
+    if k not in ("N1", "N2"): return []
+    o = []
+    for i in range(1, 6):
+        b = io.BytesIO(); Image.open(f"carousels/{'a' if k == 'N1' else 'b'}{i}.jpg").resize((432, 540), Image.LANCZOS).save(b, "JPEG", quality=80); o.append("data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode())
+    return o
 def item(p, day=None, serial=None):
-    n = TILE[p[0]]; sp = p[10] == "space"
+    n = TILE[p[0]]; sp = p[10] == "space" or p[0] in ("N1", "N3")
     date = datetime.date(2026, 12, day).strftime("%a ") + f"{day} Dec" if day else "Extra"
     return dict(id=str(serial or p[0]), day=day or 0, date=date, fmt=p[2], pillar=p[3], value=p[4], head=p[5].replace("\n", " ") or "Where elegance meets extravagance", sub=p[6] or "",
-                visual=p[7], caption=p[8] + (KW2 if sp else KW), status=p[9], ref=REF[p[10]][0], refurl=REF[p[10]][1], avg=stats(n), img=b64(n), extra=day is None, space=sp)
+                visual=p[7], caption=p[8] + (KW2 if sp else KW), status=p[9], ref=REF[p[10]][0], refurl=REF[p[10]][1], avg=stats(n), img=b64(n), extra=day is None, space=sp, slides=slides(p[0]))
 for i_, (k, day) in enumerate(ORDER): data.append(item(byid[k], day, i_ + 1))   # serial = posting order
 for e in EXTRAS: data.append(item(e))
 os.makedirs("../elan-vay", exist_ok=True)

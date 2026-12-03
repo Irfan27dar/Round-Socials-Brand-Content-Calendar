@@ -77,7 +77,7 @@ th{font:500 11px var(--display);letter-spacing:.14em;text-transform:uppercase;co
 <header style="display:flex;flex-direction:column;gap:14px">
   <span class="eyebrow">Élan by Nickelloh · December 2026</span>
   <h1>December grid, built on the VAY Beauty method</h1>
-  <p class="lede">VAY's grid looks expensive for one reason: all 35 posts sit in a single warm colour band, and no tile is a flat colour card. This plan applies that discipline to Élan's own toolkit colours, with 25 dated posts and 8 spares. The month opens with the space, using the interior design renders.</p>
+  <p class="lede">VAY's grid looks expensive for one reason: all 35 posts sit in a single warm colour band, and no tile is a flat colour card. This plan applies that discipline to Élan's own toolkit colours, with 25 dated posts and 13 spares. The month opens with the space, using the interior design renders.</p>
 </header>
 
 <section>
@@ -144,7 +144,7 @@ th{font:500 11px var(--display);letter-spacing:.14em;text-transform:uppercase;co
       <h3>What changes from the current Élan grid</h3>
       <ul>
         <li>Flat Terracotta, Sand, Slate and Oak cards go. Type sits on silk, plaster, sand or leaf-shadow textures in the same colours.</li>
-        <li>Blur as the teaser: posts 1, 2, 5, 6, 12 and 24 show the space and the founder out of focus, so the grid hints at Élan before it shows it. The space sharpens across the three "Élan is coming" parts.</li>
+        <li>Blur as the teaser: posts 1, 2, 5, 12 and 24 show the space out of focus, so the grid hints at Élan before it shows it. The space sharpens across the three "Élan is coming" parts.</li>
         <li>Neutral black-and-white founder covers go. They are toned onto the ladder so they sit with the glam shots.</li>
         <li>Slate appears at most once in nine tiles, as a prop or backdrop, never as a card.</li>
         <li>Tiles alternate light and dark so any nine in a row read as a checkerboard.</li>
@@ -183,13 +183,13 @@ th{font:500 11px var(--display);letter-spacing:.14em;text-transform:uppercase;co
 
 <section>
   <h2>4 · December calendar</h2>
-  <p>25 posts from Friday 4 December, with rest days on the 21st, 24th and 27th. 11 reels, 9 carousels, 5 statics. The space series runs in the first eleven days.</p>
+  <p>25 posts from Friday 4 December, with rest days on the 21st, 24th and 27th. 10 reels, 10 carousels, 5 statics. The space series runs in the first eleven days.</p>
   <div class="scroll"><div class="cal" id="cal"></div></div>
 </section>
 
 <section>
   <h2>5 · Extra posts</h2>
-  <p>Eight spares in the same system, two of them from the space renders. Use them if a post slips, or when the client confirms the missing details.</p>
+  <p>Thirteen spares in the same system. Three founder reels (E10 to E12) moved here so the grid shows Nickelloh's face on three covers (posts 6, 19 and 25), not eight. Use them if a post slips, or when the client confirms the missing details.</p>
   <div class="extras" id="extras"></div>
 </section>
 
@@ -209,7 +209,7 @@ th{font:500 11px var(--display);letter-spacing:.14em;text-transform:uppercase;co
       <li>Whether Élan is hiring (extra E1) and which brands are in the kit (extra E2).</li>
     </ul></div>
     <div class="card"><h3>To shoot (half a day)</h3><ul>
-      <li>Textures: cream silk drape, sand or linen in raking light, plaster wall with a palm shadow. These replace the generated stand-ins on posts 18, 20 and 22. Posts 2, 12 and 24 now sit on blurred renders and a blurred founder frame instead.</li>
+      <li>Textures: cream silk drape, sand or linen in raking light, plaster wall with a palm shadow. These replace the generated stand-ins on posts 18, 20 and 22. Posts 2, 12 and 24 now sit on blurred views of the space instead.</li>
       <li>Kit flat-lay on dark stone for post 15 and extra E2.</li>
       <li>The space posts use the design renders dated 27 November 2025. Real footage of the finished space, nails and hair replaces them when the fit-out is done.</li>
     </ul></div>
@@ -233,6 +233,7 @@ function show(id){
     <div class="meta"><span class="chip ${p.fmt}">${p.fmt}</span><span>${esc(p.extra?'Extra '+p.id:'Post '+p.id+' · '+p.date)}</span><span>${esc(p.pillar)}</span></div>
     <div class="title">${esc(p.head)}</div>
     ${p.sub?`<p>${esc(p.sub)}</p>`:''}
+    ${(p.slides||[]).length?`<h3>The slides</h3><div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:6px">${p.slides.map((s,i)=>`<img src="${s}" alt="Slide ${i+1}" style="width:150px;flex:none">`).join('')}</div>`:''}
     <h3>Visual direction</h3><p>${esc(p.visual)}</p>
     <h3>Caption draft</h3><div class="cap">${esc(p.caption)}</div>
     <h3>Status</h3><p>${esc(p.status)}</p>
