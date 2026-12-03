@@ -86,8 +86,16 @@ def headline(im, head, sub, col, y=None, size=58, bottom=True):
         _, y1 = caps(d, W / 2, y, head, size, col, lead=1.42, track=size * 0.16, wt=400)
         if sub: d.line((W / 2 - 36, y1 + 26, W / 2 + 36, y1 + 26), fill=col, width=2); caps(d, W / 2, y1 + 60, sub, 22, col, track=6, wt=500)
 
-def P(n, img, head, sub=None, focus=(0.5, 0.3), zoom=1.0, dark=False, k=0.45, g=None, spot=None):
+def soft(img, focus=(0.5, 0.5), zoom=1.0, r=40, k=0.5, lo=0.0, hi=1.0, gamma=1.0, motion=0):
+    """Out-of-focus background for the 'coming soon' tiles: the picture is there, but you cannot quite see it yet."""
     im = cover(img, (W, H), focus, zoom)
+    if motion: im = im.resize((max(2, W // motion), H), Image.BILINEAR).resize((W, H), Image.BICUBIC)
+    im = tone(im.filter(ImageFilter.GaussianBlur(r)), k, gamma=gamma, lo=lo, hi=hi)
+    return grain(np.asarray(im).astype(np.float32) / 255, 0.012) * 255
+
+def P(n, img, head, sub=None, focus=(0.5, 0.3), zoom=1.0, dark=False, k=0.45, g=None, spot=None, blur=0):
+    im = cover(img, (W, H), focus, zoom)
+    if blur: im = im.filter(ImageFilter.GaussianBlur(blur))
     if dark and spot:   # low-key tile that keeps the face bright: light the face, let the room fall away
         im = tone(im, k, gamma=0.95, hi=0.96); d = np.sqrt(((Xn - spot[0]) / 0.42) ** 2 + ((Yn - spot[1]) / 0.34) ** 2)
         m = (0.5 + 0.5 * np.exp(-d ** 2 * 0.9))[..., None]
@@ -119,11 +127,11 @@ REF = {"coming": ("VAY logo on stone, 'coming soon'", IG + "vaybeauty.uae/"), "n
 KW = "\n\nÉlan by Nickelloh · luxury beauty salon Dubai · hair · nails · makeup · bridal glam · coming soon"
 # n, date, format, pillar, value, headline, sub, visual direction, caption, asset status, vay ref
 POSTS = [
- (1, "Fri 4 Dec", "Static", "Brand", "Light", "Coming soon", "Dubai · 2027", "Lockup on cream silk. Shoot a real silk or satin drape in window light to replace the stand-in texture.",
-  "A luxury beauty salon in Dubai, coming soon.\nÉlan by Nickelloh. Where elegance meets extravagance.", "Design ready; texture to shoot", "coming"),
+ (1, "Fri 4 Dec", "Static", "Brand", "Light", "Coming soon", "Dubai · 2027", "Lockup over the reception render thrown fully out of focus: warm light and shapes, nothing readable. The first hint that there is a space.",
+  "A luxury beauty salon in Dubai, coming soon.\nÉlan by Nickelloh. Where elegance meets extravagance.", "Design ready (blurred render)", "coming"),
  (2, "Sat 5 Dec", "Reel", "Looks", "Dark", "Red lip\nglam", "The first look", "Existing Teaser 1 (Red Lip Glam). Cover frame graded onto the warm ladder so the red lip is the only strong colour.",
   "Red lip glam makeup, start to finish.\nBare skin to the finished look in fifteen seconds.", "Edit ready (Teaser 1)", "bts"),
- (3, "Mon 7 Dec", "Reel", "Founder", "Light", "Meet the\nfounder", "Nickelloh Ferguson", "Existing reel 'The Standard Part 1'. Cover from the white-suit shoot, wall warmed to Cream.",
+ (3, "Mon 7 Dec", "Reel", "Founder", "Light", "Meet the\nfounder", "The woman behind Élan", "Existing reel 'The Standard Part 1'. Cover is her portrait out of focus, so the grid asks who she is and the reel answers.",
   "Meet Nickelloh Ferguson, founder of Élan, a luxury beauty salon coming to Dubai.\n\"I've sat in the best chairs in the world. And I still saw what was missing.\"", "Edit ready", "founder"),
  (4, "Tue 8 Dec", "Carousel", "Brand", "Dark", "Opulence.\nIndulgence.\nElegance.", "Three words. Swipe.", "Four slides on dark oak plaster: cover, then one word per slide with one line on what it means in the chair.",
   "What a luxury beauty salon should feel like: opulence, indulgence, elegance.\nThree words we built Élan around.", "Design; copy for approval", "manifesto"),
@@ -131,8 +139,8 @@ POSTS = [
   "Why Nickelloh built Élan, a luxury beauty salon in Dubai.\nThe answer is shorter than you'd think.", "To edit from existing footage", "founder"),
  (6, "Fri 11 Dec", "Carousel", "Expert tips", "Dark", "Skin\nbefore glam", "Five steps. Save this.", "Macro application frame as cover, then five text slides on sand and cream textures. Steps to come from Nickelloh.",
   "How to prep skin before makeup: five steps from the artists at Élan.\nSave it for your next event.", "Cover ready; steps from founder", "services"),
- (7, "Sun 13 Dec", "Static", "Brand", "Light", "", "", "The tagline broken across a sand-ripple texture in small type. Shoot real sand or linen with raking light.",
-  "Where elegance meets extravagance.\nA luxury beauty salon, coming soon to Dubai.", "Design ready; texture to shoot", "manifesto"),
+ (7, "Sun 13 Dec", "Static", "Brand", "Light", "", "", "The tagline in small type over a motion-blurred frame of the founder in the white suit: movement and light, no detail.",
+  "Where elegance meets extravagance.\nA luxury beauty salon, coming soon to Dubai.", "Design ready (blurred still)", "manifesto"),
  (8, "Mon 14 Dec", "Reel", "Looks", "Dark", "Bridal\nglow", "Soft, lit from within", "Existing Teaser 2 (Bridal Glow, r10 cut).",
   "Bridal makeup in Dubai: a soft glow that lasts through the last dance.\nWatch the look come together.", "Edit ready (Teaser 2)", "bts"),
  (9, "Wed 16 Dec", "Reel", "Founder", "Light", "Five things\nI live by", None, "Existing reel 2 'Five Things I Live By'.",
@@ -157,7 +165,7 @@ POSTS = [
   "Building a beauty brand in Dubai: our 2026 behind the scenes.\nThe part you didn't see.", "To edit from existing footage", "journey"),
  (19, "Wed 30 Dec", "Reel", "Founder", "Light", "A letter to\nthe woman I was", None, "Founder reel 6 (take 3.2 to 29.4s).",
   "A letter to my younger self, from a beauty founder in Dubai.\nKeep going. It becomes this.", "To edit from existing footage", "founder"),
- (20, "Thu 31 Dec", "Static", "Brand", "Dark", "2027.\nThe year of Élan.", "Coming soon", "Lockup on dark oak silk. Sits in the centre of the top row, between the two founder tiles.",
+ (20, "Thu 31 Dec", "Static", "Brand", "Dark", "2027.\nThe year of Élan.", "Coming soon", "Lockup over the café bar render out of focus, dark. Sits in the centre of the top row, between the two founder tiles.",
   "2027 is the year of Élan, a new luxury beauty salon in Dubai.\nSee you on the other side.", "Design ready", "coming"),
 ]
 EXTRAS = [
@@ -173,11 +181,11 @@ REF["space"] = ("VAY 'VAY is coming' parts 1 to 3 (interior renders)", IG + "vay
 KW2 = "\n\nÉlan by Nickelloh · luxury beauty salon Dubai · nails · hair · VIP room · coming soon"
 RS = "Design render supplied (27 Nov 2025 set)"
 SPACE = [
- ("S1", "", "Reel", "Space", "Dark", "Élan is\ncoming", "Part 1 · The arrival", "Reception render, evening grade. Reel = slow push-ins across the two reception renders, 8 to 10 seconds, ending on the wordmark.",
+ ("S1", "", "Reel", "Space", "Dark", "Élan is\ncoming", "Part 1 · The arrival", "Reception render, heavily blurred on the cover. Reel = a slow focus pull from blur towards sharp that stops just short, 8 to 10 seconds, ending on the wordmark.",
   "A first look inside Élan, a new luxury beauty salon coming to Dubai.\nThis is where you arrive.", RS + "; reel to build from stills", "space"),
  ("S2", "", "Carousel", "Space", "Light", "From drawing\nto door", "The plan", "The architect's floor plan in Oak line on cream silk, then one slide per area: reception, nails, hair, pedicure lounge, VIP room, café bar.",
   "The floor plan of a luxury beauty salon in Dubai: reception, nails, hair, a pedicure lounge, a VIP room and a café bar.\nSwipe to walk through it.", "Floor plan supplied; slides to design", "space"),
- ("S3", "", "Carousel", "Space", "Dark", "Élan is\ncoming", "Part 2 · The pedicure lounge", "Pedicure lounge render as cover, then the nail corner and the hair stations.",
+ ("S3", "", "Carousel", "Space", "Dark", "Élan is\ncoming", "Part 2 · The pedicure lounge", "Pedicure lounge render as cover, half in focus: clearer than Part 1, not yet sharp. Part 3 is the first fully sharp view, so the space comes into focus across the three parts.",
   "The pedicure lounge at Élan: two chairs, warm stone, soft light.\nPart two of the space.", RS, "space"),
  ("S4", "", "Reel", "Space", "Light", "Élan is\ncoming", "Part 3 · The VIP room", "VIP room renders (arch niche and vanity), slow push-in and one dissolve between the two angles.",
   "A private VIP room for beauty appointments in Dubai.\nOne door, one guest, no rush.", RS + "; reel to build from stills", "space"),
@@ -202,13 +210,13 @@ def plan_tile(n, head, sub):
     headline(im, head, sub, OAK, y=1010, size=46, bottom=False); save(im, n)
 
 # ---------- render ----------
-T(1, silk(11, 0.62, 0.98), "Coming soon", "Dubai · 2027", OAK, lock=True)
+T(1, soft(space(5), (0.45, 0.5), 1.0, r=46, k=0.55, lo=0.5, hi=1.0), "Coming soon", "Dubai · 2027", OAK, lock=True)
 P(2, teaser("1_4"), "Red lip\nglam", "The first look", focus=(0.5, 0.36), zoom=1.35, dark=True, k=0.3)
-P(3, still(4622), "Meet the\nfounder", "Nickelloh Ferguson", focus=(0.5, 0.3), zoom=1.15)
+P(3, still(4622), "Meet the\nfounder", "The woman behind Élan", focus=(0.5, 0.3), zoom=1.15, blur=20)
 T(4, plaster(21, 0.02, 0.36, pool=(0.7, 0.2)), "Opulence.\nIndulgence.\nElegance.", "Three words · swipe")
 P(5, still(4628), "Why Élan", "In her words", focus=(0.5, 0.25), zoom=1.15)
 P(6, teaser("2_2"), "Skin\nbefore glam", "Five steps · save this", focus=(0.5, 0.42), zoom=1.3, dark=True, k=0.4)
-scattered(7, sand(31, 0.5, 0.86), [(150, 380, "Where"), (300, 470, "elegance"), (520, 600, "meets"), (330, 730, "extravagance")], OAK)
+scattered(7, soft(still(4610), (0.5, 0.35), 1.0, r=14, k=0.6, lo=0.5, hi=0.98, motion=28), [(150, 380, "Where"), (300, 470, "elegance"), (520, 600, "meets"), (330, 730, "extravagance")], OAK)
 P(8, teaser("2_5"), "Bridal\nglow", "Soft, lit from within", focus=(0.5, 0.32), zoom=1.25, dark=True, k=0.3)
 P(9, still(4630), "Five things\nI live by", focus=(0.5, 0.25), zoom=1.2)
 T(10, leafshadow(41, 0.05, 0.42), "The details\nmatter", "Inside the kit")
@@ -221,7 +229,7 @@ P(16, teaser("1_5"), "New Year's Eve\nglam", "The Élan edit", focus=(0.5, 0.34)
 T(17, sand(71, 0.52, 0.9), "The Élan\nritual", "What to expect", OAK)
 P(18, still(4610), "2026,\nin the making", focus=(0.5, 0.35), zoom=1.0, dark=True, k=0.45, spot=(0.51, 0.3))
 P(19, still(4611), "A letter to\nthe woman I was", focus=(0.5, 0.3), zoom=1.0)
-T(20, silk(81, 0.0, 0.4, ang=1.2), "2027. The year of Élan.", "Coming soon", lock=True)
+T(20, soft(space(14), (0.6, 0.5), 1.0, r=34, k=0.55, hi=0.62, gamma=1.15), "2027. The year of Élan.", "Coming soon", lock=True)
 T(21, plaster(91, 0.6, 0.97), "Join the\nartists", "Élan is hiring", OAK)
 T(22, leafshadow(92, 0.04, 0.4), "What we\nwork with", "Good glam starts with good choices")
 P(23, still(4621), "“Founder quote\ngoes here”", "Nickelloh Ferguson", focus=(0.5, 0.3), zoom=1.15)
@@ -229,9 +237,9 @@ P(24, still(4588), "POV: you're\nbuilding a brand", focus=(0.5, 0.33), zoom=1.3,
 T(25, sand(93, 0.02, 0.38), "Find us\n(location)", "Dubai")
 P(26, teaser("1_5"), "The finished\nlook", focus=(0.5, 0.36), zoom=1.15, dark=True, k=0.3)
 
-P(27, space(6), "Élan is\ncoming", "Part 1 · The arrival", focus=(0.5, 0.5), dark=True, k=0.5, g=1.1)
+P(27, space(6), "Élan is\ncoming", "Part 1 · The arrival", focus=(0.5, 0.5), dark=True, k=0.5, g=1.1, blur=30)
 plan_tile(28, "From drawing\nto door", "The plan")
-P(29, space(9), "Élan is\ncoming", "Part 2 · The pedicure lounge", focus=(0.42, 0.5), dark=True, k=0.5, g=1.1)
+P(29, space(9), "Élan is\ncoming", "Part 2 · The pedicure lounge", focus=(0.42, 0.5), dark=True, k=0.5, g=1.1, blur=11)
 P(30, space(13), "Élan is\ncoming", "Part 3 · The VIP room", focus=(0.6, 0.5), k=0.5)
 P(31, space(14), "The\ncafé bar", "Stay a little longer", focus=(0.6, 0.5), dark=True, k=0.5, g=1.1)
 P(32, space(10), "Take\na seat", "Hair at Élan", focus=(0.7, 0.5), dark=True, k=0.5, g=1.1)
