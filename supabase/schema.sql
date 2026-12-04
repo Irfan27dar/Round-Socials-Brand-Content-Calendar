@@ -69,7 +69,7 @@ alter publication supabase_realtime add table public.cal_posts, public.cal_edits
 
 -- artwork uploads: public links (like the tiles already on GitHub), only team members can upload
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('calendar', 'calendar', true, 20971520, array['image/jpeg','image/png','image/webp'])
+values ('calendar', 'calendar', true, 52428800, array['image/jpeg','image/png','image/webp','video/mp4','video/quicktime'])
 on conflict (id) do nothing;
 create policy "team uploads artwork" on storage.objects for insert to authenticated with check (bucket_id = 'calendar');
 

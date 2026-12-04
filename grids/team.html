@@ -7,7 +7,7 @@
   const LINKERR=H.get('error_code')==='otp_expired'?'That link has expired or was already used. Enter your email and choose “First time or forgot password?” for a new one.':H.get('error')?'That link did not work. Enter your email and choose “First time or forgot password?” for a new one.':'';
   if(H.get('error'))history.replaceState(null,'',location.pathname+location.search);
   const sb=supabase.createClient(CFG.url,CFG.key);
-  window.BLOB=CFG.url+'/storage/v1/object/public/calendar/';
+  window.BLOB=CFG.url+'/storage/v1/object/public/calendar/'; window.MEDIA_MB=50;
   let session=null, started=false, readyRes; const ready=new Promise(r=>readyRes=r);
   const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   const T={posts:'cal_posts',edits:'cal_edits',comments:'cal_comments'};
@@ -35,7 +35,7 @@
     async can(){return true},
     async search(q){let r=sb.from('cal_profiles').select('id,name').order('name').limit(8);q=(q||'').trim().replace(/[%_,()]/g,'');if(q)r=r.ilike('name','%'+q+'%');
       const {data}=await r;(data||[]).forEach(p=>names[p.id]={name:p.name});return(data||[]).map(p=>({id:p.id,name:p.name}))}};
-  const assets={async upload(file){const id=crypto.randomUUID();const {error}=await sb.storage.from('calendar').upload(id,file,{contentType:file.type,upsert:false});
+  const assets={async upload(file){const id=crypto.randomUUID();const {error}=await sb.storage.from('calendar').upload(id,file,{contentType:file.type,upsert:false,cacheControl:'31536000'});
     if(error){const x=new Error(error.message);x.code=/size|large|exceed/i.test(error.message)?'quota_exceeded':/mime|type/i.test(error.message)?'unsupported_type':'unavailable';throw x}return{id}}};
   window.claude={use:async n=>{await ready;return n==='db'?db:n==='user'?user:n==='assets'?assets:null}};
 
@@ -193,7 +193,7 @@ svg.ic{width:13px;height:13px;flex:none}
 .tile.img::after{display:none}
 .shot{width:100%;max-width:300px;border-radius:6px;display:block;margin:0 0 16px}
 .note{font-size:12.5px;color:var(--muted);margin:10px 0 0}
-.detail{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px 22px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px)}
+.detail{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px 22px;position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--navh,52px) + 12px)}
 .stack .detail{position:static;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 24px}
 .stack .detail .shot{grid-row:1 / span 20;max-width:220px;margin:0}
 .stack .detail>*:not(.shot){grid-column:2}
@@ -326,6 +326,31 @@ select:disabled{cursor:not-allowed}
 .thread li{border:1px solid var(--line)}
 @media (min-width:821px){.nav{flex-wrap:wrap;overflow-x:visible}}
 @media (prefers-reduced-motion:reduce){.btn:active{transform:none}}
+/* reel player and carousel viewer */
+.player{position:relative;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#0B0B0B;max-width:300px}
+.player video{display:block;width:100%;aspect-ratio:9/16;object-fit:contain}
+.player:not(.on) video{object-fit:cover}
+.bigplay{position:absolute;inset:0;margin:auto;width:68px;height:68px;border-radius:50%;border:2px solid #0B0B0B;background:#EB641D;color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:3px 3px 0 #0B0B0B}
+.bigplay svg{width:28px;height:28px;margin-left:4px}
+.player.on .bigplay{display:none}
+.player.car{max-width:380px}
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.strip::-webkit-scrollbar{display:none}
+.strip img{flex:0 0 100%;width:100%;aspect-ratio:4/5;object-fit:contain;scroll-snap-align:start;scroll-snap-stop:always;display:block}
+.strip:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.arr{position:absolute;top:calc(50% - 22px);width:44px;height:44px;border-radius:50%;border:2px solid #0B0B0B;background:#fff;color:#0B0B0B;cursor:pointer;display:grid;place-items:center}
+.arr svg{width:16px;height:16px}
+.arr.prev{left:8px}.arr.next{right:8px}
+.arr:disabled{visibility:hidden}
+.cnt{position:absolute;top:10px;right:10px;font:700 12px var(--mono);background:rgba(11,11,11,.8);color:#fff;border-radius:999px;padding:4px 10px}
+.fmt{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;background:rgba(11,11,11,.78);color:#fff;display:grid;place-items:center;pointer-events:none}
+.stack .detail .player{max-width:260px;align-self:start}
+@media (max-width:820px){.player,.player.car,.stack .detail .player{max-width:420px;margin-inline:auto}}
+.detail{scroll-margin-top:calc(env(safe-area-inset-top,0px) + var(--navh,52px) + 12px)}
+label.btn{display:inline-block;cursor:pointer;position:relative}
+label.btn input{position:absolute;inset:0;opacity:0;width:100%;height:100%;padding:0;cursor:pointer}
+label.btn:focus-within{outline:2px solid var(--focus);outline-offset:2px}
+label.btn[aria-disabled=true]{opacity:.55;pointer-events:none}
 </style>
 <div class="wrap">
   <div class="hero">
@@ -361,10 +386,28 @@ function month(){return MONTHS[mi]}
 function drawMonths(){monthSel.innerHTML=MONTHS.map((m,i)=>`<option value="${i}">${esc(m.label)}${m.brands.length?'':' (not planned yet)'}</option>`).join('');monthSel.value=mi}
 function drawNav(){const b=month().brands;nav.hidden=!b.length;nav.innerHTML=b.map((x,i)=>`<button role="tab" aria-selected="${i===cur}" data-i="${i}"><i style="background:${x.pal.mid}"></i>@${esc(x.handle)}</button>`).join('')}
 function refList(a){return a.length?`<ul class="refs">${a.map(r=>`<li><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.u.replace('https://www.','').replace(/\/$/,''))}</a> <small>${esc(r.t)}</small></li>`).join('')}</ul>`:'<p>None yet</p>'}
-function detail(d){return `<aside class="detail" aria-live="polite">${d.img?`<img class="shot" src="${esc(d.img)}" alt="Mock-up for post ${d.n}">`:''}<div class="work" id="work"></div><div class="k">Post ${d.n} · ${esc(d.d)}</div><h3>${esc(d.h)}</h3><div class="tags"><span>${esc(d.f)}</span>${d.p?`<span>${esc(d.p)}</span>`:''}${d.edited?'<span>Edited on this page</span>':''}${d.collab?'<span>Collab with main account</span>':''}</div>
+const ARROW=p=>`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${p}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const hasMedia=d=>d.f==='Reel'?!!d.vid:d.f==='Carousel'&&!!(d.slides&&d.slides.length);
+function mediaHtml(d){
+  if(hasMedia(d)&&d.f==='Reel')return `<div class="shot player" data-sig="${esc(d.vid)}"><video src="${esc(d.vid)}" controls playsinline ${d.img?`preload="none" poster="${esc(d.img)}"`:'preload="metadata"'} aria-label="Reel for post ${d.n}"></video><button class="bigplay" aria-label="Play reel">${ICON.Reel}</button></div>`;
+  if(hasMedia(d))return `<div class="shot player car" data-sig="${esc(d.slides.join())}"><div class="strip" tabindex="0" role="group" aria-label="Carousel, ${d.slides.length} slides">${d.slides.map((u,i)=>`<img src="${esc(u)}" alt="Slide ${i+1} of ${d.slides.length}">`).join('')}</div><button class="arr prev" aria-label="Previous slide" disabled>${ARROW('M10 3L5 8l5 5')}</button><button class="arr next" aria-label="Next slide"${d.slides.length<2?' disabled':''}>${ARROW('M6 3l5 5-5 5')}</button><span class="cnt" aria-live="polite">1 / ${d.slides.length}</span></div>`;
+  return d.img?`<img class="shot" src="${esc(d.img)}" alt="Mock-up for post ${d.n}">`:''}
+let stale=false;
+const slideNow=()=>{const s=view.querySelector('.strip');return s?Math.round(s.scrollLeft/(s.clientWidth||1)):0};
+function goSlide(i,jump){const s=view.querySelector('.strip');if(s)s.scrollTo({left:i*s.clientWidth,behavior:jump||matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})}
+function wirePlayer(p){
+  const v=p.querySelector('video');
+  if(v){p.querySelector('.bigplay').addEventListener('click',()=>v.play());v.addEventListener('play',()=>p.classList.add('on'));
+    v.addEventListener('pause',()=>{if(stale&&!document.fullscreenElement&&p.isConnected){stale=false;redraw(true)}});return}
+  const s=p.querySelector('.strip'), n=s.children.length, [a,b]=p.querySelectorAll('.arr'), c=p.querySelector('.cnt');
+  s.addEventListener('scroll',()=>{const i=slideNow();a.disabled=i<=0;b.disabled=i>=n-1;c.textContent=`${i+1} / ${n}`});
+  a.addEventListener('click',()=>goSlide(slideNow()-1));b.addEventListener('click',()=>goSlide(slideNow()+1));
+  s.addEventListener('keydown',e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){e.preventDefault();goSlide(Math.max(0,Math.min(n-1,slideNow()+k)))}})}
+const playing=()=>{const v=view.querySelector('video');return !!v&&(!v.paused||document.fullscreenElement===v)};
+function detail(d){return `<aside class="detail" aria-live="polite">${mediaHtml(d)}<div class="work" id="work"></div><div class="k">Post ${d.n} · ${esc(d.d)}</div><h3>${esc(d.h)}</h3><div class="tags"><span>${esc(d.f)}</span>${d.p?`<span>${esc(d.p)}</span>`:''}${d.edited?'<span>Edited on this page</span>':''}${d.collab?'<span>Collab with main account</span>':''}</div>
   <div class="k">Concept</div><p>${esc(d.c)}</p><div class="k capro">Caption</div><p class="capro">${esc(d.cap)||'None yet'}</p><div class="k">Shoot</div><p>${esc(d.shoot)}</p>
   <div class="k">Instagram reference</div>${refList(d.ig)}<div class="k">Pinterest reference</div>${refList(d.pin)}</aside>`}
-function gridView(b,posts,s){return `<div><div class="grid">${posts.map(x=>`<button class="tile ${x.f}${x.img?' img':''}" aria-pressed="${x.n===s}" data-n="${x.n}" aria-label="Post ${x.n}, ${x.f}, ${esc(x.d)}, ${esc(x.h)}">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy">`:`<span class="meta"><span>${esc(x.d)}</span>${ICON[x.f]}</span><span class="hl">${esc(x.h)}</span><span class="pil">${esc(x.p)}</span>${x.collab?'<span class="co">Collab</span>':''}`}<span class="bd" data-bd="${x.n}"></span></button>`).join('')}</div><p class="note">Newest post is top-left, the way Instagram shows a profile; the bottom row is the first week of the month.</p></div>`}
+function gridView(b,posts,s){return `<div><div class="grid">${posts.map(x=>`<button class="tile ${x.f}${x.img?' img':''}" aria-pressed="${x.n===s}" data-n="${x.n}" aria-label="Post ${x.n}, ${x.f}, ${esc(x.d)}, ${esc(x.h)}">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy">${hasMedia(x)?`<span class="fmt">${ICON[x.f]}</span>`:''}`:`<span class="meta"><span>${esc(x.d)}</span>${ICON[x.f]}</span><span class="hl">${esc(x.h)}</span><span class="pil">${esc(x.p)}</span>${x.collab?'<span class="co">Collab</span>':''}`}<span class="bd" data-bd="${x.n}"></span></button>`).join('')}</div><p class="note">Newest post is top-left, the way Instagram shows a profile; the bottom row is the first week of the month.</p></div>`}
 function calView(b,s){
   const [Y,M]=month().key.split('-').map(Number), first=new Date(Date.UTC(Y,M-1,1)), days=new Date(Date.UTC(Y,M,0)).getUTCDate(), lead=(first.getUTCDay()+6)%7;
   const byDay={}, stDay={}; b.posts.forEach(p=>{(byDay[p.iso]=byDay[p.iso]||[]).push(p)}); b.stories.forEach(x=>{(stDay[x.iso]=stDay[x.iso]||[]).push(x)});
@@ -395,8 +438,11 @@ function draw(){
   const mix=['Reel','Static','Carousel'].map(f=>`<span>${b.posts.filter(x=>x.f===f).length} ${f.toLowerCase()}s</span>`).join('')+`<span>${b.stories.length} stories</span>`;
   view.style.cssText=`--b-dark:${p.dark};--b-mid:${p.mid};--b-light:${p.light};--b-accent:${p.accent};--b-onmid:${lum(p.mid)>0.6?p.dark:p.light};--bf:${p.font}`;
   view.className=p.caps?'caps':'';
+  const oldP=view.querySelector('.player'), oldV=oldP&&oldP.querySelector('video'), wasOn=!!oldV&&!oldV.paused, at=slideNow();
   view.innerHTML=`<div class="head"><div class="avatar" style="background:${p.dark};color:${p.light};font-family:${p.font}">${esc(b.name[0])}</div><div><h2>@${esc(b.handle)}</h2><p>${esc(b.name)} · ${esc(b.niche)}</p></div><div class="mix">${mix}</div></div><div class="stsum" id="stsum"></div>
   ${mode==='stories'?storiesView(b,si):`<div class="cols${mode==='cal'?' stack':''}">${mode==='grid'?gridView(b,posts,s):calView(b,s)}${detail(d)}</div>`}`;
+  const newP=view.querySelector('.player');
+  if(newP){if(oldP&&oldP.dataset.sig===newP.dataset.sig){newP.replaceWith(oldP);if(wasOn)oldV.play().catch(()=>{});else if(!oldV)goSlide(at,true)}else wirePlayer(newP)}
   curB=b; curD=mode==='stories'?null:d; curKey=mode==='stories'?(b.stories.length?skey(b,si):null):pkey(b,d.n); refreshLive();
 }
 function redraw(keep){const y=scrollY;drawNav();draw();if(keep)scrollTo(0,y)}
@@ -405,7 +451,8 @@ $('v-grid').addEventListener('click',()=>{mode='grid';store('plan-view',mode);re
 $('v-cal').addEventListener('click',()=>{mode='cal';store('plan-view',mode);redraw(true)});
 $('v-st').addEventListener('click',()=>{mode='stories';store('plan-view',mode);redraw(true)});
 nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;store('plan-tab',cur);redraw()});
-view.addEventListener('click',e=>{const r=e.target.closest('.srow');if(r){sel['s'+mi+':'+cur]=+r.dataset.s;redraw(true);return}const t=e.target.closest('.tile,.post');if(!t)return;sel[mi+':'+cur]=+t.dataset.n;redraw(true)});
+view.addEventListener('click',e=>{const r=e.target.closest('.srow');if(r){sel['s'+mi+':'+cur]=+r.dataset.s;redraw(true);return}const t=e.target.closest('.tile,.post');if(!t)return;sel[mi+':'+cur]=+t.dataset.n;redraw(true);
+  const a=view.querySelector('.detail'), y=a.getBoundingClientRect().top; if(y>innerHeight*.6||y<0)a.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth',block:'start'})});
 
 /* ---------- shared workflow state (db capability): posts/<key> = {status, owner, due}; comments/<id> = {post, by, text, at} ---------- */
 const STATUSES=[['idea','Idea','--idle'],['review','Client review','--info'],['changes','Changes requested','--bad'],['approved','Approved','--ok'],['shooting','Shooting','--warn'],['editing','Editing','--warn'],['ready','Ready','--ok'],['posted','Posted','--idle']];
@@ -453,6 +500,7 @@ function renderWork(force){
   if(liveState==='slow')box.append(el('p',{class:'msg',text:'Shared status cannot be reached yet, so this may be out of date.'}));
   if(liveState==='error')box.append(el('p',{class:'msg err',text:'Shared status is unavailable right now.'}));
   renderEdit(box,key,ro);
+  renderMedia(box,key,ro);
   if(mode!=='stories'&&editing!==key&&curD){
     const saved=curD.cap||''; if(!(key in capDraft))capDraft[key]=saved;
     const cnt=el('span',{class:'msg',text:capDraft[key].length+' / 2200'});
@@ -496,7 +544,11 @@ function applyEdit(p,e){if(!e)return p; if(e.deleted)return null; const o={...p}
   if(!/^\d{4}-\d{2}-\d{2}$/.test(o.iso))o.iso=p.iso; if(!FORMATS.includes(o.f))o.f=p.f;
   if(Array.isArray(e.ig))o.ig=cleanRefs(e.ig); if(Array.isArray(e.pin))o.pin=cleanRefs(e.pin);
   if(typeof e.img==='string'){if(/^[A-Za-z0-9_-]{8,64}$/.test(e.img))o.img=window.BLOB+e.img; else if(e.img==='')delete o.img}
-  o.d=fmtD(o.iso); o.edited=true; return o}
+  if(OKID.test(e.vid||''))o.vid=blobUrl(e.vid);
+  if(Array.isArray(e.slides))o.slides=e.slides.filter(x=>typeof x==='string'&&OKID.test(x)).slice(0,20).map(blobUrl);
+  o.d=fmtD(o.iso); o.edited=textEdited(e); return o}
+const OKID=/^[A-Za-z0-9_-]{8,64}$/, blobUrl=id=>(window.BLOB||'/_blob/')+id;
+const textEdited=e=>!!e&&Object.keys(e).some(k=>!['vid','slides','by','at'].includes(k));
 function cleanRefs(a){return a.filter(r=>r&&typeof r.u==='string'&&r.u.startsWith('https://')).slice(0,12).map(r=>({u:r.u.slice(0,500),t:String(r.t||'open').slice(0,160)}))}
 function effective(b){
   const pre=`${month().key}_${b.handle}_`, pad=n=>String(n).padStart(2,'0');
@@ -526,7 +578,9 @@ function saveEdit(){
     if(form.img!==undefined)data.img=form.img}
   delete data.deleted; editing=null; form=null; writeErr=''; writeEdit(key,data); redraw(true)}
 function saveCaption(key,v){const prev=edits[key]||{};delete capDraft[key];writeErr='';writeEdit(key,{...prev,cap:String(v).trim().slice(0,2200),by:me&&me.id||null,at:new Date().toISOString()});redraw(true)}
-function resetEdit(key){editing=null;form=null;delete capDraft[key];delete edits[key];db.doc('edits/'+key).delete().catch(e=>{writeErr=errText(e)});redraw(true)}
+function resetEdit(key){editing=null;form=null;delete capDraft[key];const {vid,slides}=edits[key]||{};
+  if(vid||slides){writeEdit(key,{...(vid&&{vid}),...(slides&&{slides}),by:me&&me.id||null,at:new Date().toISOString()});redraw(true);return}
+  delete edits[key];db.doc('edits/'+key).delete().catch(e=>{writeErr=errText(e)});redraw(true)}
 function addPost(){
   const pre=`${month().key}_${curB.handle}_`; let n=Math.max(0,...curB.base.posts.map(p=>p.n),...Object.keys(edits).filter(k=>k.startsWith(pre)).map(k=>+(k.slice(pre.length).match(/^\d+$/)||[0])[0]))+1;
   const today=new Date().toISOString().slice(0,10), iso=today.startsWith(month().key)?today:month().key+'-01', key=pkey(curB,n);
@@ -545,12 +599,45 @@ async function pickImage(file){
   try{const r=await assets.upload(file);if(form){form.img=r.id;formMsg='Image uploaded. Select Save to apply it.'}}
   catch(e){const c=e&&e.code;formMsg=c==='unsupported_type'?'That file type is not accepted here.':c==='quota_exceeded'?'Image storage for this page is full.':'The image could not be uploaded. Try again.'}
   renderWork(true)}
+/* finished reel or carousel slides: saved straight away as vid / slides (file ids) on edits/<key> */
+const mediaMsg={}, mediaBusy={}; let confirmMedia=null;
+const maxMB=()=>window.MEDIA_MB||20;
+function saveMedia(key,patch){writeErr='';confirmMedia=null;writeEdit(key,{...(edits[key]||{}),...patch,by:me&&me.id||null,at:new Date().toISOString()});redraw(true)}
+function canPlay(file){return new Promise(res=>{const v=document.createElement('video'),u=URL.createObjectURL(file),done=x=>{clearTimeout(t);URL.revokeObjectURL(u);res(x)},t=setTimeout(()=>done(false),8000);v.preload='metadata';v.muted=true;v.onloadedmetadata=()=>done(v.videoWidth>0);v.onerror=()=>done(false);v.src=u})}
+async function addMedia(key,kind,files){
+  files=[...files]; if(!files.length||mediaBusy[key])return;
+  const say=t=>{mediaMsg[key]=t;renderWork(true)}, okType=kind==='Reel'?/^video\/(mp4|quicktime)$/:/^image\/(jpeg|png|webp)$/;
+  if(files.some(f=>!okType.test(f.type)))return say(kind==='Reel'?'Choose an MP4 or MOV video.':'Choose JPG, PNG or WebP images.');
+  if(files.some(f=>f.size>maxMB()*1048576))return say(`That file is over ${maxMB()} MB. Export a smaller 1080p version.`);
+  const had=(edits[key]&&edits[key].slides||[]).length;
+  if(kind==='Carousel'&&had+files.length>20)return say('A carousel can have up to 20 slides.');
+  mediaBusy[key]=true; const ids=[];
+  try{
+    if(kind==='Reel'){say('Checking the video…');if(!await canPlay(files[0])){mediaBusy[key]=false;return say('This video would not play in a browser. Export it as MP4 (H.264).')}}
+    else files.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+    for(const f of files){say(kind==='Reel'?'Uploading the reel…':`Uploading slide ${ids.length+1} of ${files.length}…`);ids.push((await assets.upload(f)).id)}
+    mediaMsg[key]='';mediaBusy[key]=false;
+    saveMedia(key,kind==='Reel'?{vid:ids[0]}:{slides:[...(edits[key]&&edits[key].slides||[]),...ids]});
+  }catch(e){mediaBusy[key]=false;const c=e&&e.code;say(c==='unsupported_type'?'That file type is not accepted here.':c==='quota_exceeded'?'That file is too large, or storage is full.':'The upload did not finish. Try again.')}}
+function renderMedia(box,key,ro){
+  const d=curD; if(mode==='stories'||!d||editing===key||d.f==='Static')return;
+  const has=hasMedia(d), reel=d.f==='Reel', busy=!!mediaBusy[key], kids=[];
+  if(!has)kids.push(el('p',{class:'msg',text:reel?'The finished reel has not been added yet.':'Only the cover is here so far. The other slides have not been added yet.'}));
+  if(!ro&&assets){
+    const pick=el('label',{class:'btn','aria-disabled':busy?'true':null},[document.createTextNode(reel?(has?'Replace reel':'Upload reel'):'Add slides'),el('input',{type:'file',accept:reel?'video/mp4,video/quicktime':'image/jpeg,image/png,image/webp',multiple:!reel,disabled:busy,onchange:e=>addMedia(key,d.f,e.target.files)})]);
+    const ask=(id,label,fn)=>el('button',{class:'btn'+(confirmMedia===id?' danger':''),text:confirmMedia===id?'Confirm remove':label,disabled:busy,onclick:()=>{if(confirmMedia===id)fn();else{confirmMedia=id;renderWork(true)}}});
+    const ids=()=>[...(edits[key].slides||[])];
+    kids.push(el('div',{class:'row'},[pick,has&&reel&&ask('v'+key,'Remove reel',()=>saveMedia(key,{vid:''})),
+      has&&!reel&&d.slides.length>1&&el('button',{class:'btn',text:'Move slide earlier',disabled:busy,onclick:()=>{const a=ids(),i=slideNow();if(i<1)return;[a[i-1],a[i]]=[a[i],a[i-1]];saveMedia(key,{slides:a});goSlide(i-1,true)}}),
+      has&&!reel&&ask('s'+key,'Remove this slide',()=>{const a=ids(),i=slideNow();a.splice(i,1);saveMedia(key,{slides:a});goSlide(Math.max(0,i-1),true)})]))}
+  if(mediaMsg[key])kids.push(el('p',{class:'msg',role:'status',text:mediaMsg[key]}));
+  if(kids.length)box.append(el('div',{class:'fld'},[el('h4',{text:reel?'Reel':'Carousel slides'}),...kids]))}
 function renderEdit(box,key,ro){
   if(ro||liveState==='off')return;
   if(editing!==key){
     box.append(el('div',{class:'row'},[el('button',{class:'btn',text:mode==='stories'?'Edit story':'Edit content',onclick:()=>startEdit(key)}),
       mode!=='stories'?el('button',{class:'btn',text:'Add post',onclick:addPost}):el('button',{class:'btn',text:'Add story',onclick:addStory}),
-      edits[key]&&!edits[key].isNew&&el('button',{class:'btn',text:'Reset to plan',onclick:()=>resetEdit(key)})]));return}
+      textEdited(edits[key])&&!edits[key].isNew&&el('button',{class:'btn',text:'Reset to plan',onclick:()=>resetEdit(key)})]));return}
   const f=form, bind=k=>e=>{f[k]=e.target.value};
   const inp=(label,k,props)=>el('label',{class:'fld'},[el('span',{text:label}),Object.assign(el('input',{type:'text',oninput:bind(k),...(props||{})}),{value:f[k]})]);
   const area=(label,k,rows,ph)=>{const a=el('textarea',{rows:String(rows),placeholder:ph||'',oninput:bind(k)});a.value=f[k];return el('label',{class:'fld'},[el('span',{text:label}),a])};
@@ -587,9 +674,10 @@ function renderEdit(box,key,ro){
   const ok=s=>{if(!s.metadata.fromCache){clearTimeout(slow);liveState='ok'}else if(liveState==='loading')liveState='ok'};
   const fail=()=>{clearTimeout(slow);liveState='error';refreshLive()};
   db.collection('posts').onSnapshot(s=>{const m={};s.docs.forEach(d=>{m[d.id]=d.data()});Object.keys(live.posts).forEach(k=>delete live.posts[k]);Object.assign(live.posts,m);ok(s);refreshLive()},fail);
-  db.collection('edits').onSnapshot(s=>{Object.keys(edits).forEach(k=>delete edits[k]);s.docs.forEach(d=>{edits[d.id]=d.data()});ok(s);if(editing)refreshLive();else redraw(true)},fail);
+  let seen=null; db.collection('edits').onSnapshot(s=>{const j=JSON.stringify(s.docs.map(d=>[d.id,d.data()]));if(j===seen){ok(s);return}seen=j;Object.keys(edits).forEach(k=>delete edits[k]);s.docs.forEach(d=>{edits[d.id]=d.data()});ok(s);if(editing)refreshLive();else if(playing()){stale=true;refreshLive()}else redraw(true)},fail);
   db.collection('comments').orderBy('at').limit(1000).onSnapshot(s=>{live.comments=s.docs.map(d=>({id:d.id,...d.data()}));ok(s);refreshLive()},fail);
 })();
+new ResizeObserver(()=>document.documentElement.style.setProperty('--navh',nav.offsetHeight+'px')).observe(nav);
 document.getElementById('rhome').addEventListener('click',e=>{e.preventDefault();location.reload()});
 (function init(){const k=load('plan-month'), i=MONTHS.findIndex(m=>m.key===k); mi=i>=0?i:0; {const v=load('plan-view'); if(v==='cal'||v==='stories')mode=v} const t=load('plan-tab'); if(t!==null&&+t>=0)cur=+t; drawMonths(); drawNav(); draw()})();
 </script>

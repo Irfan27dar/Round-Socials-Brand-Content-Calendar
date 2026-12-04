@@ -7,7 +7,7 @@
   const LINKERR=H.get('error_code')==='otp_expired'?'That link has expired or was already used. Enter your email and choose “First time or forgot password?” for a new one.':H.get('error')?'That link did not work. Enter your email and choose “First time or forgot password?” for a new one.':'';
   if(H.get('error'))history.replaceState(null,'',location.pathname+location.search);
   const sb=supabase.createClient(CFG.url,CFG.key);
-  window.BLOB=CFG.url+'/storage/v1/object/public/calendar/';
+  window.BLOB=CFG.url+'/storage/v1/object/public/calendar/'; window.MEDIA_MB=50;
   let session=null, started=false, readyRes; const ready=new Promise(r=>readyRes=r);
   const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   const T={posts:'cal_posts',edits:'cal_edits',comments:'cal_comments'};
@@ -35,7 +35,7 @@
     async can(){return true},
     async search(q){let r=sb.from('cal_profiles').select('id,name').order('name').limit(8);q=(q||'').trim().replace(/[%_,()]/g,'');if(q)r=r.ilike('name','%'+q+'%');
       const {data}=await r;(data||[]).forEach(p=>names[p.id]={name:p.name});return(data||[]).map(p=>({id:p.id,name:p.name}))}};
-  const assets={async upload(file){const id=crypto.randomUUID();const {error}=await sb.storage.from('calendar').upload(id,file,{contentType:file.type,upsert:false});
+  const assets={async upload(file){const id=crypto.randomUUID();const {error}=await sb.storage.from('calendar').upload(id,file,{contentType:file.type,upsert:false,cacheControl:'31536000'});
     if(error){const x=new Error(error.message);x.code=/size|large|exceed/i.test(error.message)?'quota_exceeded':/mime|type/i.test(error.message)?'unsupported_type':'unavailable';throw x}return{id}}};
   window.claude={use:async n=>{await ready;return n==='db'?db:n==='user'?user:n==='assets'?assets:null}};
 
