@@ -275,7 +275,7 @@ function calView(b,s){
   for(let i=0;i<lead;i++)h+='<div class="day out blank"></div>';
   for(let d=1;d<=days;d++){const iso=`${Y}-${String(M).padStart(2,'0')}-${String(d).padStart(2,'0')}`, ps=byDay[iso]||[], ss=stDay[iso]||[];
     h+=`<div class="day${ps.length||ss.length?'':' blank'}"><div class="num">${d}</div>${ps.map(p=>`<button class="post ${p.f}" data-n="${p.n}" aria-pressed="${p.n===s}">${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy">`:''}<span><b>${ICON[p.f]}${esc(p.f)}</b>${esc(p.h)}<span class="bd" data-bd="${p.n}"></span></span></button>`).join('')}${ss.map(x=>`<div class="story"><b>Story</b>${esc(x.t)}</div>`).join('')}</div>`}
-  const tail=(7-(lead+days)%7)%7; for(let i=0;i<tail;i++)h+='<div class="day out blank"></div>';
+  const tail=(7-(lead+days)%7)%7; for(let i=0;i<tail;i++){const nx=new Date(Date.UTC(Y,M,i+1)).toISOString().slice(0,10), ps=byDay[nx]||[]; h+=ps.length?`<div class="day"><div class="num">${esc(fmtD(nx).replace(/^\S+ /,''))}</div>${ps.map(p=>`<button class="post ${p.f}" data-n="${p.n}" aria-pressed="${p.n===s}">${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy">`:''}<span><b>${ICON[p.f]}${esc(p.f)}</b>${esc(p.h)}<span class="bd" data-bd="${p.n}"></span></span></button>`).join('')}</div>`:'<div class="day out blank"></div>'}
   return `<div><div class="cal">${h}</div><p class="note">Filled blocks are feed posts (select one for details); the line under each is that day's story.</p></div>`}
 function storiesView(b,si){
   if(!b.stories.length)return `<div class="empty"><b>No stories planned for this account</b>Add a stories tab for this month in the workbook.</div>`;
