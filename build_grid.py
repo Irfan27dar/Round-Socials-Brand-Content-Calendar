@@ -25,6 +25,8 @@ H = [
     ("thecleanfreak.ae", "Clean Freak", "Window and sofa cleaning", "Clean Freak", "cleanfreak",
      dict(dark="#0073BC", mid="#4F9FD0", light="#F3F8FC", accent="#F58D1C", font="'Montserrat', 'Helvetica Neue', sans-serif", caps=0)),
 ]
+# Paused clients: left off the calendar, nothing deleted (workbook tabs, artwork, comments and edits all stay). Remove a handle here and rebuild to bring it back.
+HIDDEN = {"kyshmyshdubai", "empress.balinese.massage"}
 FIRST_MONTH = "2026-12"  # image folders for this month have no suffix; later months use '<folder>-YYYY-MM'
 
 
@@ -39,6 +41,8 @@ def refs(s):
 
 months = {}
 for handle, name, niche, prefix, folder, pal in H:
+    if handle in HIDDEN:
+        continue
     for sheet in wb.sheetnames:
         m = re.match(rf"^{re.escape(prefix)} ([A-Z][a-z]{{2}}) posts$", sheet)
         if not m:
