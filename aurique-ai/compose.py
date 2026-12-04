@@ -1,8 +1,8 @@
 """Lay Aurique brand typography over the AI-generated bases.
-Posts: 1080x1350 from raw/pNN.png (post 4 keeps the real founder tile). Stories: 1080x1920 from raw/sNN.png.
+Posts: 1080x1350 from raw/pNN.png (post 4 is a real frame of clip 6433). Stories: 1080x1920 from raw/sNN.png.
 Headlines come from the December workbook so wording matches the calendar.
 Run: uv run --with pillow --with numpy --with openpyxl python compose.py"""
-import os
+import os, re
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from openpyxl import load_workbook
@@ -67,7 +67,7 @@ def soft_text_layer(im, draw_fn):
     im.paste(Image.new("RGB", im.size, INK), (0, 0), L.filter(ImageFilter.GaussianBlur(18)).point(lambda v: int(v * 0.55)))
     draw_fn(ImageDraw.Draw(im), None)
 
-TOP = {1, 3, 7, 9, 11, 16, 18, 20}
+TOP = {1, 3, 4, 7, 9, 11, 16, 18, 20}
 
 def is_ar(t): return any("\u0600" <= c <= "\u06ff" for c in t)
 def shape_ar(t):
@@ -84,6 +84,7 @@ def post(n, fmt, head, label):
     ar = is_ar(head)
     f = arab(66) if ar else (ital(80) if fmt == "Reel" else serif(84))
     if ar: head = shape_ar(head)
+    elif ImageDraw.Draw(im).textlength(head, font=f) > 900: head = re.sub(r"([.?,]) ", r"\1\n", head, count=1)  # break at the sentence, not mid-phrase
     def text(d, mono):
         c = mono or WHITE; g = mono or GOLD
         if top:
@@ -146,8 +147,6 @@ wb = load_workbook(os.path.join(CP, "Content_Planning_Dec_2026.xlsx"))
 s = wb["Aurique Dec posts"]; h = [c.value for c in s[1]]
 for r in range(2, s.max_row + 1):
     n = s.cell(r, h.index("Post #") + 1).value
-    if n == 4:
-        Image.open(os.path.join(CP, "aurique-tiles/tiles/04.jpg")).save(f"{OUT_P}/04.jpg", quality=92); continue
     post(n, s.cell(r, h.index("Format") + 1).value, s.cell(r, h.index("On-screen text / headline") + 1).value, s.cell(r, h.index("Pillar") + 1).value)
 t = wb["Aurique Dec stories"]; th = [c.value for c in t[1]]; seen = {}
 for r in range(2, t.max_row + 1):
