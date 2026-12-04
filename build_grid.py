@@ -64,7 +64,7 @@ for handle, name, niche, prefix, folder, pal in H:
                 p["img"] = img
             sdir = os.path.dirname(img) + "-slides"  # designed carousel slides: <folder>-slides/NN-1.jpg …
             sl = [f"{sdir}/{n:02d}-{i}.jpg" for i in range(1, 21) if os.path.exists(f"grids/{sdir}/{n:02d}-{i}.jpg")]
-            if p["f"] == "Carousel" and len(sl) > 1:
+            if p["f"] == "Carousel" and len(sl) > 1 and sl[-1].endswith(f"-{len(sl)}.jpg"):  # only complete sets
                 p["slides"] = sl
             posts.append(p)
         stories = []
