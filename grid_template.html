@@ -405,9 +405,13 @@ function applyEdit(p,e){if(!e)return p; if(e.deleted)return null; const o={...p}
   if(Array.isArray(e.ig))o.ig=cleanRefs(e.ig); if(Array.isArray(e.pin))o.pin=cleanRefs(e.pin);
   if(typeof e.img==='string'){if(/^[A-Za-z0-9_-]{8,64}$/.test(e.img))o.img='/_blob/'+e.img; else if(e.img==='')delete o.img}
   if(OKID.test(e.vid||''))o.vid=blobUrl(e.vid);
-  if(Array.isArray(e.slides))o.slides=e.slides.filter(x=>typeof x==='string'&&OKID.test(x)).slice(0,20).map(blobUrl);
+  if(Array.isArray(e.slides))o.slides=e.slides.filter(okSlide).slice(0,20).map(slideUrl);
   o.d=fmtD(o.iso); o.edited=textEdited(e); return o}
 const OKID=/^[A-Za-z0-9_-]{8,64}$/, blobUrl=id=>(window.BLOB||'/_blob/')+id;
+/* a slide is an uploaded file id, or one of the designed slides that ship with the page */
+const PLANNED=/^[a-z0-9-]+-slides\/\d\d-\d{1,2}\.jpg$/, okSlide=x=>typeof x==='string'&&(OKID.test(x)||PLANNED.test(x)), slideUrl=x=>PLANNED.test(x)?x:blobUrl(x);
+const plannedSlides=key=>{const n=+(key.match(/_(\d+)$/)||[])[1], p=curB.base.posts.find(x=>x.n===n);return p&&p.slides||[]};
+const slidesOf=key=>{const e=edits[key];return (e&&Array.isArray(e.slides)?e.slides.filter(okSlide):plannedSlides(key)).slice(0,20)};
 const textEdited=e=>!!e&&Object.keys(e).some(k=>!['vid','slides','by','at'].includes(k));
 function cleanRefs(a){return a.filter(r=>r&&typeof r.u==='string'&&r.u.startsWith('https://')).slice(0,12).map(r=>({u:r.u.slice(0,500),t:String(r.t||'open').slice(0,160)}))}
 function effective(b){
@@ -469,7 +473,7 @@ async function addMedia(key,kind,files){
   const say=t=>{mediaMsg[key]=t;renderWork(true)}, okType=kind==='Reel'?/^video\/(mp4|quicktime)$/:/^image\/(jpeg|png|webp)$/;
   if(files.some(f=>!okType.test(f.type)))return say(kind==='Reel'?'Choose an MP4 or MOV video.':'Choose JPG, PNG or WebP images.');
   if(files.some(f=>f.size>maxMB()*1048576))return say(`That file is over ${maxMB()} MB. Export a smaller 1080p version.`);
-  const had=(edits[key]&&edits[key].slides||[]).length;
+  const had=slidesOf(key).length;
   if(kind==='Carousel'&&had+files.length>20)return say('A carousel can have up to 20 slides.');
   mediaBusy[key]=true; const ids=[];
   try{
@@ -477,7 +481,7 @@ async function addMedia(key,kind,files){
     else files.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
     for(const f of files){say(kind==='Reel'?'Uploading the reel…':`Uploading slide ${ids.length+1} of ${files.length}…`);ids.push((await assets.upload(f)).id)}
     mediaMsg[key]='';mediaBusy[key]=false;
-    saveMedia(key,kind==='Reel'?{vid:ids[0]}:{slides:[...(edits[key]&&edits[key].slides||[]),...ids]});
+    saveMedia(key,kind==='Reel'?{vid:ids[0]}:{slides:[...slidesOf(key),...ids]});
   }catch(e){mediaBusy[key]=false;const c=e&&e.code;say(c==='unsupported_type'?'That file type is not accepted here.':c==='quota_exceeded'?'That file is too large, or storage is full.':'The upload did not finish. Try again.')}}
 function renderMedia(box,key,ro){
   const d=curD; if(mode==='stories'||!d||editing===key||d.f==='Static')return;
@@ -485,11 +489,12 @@ function renderMedia(box,key,ro){
   if(!has)kids.push(el('p',{class:'msg',text:reel?'The finished reel has not been added yet.':'Only the cover is here so far. The other slides have not been added yet.'}));
   if(!ro&&assets){
     const pick=el('label',{class:'btn','aria-disabled':busy?'true':null},[document.createTextNode(reel?(has?'Replace reel':'Upload reel'):'Add slides'),el('input',{type:'file',accept:reel?'video/mp4,video/quicktime':'image/jpeg,image/png,image/webp',multiple:!reel,disabled:busy,onchange:e=>addMedia(key,d.f,e.target.files)})]);
-    const ask=(id,label,fn)=>el('button',{class:'btn'+(confirmMedia===id?' danger':''),text:confirmMedia===id?'Confirm remove':label,disabled:busy,onclick:()=>{if(confirmMedia===id)fn();else{confirmMedia=id;renderWork(true)}}});
-    const ids=()=>[...(edits[key].slides||[])];
+    const ask=(id,label,fn)=>el('button',{class:'btn'+(confirmMedia===id?' danger':''),text:confirmMedia===id?(id[0]==='r'?'Confirm':'Confirm remove'):label,disabled:busy,onclick:()=>{if(confirmMedia===id)fn();else{confirmMedia=id;renderWork(true)}}});
+    const ids=()=>[...slidesOf(key)], planned=plannedSlides(key), changed=!reel&&planned.length&&slidesOf(key).join()!==planned.join();
     kids.push(el('div',{class:'row'},[pick,has&&reel&&ask('v'+key,'Remove reel',()=>saveMedia(key,{vid:''})),
       has&&!reel&&d.slides.length>1&&el('button',{class:'btn',text:'Move slide earlier',disabled:busy,onclick:()=>{const a=ids(),i=slideNow();if(i<1)return;[a[i-1],a[i]]=[a[i],a[i-1]];saveMedia(key,{slides:a});goSlide(i-1,true)}}),
-      has&&!reel&&ask('s'+key,'Remove this slide',()=>{const a=ids(),i=slideNow();a.splice(i,1);saveMedia(key,{slides:a});goSlide(Math.max(0,i-1),true)})]))}
+      has&&!reel&&ask('s'+key,'Remove this slide',()=>{const a=ids(),i=slideNow();a.splice(i,1);saveMedia(key,{slides:a});goSlide(Math.max(0,i-1),true)}),
+      changed&&ask('r'+key,'Back to designed slides',()=>saveMedia(key,{slides:planned}))]))}
   if(mediaMsg[key])kids.push(el('p',{class:'msg',role:'status',text:mediaMsg[key]}));
   if(kids.length)box.append(el('div',{class:'fld'},[el('h4',{text:reel?'Reel':'Carousel slides'}),...kids]))}
 function renderEdit(box,key,ro){

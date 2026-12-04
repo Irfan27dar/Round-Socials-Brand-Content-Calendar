@@ -58,6 +58,10 @@ for handle, name, niche, prefix, folder, pal in H:
             img = f"{folder if key == FIRST_MONTH else folder + '-' + key}/{n:02d}.jpg"
             if os.path.exists("grids/" + img):
                 p["img"] = img
+            sdir = os.path.dirname(img) + "-slides"  # designed carousel slides: <folder>-slides/NN-1.jpg …
+            sl = [f"{sdir}/{n:02d}-{i}.jpg" for i in range(1, 21) if os.path.exists(f"grids/{sdir}/{n:02d}-{i}.jpg")]
+            if p["f"] == "Carousel" and len(sl) > 1:
+                p["slides"] = sl
             posts.append(p)
         stories = []
         st = f"{prefix} {m.group(1)} stories"
