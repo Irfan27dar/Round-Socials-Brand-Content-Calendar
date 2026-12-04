@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floarea Events: December 2026 grid and calendar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F6F2EF; --card:#FFFFFF; --ink:#1E1614; --mute:#7A6A64; --line:#E4D9D4;
+  --blush:#EBD5CF; --rose:#C86B68; --wine:#8D2127; --champ:#CDB89A; --cream:#EFE6DC;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Jost,system-ui,sans-serif;font-weight:400;line-height:1.55;font-size:16px}
+a{color:var(--wine);text-underline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header.top{padding:56px 0 28px;border-bottom:1px solid var(--line)}
+header.top img{height:26px;display:block;margin-bottom:28px}
+h1{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:clamp(38px,6vw,68px);line-height:1.02;margin:0 0 14px;letter-spacing:-.01em;text-wrap:balance}
+h1 em{color:var(--wine)}
+.lede{max-width:64ch;color:#4A3D39;font-size:18px;margin:0}
+nav.jump{position:sticky;top:0;z-index:20;background:rgba(246,242,239,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.jump .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+nav.jump a{white-space:nowrap;text-decoration:none;color:var(--ink);font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border:1px solid var(--line);border-radius:99px;background:#fff}
+nav.jump a:hover{border-color:var(--wine);color:var(--wine)}
+section{padding:56px 0;border-bottom:1px solid var(--line);scroll-margin-top:52px}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--wine);margin:0 0 10px;font-weight:500}
+h2{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:clamp(28px,4vw,42px);line-height:1.1;margin:0 0 18px;text-wrap:balance}
+h3{font-size:14px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin:28px 0 10px}
+p{margin:0 0 12px;max-width:70ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:28px 0 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.stat b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.panel h3:first-child{margin-top:0}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:500}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:500}
+.scroll{overflow-x:auto}
+ul.clean{margin:0;padding-left:18px}
+ul.clean li{margin-bottom:8px;max-width:68ch}
+/* era bars */
+.era{margin-bottom:18px}
+.era .head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:6px}
+.era .head b{font-weight:600}
+.era .head span{color:var(--mute)}
+.bar{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%}
+.mix{display:flex;height:12px;border-radius:99px;overflow:hidden;margin-top:6px;background:var(--line)}
+.mix i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:12px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.08)}
+.sheet{width:100%;display:block;border-radius:10px;border:1px solid var(--line);margin-bottom:10px}
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.sw{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.sw i{display:block;height:74px}
+.sw div{padding:9px 11px;font-size:13px}
+.sw b{display:block;font-weight:600}
+.sw code{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--mute)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.rule{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:15px}
+.rule b{display:block;margin-bottom:4px}
+.rule.warn b{color:var(--wine)}
+.rule.ok b{color:#4F6B4A}
+/* grid mock */
+.gridwrap{display:grid;grid-template-columns:minmax(280px,430px) 1fr;gap:36px;align-items:start}
+@media(max-width:860px){.gridwrap{grid-template-columns:1fr}}
+.phone{background:#fff;border:1px solid var(--line);border-radius:26px;padding:14px;box-shadow:0 18px 50px -30px rgba(60,20,20,.35)}
+.phone>.ph{display:flex;align-items:center;gap:10px;padding:4px 4px 12px;font-size:14px;font-weight:600}
+.phone>.ph img{height:13px}
+.phone>.ph span{margin-left:auto;font-weight:400;color:var(--mute);font-size:12px}
+.feed{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.tile{position:relative;aspect-ratio:4/5;overflow:hidden;cursor:pointer;border:0;padding:0;font:inherit;color:inherit;text-align:center;display:block;width:100%;container-type:inline-size}
+.tile:focus-visible{outline:3px solid var(--wine);outline-offset:-3px}
+.tile img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:9cqw}
+.tile .lg{position:absolute;top:8cqw;left:50%;transform:translateX(-50%);width:30cqw}
+.tile .hd{font-family:"Cormorant Garamond",serif;font-size:11.5cqw;line-height:1.05;text-wrap:balance}
+.tile .sb{font-size:4.4cqw;letter-spacing:.18em;text-transform:uppercase;margin-top:5cqw;opacity:.75}
+.tile.white{background:#FBF9F7;color:var(--ink)}
+.tile.blush{background:var(--blush);color:#4A2022}
+.tile.wine{background:var(--wine);color:#fff}
+.tile.cream{background:var(--cream);color:var(--ink)}
+.tile.shoot .in{border:1px dashed rgba(60,30,30,.35);inset:5cqw;padding:6cqw}
+.tile.shoot .tag{font-size:4cqw;letter-spacing:.2em;text-transform:uppercase;color:var(--wine);margin-bottom:4cqw}
+.tile.shoot .hd{font-size:9cqw;font-style:italic}
+.tile.shoot .sb{letter-spacing:.02em;text-transform:none;font-size:4.6cqw;opacity:.8;line-height:1.3}
+.tile.photo .in{justify-content:flex-end;padding-bottom:10cqw;background:linear-gradient(to top,rgba(30,10,10,.30),rgba(30,10,10,0) 38%)}
+.tile.photo .hd{color:#fff;font-size:7.6cqw;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.tile.photo .in.top{justify-content:flex-start;padding-top:9cqw;background:linear-gradient(to bottom,rgba(50,5,10,.38),rgba(50,5,10,0) 36%)}
+.tile.photo .in.mid{justify-content:center;background:rgba(60,0,8,.22)}
+.tile.photo .in.none{background:none}
+.tile.photo .in.top.clean{background:none}
+.tile.photo .in.top .hd,.tile.photo .in.mid .hd{font-size:10.5cqw;line-height:1.02;text-shadow:0 1px 14px rgba(40,0,6,.35)}
+.tile.photo .in.mid .hd{font-size:13cqw}
+.tile.photo .in.ink{background:none}
+.tile.photo .in.ink .hd{color:var(--ink);text-shadow:none}
+.tile.photo .in:has(+.stand):not(.top){padding-bottom:15cqw}
+.tile .stand{position:absolute;left:50%;transform:translateX(-50%);bottom:4.5cqw;white-space:nowrap;background:#fff;color:var(--wine);font-size:3.6cqw;font-weight:600;padding:1cqw 2.4cqw;border-radius:99px}
+.mini .no{display:none!important}
+.tile .no{position:absolute;left:5px;bottom:5px;background:rgba(255,255,255,.92);color:var(--ink);font-size:11px;font-weight:600;border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 6px;z-index:2}
+.tile .fm{position:absolute;right:6px;top:6px;z-index:2;width:16px;height:16px;fill:#fff;filter:drop-shadow(0 0 2px rgba(0,0,0,.6))}
+.tile.white .fm,.tile.cream .fm,.tile.blush .fm{fill:var(--ink);filter:none;opacity:.7}
+.tile.live{background:#E9E2DE;color:var(--mute);cursor:default}
+.tile.live .hd{font-size:8cqw;font-style:italic}
+.gnotes .rule{margin-bottom:12px}
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px}
+.cal .dow{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding:4px 6px}
+.day{min-height:92px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 8px;font-size:12.5px;display:flex;flex-direction:column;gap:4px}
+.day.empty{background:transparent;border:0}
+.day.past{background:#EFE9E5;color:var(--mute)}
+.day .d{font-variant-numeric:tabular-nums;font-weight:600;font-size:13px}
+.day a{display:block;text-decoration:none;color:var(--ink);line-height:1.25}
+.chip{display:inline-block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;border-radius:99px;padding:2px 8px;margin-bottom:2px}
+.chip.Reel{background:var(--wine);color:#fff}
+.chip.Static{background:var(--blush);color:#4A2022}
+.chip.Carousel{background:var(--ink);color:#fff}
+.calscroll{overflow-x:auto}.calscroll .cal{min-width:760px}
+.posts{display:grid;gap:14px;margin-top:26px}
+.post{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:grid;grid-template-columns:120px 1fr;gap:20px;scroll-margin-top:70px}
+.post:target{border-color:var(--wine);box-shadow:0 0 0 3px rgba(141,33,39,.12)}
+@media(max-width:640px){.post{grid-template-columns:84px 1fr;gap:14px;padding:14px}}
+.post .mini{width:100%}
+.post h4{margin:0 0 4px;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:24px;line-height:1.15}
+.meta{font-size:13px;color:var(--mute);margin-bottom:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.post dl{margin:10px 0 0;display:grid;grid-template-columns:118px 1fr;gap:6px 14px;font-size:14.5px}
+@media(max-width:640px){.post dl{grid-template-columns:1fr;gap:2px}.post dd{margin-bottom:8px}}
+.post dt{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding-top:3px}
+.post dd{margin:0;overflow-wrap:anywhere}
+.post dd.cap{white-space:pre-line}
+.refs a{display:block;margin-bottom:3px}
+.note{font-size:14px;color:var(--mute)}
+footer{padding:36px 0 60px;font-size:13.5px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <img src="img/logo-black.png" alt="Floarea">
+  <p class="eyebrow">@floarea.events · December 2026 · updated 4 Dec 2026</p>
+  <h1>Bigger flowers, real hands, <em>no headlines</em></h1>
+  <p class="lede">The client wants the page to feel like <a href="https://www.instagram.com/flowers.ae/">@flowers.ae</a>. This is the December plan for the events account: 20 dated posts from 4 to 31 December, with references for every one. Eighteen of the 20 use photos and footage Floarea already has.</p>
+  <div class="stats">
+    <div class="stat"><b>11 / 8 / 1</b><span>reels / carousels / single images</span></div>
+    <div class="stat"><b>9 to 15 s</b><span>length of every reel</span></div>
+    <div class="stat"><b>18 of 20</b><span>posts need no new shoot</span></div>
+    <div class="stat"><b>1 half day</b><span>to shoot posts 7 and 20</span></div>
+  </div>
+</div></header>
+
+<nav class="jump"><div class="wrap">
+  <a href="#flowersae">@flowers.ae</a><a href="#grid">December grid</a><a href="#calendar">Calendar</a><a href="#open">To confirm</a>
+</div></nav>
+
+<section id="flowersae"><div class="wrap">
+  <p class="eyebrow">1 · What the client likes</p>
+  <h2>@flowers.ae shows huge flowers being built, carried and delivered</h2>
+  <div class="two">
+    <div class="panel scroll"><table>
+      <thead><tr><th></th><th>@flowers.ae</th></tr></thead>
+      <tbody>
+        <tr><td>Reels on the recent grid</td><td class="num">93 of 120</td></tr>
+        <tr><td>Carousels</td><td class="num">27 of 120</td></tr>
+        <tr><td>Single images</td><td class="num">0 of 120</td></tr>
+        <tr><td>Typical reel</td><td class="num">about 256K views</td></tr>
+        <tr><td>Text on the picture</td><td>Almost none</td></tr>
+      </tbody></table>
+      <p class="note" style="margin-top:12px">Flowers.ae has 438K followers and may pay to boost reels, so compare the formats, not the totals.</p></div>
+    <div class="panel"><h3>What to copy</h3><ul class="clean">
+      <li><b>Scale.</b> One piece fills the frame, with a person next to it so you feel the size.</li>
+      <li><b>Florists at work.</b> White T-shirt, black apron, hands placing the last rose.</li>
+      <li><b>Real places.</b> Hotel rooms, yachts, cars, balconies, the shop. Not a studio set.</li>
+      <li><b>Red and pink on white.</b> Heart balloons and petals on the floor.</li>
+      <li><b>Short.</b> The four top reels I timed run 9 to 15 seconds.</li>
+      <li><b>One warm line in the caption,</b> then delivery and how to order.</li></ul></div>
+  </div>
+  <h3>Their reels that travelled</h3>
+  <div class="panel scroll"><table><thead><tr><th>Views</th><th>Reel</th><th>In our plan</th></tr></thead><tbody>
+    <tr><td class="num">2.8M</td><td><a href="https://www.instagram.com/p/DcioB2JiHIb/">A room built around a giant rose heart</a></td><td>Posts 3, 10, 11</td></tr>
+    <tr><td class="num">1.5M</td><td><a href="https://www.instagram.com/p/DXcAeTaggn9/">Florists with a tiered rose box and rose bear</a></td><td>Posts 3, 13</td></tr>
+    <tr><td class="num">1.1M</td><td><a href="https://www.instagram.com/p/Dc0pFpnC-g5/">Florists on a ladder, building a rose heart</a></td><td>Post 3</td></tr>
+    <tr><td class="num">941K</td><td><a href="https://www.instagram.com/p/DdGtrYJtqNS/">Hands building hearts and bears</a></td><td>Post 6</td></tr>
+    <tr><td class="num">756K</td><td><a href="https://www.instagram.com/p/DdtBDyriAK2/">Florists carrying a giant heart</a></td><td>Post 7</td></tr>
+    <tr><td class="num">380K</td><td><a href="https://www.instagram.com/p/DfWf_tJtw8b/">A name written in roses</a></td><td>Post 20</td></tr>
+  </tbody></table></div>
+  <p class="note" style="margin-top:12px">What we do differently: keywords in the caption instead of hashtags, Floarea's own ribbon and bags in shot, and no copying of their designs.</p>
+</div></section>
+
+<section id="grid"><div class="wrap">
+  <p class="eyebrow">2 · December grid</p>
+  <h2>How the profile looks on 31 December</h2>
+  <div class="gridwrap">
+    <div class="phone">
+      <div class="ph"><img src="img/logo-black.png" alt=""><span>newest first · tap a tile</span></div>
+      <div class="feed" id="feed"></div>
+    </div>
+    <div class="gnotes">
+      <div class="rule"><b>Reading the mock-up</b>Tiles are Floarea photos or plain frames from our 4K footage, and we have not put any of them through AI. A tag on a tile means that photo is a stand-in.</div>
+      <div class="rule"><b>Rhythm</b>The room, then the people building it, then the next room. Only the 2027 stand-in carries words.</div>
+      <div class="rule"><b>Mix</b>11 reels, 8 carousels, 1 single image.</div>
+      <div class="rule"><b>Colour</b>Red and pink on white. White-balance on the white ribbon or T-shirt, lift the shadows, add no saturation.</div>
+      <div class="rule warn"><b>Two accounts</b>This is @floarea.events only. The proposal (post 12) and the birthday surprise (post 14) also run on the main page, so post each once as a Collab.</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="calendar"><div class="wrap">
+  <p class="eyebrow">3 · Calendar</p>
+  <h2>20 posts, 4 to 31 December</h2>
+  <div class="calscroll"><div class="cal" id="cal"></div></div>
+  <h3>Shoots already done, and where they are used</h3>
+  <div class="panel scroll"><table>
+    <thead><tr><th>Shoot</th><th>What is in it</th><th>Posts</th></tr></thead>
+    <tbody>
+      <tr><td>November, proposal</td><td>Florists building the rose heart, petals, balloons, neon, finished room</td><td>3, 6, 10, 12, 13, 17, 19</td></tr>
+      <tr><td>October, yacht</td><td>Marina, balloons going up, florist with the bouquet</td><td>8, 18</td></tr>
+      <tr><td>Five, hotel</td><td>Birthday room surprise</td><td>14</td></tr>
+      <tr><td>Client Drive, Christmas</td><td>Trees and garlands at Myata, Five Palm, Five Luxe and F1rst Motors</td><td>2, 4, 9, 16</td></tr>
+      <tr><td>Client Drive, rooms and deliveries</td><td>Birthday, honeymoon and petal rooms, car boot delivery</td><td>1, 5, 11, 15, 18</td></tr>
+      <tr><td><b>To shoot, half a day</b></td><td>Giant rose heart carried through the lobby, and 2027 in red roses</td><td>7, 20</td></tr>
+    </tbody></table></div>
+  <p class="note" style="margin:12px 0 28px">No stills that have been upscaled or enhanced with AI. Keep the flowers' own colour: correct yellow light, do not add saturation.</p>
+  <div class="posts" id="posts"></div>
+</div></section>
+
+<section id="open"><div class="wrap">
+  <p class="eyebrow">4 · To confirm with the client</p>
+  <h2>Facts I have not invented</h2>
+  <ul class="clean">
+    <li>Post 1 is for today: that the delivery photos can be shown.</li>
+    <li>Budget for the rose heart (about 1.5 m tall) and the 2027 numbers (posts 7 and 20).</li>
+    <li>That every room photo is Floarea's own work, and the hotels are happy with it (posts 5, 11, 15, 18).</li>
+    <li>That the Christmas venues are happy to appear, and which of these photos the account has already used (posts 2, 4, 9, 16).</li>
+    <li>FLAYA: whether they accept the Collab (post 12).</li>
+    <li>The staff who appear at work are happy to be on the page.</li>
+    <li>New Year's Eve booking cut-off (post 18).</li>
+  </ul>
+</div></section>
+
+<footer><div class="wrap">Flowers.ae was measured from its public grid on 4 December 2026. View counts are as shown on Instagram that day.</div></footer>
+
+<script>
+const IG=c=>"https://www.instagram.com/p/"+c+"/";
+const PIN=i=>"https://www.pinterest.com/pin/"+i+"/";
+const KW="\n\n";
+const POSTS=[
+{"n": 1, "d": 4, "w": "Fri", "f": "Carousel", "p": "Corporate", "t": "Loaded and on the way", "c": "Three real photos from an event delivery: the car boot full of Floarea bags, the row of bags at the venue, and one close-up of the flowers.", "x": "None.", "cap": "Event flowers in Dubai, loaded and on the way to the venue.\n\nevent flowers dubai · corporate flowers dubai · event florist dubai", "s": "No shoot. Three photos from the client's Drive (Images). Crop out the number plate.", "ig": [["DgeoZbKAu-f", "Flowers.ae hatbox and basket carousel"], ["DgcqfcxNCeg", "Flowers.ae, pink bouquet on a boat"]], "pin": [["747175394481513536", "Bouquet in a car, candid"]], "tile": {"k": "photo", "img": "img/s01.jpg", "pos": "50% 50%", "at": "none", "h": ""}},
+{"n": 2, "d": 5, "w": "Sat", "f": "Carousel", "p": "Christmas", "t": "A door worth walking through", "c": "The garland Floarea built around the door at Myata, then the nutcracker, the tree and the sign. Four real photos, no text.", "x": "None.", "cap": "Christmas door decoration in Dubai, at Myata. Would you walk in?\n\nchristmas decoration dubai · restaurant christmas decor · event florist dubai", "s": "No shoot. Photos from the client's Drive (Event Content, Myata).", "ig": [["DgbpYTXjXVc", "Flowers.ae, occasion post for National Day"]], "pin": [["1039276051522752664", "White wrapped gift, warm lights behind"]], "tile": {"k": "photo", "img": "img/s02.jpg", "pos": "50% 50%", "at": "none", "h": ""}},
+{"n": 3, "d": 7, "w": "Mon", "f": "Reel", "p": "Making-of", "t": "Building the heart", "c": "12 seconds. Two florists fix the last roses on a heart taller than they are, the neon comes on, petals go down on the floor. End on the finished heart.", "x": "None.", "cap": "A rose heart in Dubai, built by hand in one evening. Who would you build it for?\n\nproposal decoration dubai · rose heart · luxury flowers dubai", "s": "No shoot. November footage: 5613, 5614 (building), 5656 (petals), 5661 (bouquet going in).", "ig": [["Dc0pFpnC-g5", "Flowers.ae florists building a rose heart, 1.1M"], ["DcioB2JiHIb", "Flowers.ae rose-heart room, 2.8M"]], "pin": [["504614333270215719", "Florist building a red rose arrangement"]], "tile": {"k": "photo", "img": "img/s03.jpg", "pos": "50% 50%", "at": "none", "h": ""}, "snd": "A current sound from the Instagram business library, chosen on edit day."},
+{"n": 4, "d": 8, "w": "Tue", "f": "Carousel", "p": "Christmas", "t": "Our trees around Dubai", "c": "Three trees, three venues: the pink tree and the tall one at Five Palm, and the gold one at Five Luxe. Big, real and in place.", "x": "None.", "cap": "Christmas tree decoration in Dubai, by the Floarea team. Which one is your favourite?\n\nchristmas tree decoration dubai · christmas flowers dubai · event florist dubai", "s": "No shoot. Photos from the client's Drive (Event Content). Skip any already on the events grid.", "ig": [["DgbpYTXjXVc", "Flowers.ae, occasion post for National Day"], ["Dgd43ttMjR4", "Venus et Fleur tree with rose boxes"]], "pin": [["1039276051522752664", "White wrapped gift, warm lights behind"]], "tile": {"k": "photo", "img": "img/s04.jpg", "pos": "50% 50%", "at": "none", "h": ""}},
+{"n": 5, "d": 10, "w": "Thu", "f": "Carousel", "p": "Birthdays", "t": "Happy birthday, three ways", "c": "Three real birthday rooms, one per slide: purple hearts, red balloons, and pink with petals.", "x": "None.", "cap": "Birthday room decoration in Dubai, three ways. Which one is hers?\n\nbirthday decoration dubai · hotel room decoration · balloon decoration dubai", "s": "No shoot. Phone photos from the client's Drive (Room decor). Leave out any with a guest in the picture.", "ig": [["Dc-8as6iVZR", "Flowers.ae \"Happy Birthday\" rose heart, 640K"], ["DfWf_tJtw8b", "Flowers.ae same-day birthday, 380K"]], "pin": [["863283822378201846", "Decorated room reveal, video"]], "tile": {"k": "photo", "img": "img/s05.jpg", "pos": "50% 50%", "at": "none", "h": ""}},
+{"n": 6, "d": 11, "w": "Fri", "f": "Reel", "p": "Making-of", "t": "A mountain of petals", "c": "10 seconds. Hands pull petals from pink blooms until the table is covered, then the petals fall on a white floor.", "x": "None.", "cap": "How a petal floor is made in Dubai. One flower at a time, all by hand.\n\nroom decoration dubai · rose petals dubai · florist behind the scenes", "s": "No shoot. November footage: 5632, 5633, 5643 (hands), 5651, 5654 (the pile), 5657 and 5662 (the floor).", "ig": [["DdGtrYJtqNS", "Flowers.ae hands building hearts and bears, 941K"], ["DfWf_tJtw8b", "Flowers.ae petals being placed, 380K"]], "pin": [["504614333270215719", "Florist at work, red roses"]], "tile": {"k": "photo", "img": "img/s06.jpg", "pos": "50% 50%", "at": "none", "h": ""}, "snd": "Natural sound of the petals, soft music under it."},
+{"n": 7, "d": 12, "w": "Sat", "f": "Reel", "p": "Giant piece", "t": "Make way", "c": "10 seconds, one take. Two florists carry a red rose heart bigger than themselves through the hotel lobby while people turn to look.", "x": "None.", "cap": "A giant rose heart on its way through Dubai. Somebody is about to have a very good day.\n\ngiant rose heart · surprise delivery dubai · red roses dubai", "s": "NEW SHOOT, half a day with post 20. One heart about 1.5 m tall, two florists in white T-shirts and black aprons, FIVE lobby in daylight. If it slips, post a second cut of the rose heart being built.", "ig": [["DdtBDyriAK2", "Flowers.ae florists with a giant heart, 756K"], ["Ddqvh9tiIPE", "Flowers.ae giant red heart, 603K"]], "pin": [["955466877223921574", "Large bouquet held, video"]], "tile": {"k": "photo", "img": "img/s07.jpg", "pos": "50% 50%", "at": "none", "h": "", "stand": 1}, "snd": "Real lobby sound under a soft track."},
+{"n": 8, "d": 14, "w": "Mon", "f": "Reel", "p": "Yacht", "t": "Flowers on board", "c": "12 seconds. The marina, balloons going into the cabin, then the florist sets the pink roses on the table.", "x": "None.", "cap": "Yacht decoration in Dubai, finished before you step on board. Flowers and balloons by Floarea.\n\nyacht decoration dubai · birthday yacht dubai · balloons and flowers", "s": "No shoot. October yacht footage: C5236 (marina), C5249 and C5268 (balloons), C5284 and C5291 (bouquet), C5299 (finished table).", "ig": [["DgcqfcxNCeg", "Flowers.ae, pink bouquet on a boat"], ["DTITUv-kwMF", "Flowers.ae giant bouquet installed in a villa, 1.0M"]], "pin": [["863283822378201846", "Decorated set-up reveal, video"]], "tile": {"k": "photo", "img": "img/s08.jpg", "pos": "50% 50%", "at": "none", "h": ""}, "snd": "A current sound from the Instagram business library, chosen on edit day."},
+{"n": 9, "d": 15, "w": "Tue", "f": "Carousel", "p": "Christmas", "t": "The tree with supercars on it", "c": "The F1rst Motors tree: the full tree first, then close-ups of the little cars hidden between the baubles.", "x": "None.", "cap": "A Christmas tree for a car showroom in Dubai. How many cars can you find?\n\nchristmas tree decoration dubai · corporate christmas decor · f1rst motors", "s": "No shoot. Seven photos from the client's Drive (Event Content, F1rst Motors). Tag the venue.", "ig": [["DgbpYTXjXVc", "Flowers.ae, occasion post for National Day"]], "pin": [["1039276051522752664", "White wrapped gift, warm lights behind"]], "tile": {"k": "photo", "img": "img/s09.jpg", "pos": "50% 50%", "at": "none", "h": ""}},
+{"n": 10, "d": 17, "w": "Thu", "f": "Reel", "p": "Reveal", "t": "Open the door", "c": "9 seconds, one slow move. The door opens on a rose heart, neon, baskets and a floor of petals. Nothing else happens, and nothing needs to.", "x": "None.", "cap": "Proposal decoration in Dubai. This is what's behind the door.\n\nproposal decoration dubai · marry me decoration · rose heart dubai", "s": "No shoot. November footage: 5665, 5669, 5672, 5675. Avoid 5660, which shows another brand's bags.", "ig": [["DcioB2JiHIb", "Flowers.ae rose-heart room, 2.8M"]], "pin": [["863283822378201846", "Decorated room reveal, video"]], "tile": {"k": "photo", "img": "img/s10.jpg", "pos": "50% 50%", "at": "none", "h": ""}, "snd": "A current sound from the Instagram business library, chosen on edit day."},
+{"n": 11, "d": 18, "w": "Fri", "f": "Carousel", "p": "Rooms", "t": "I love you, in petals", "c": "The letters in red petals on the floor, then the candle path and the rose heart from another room.", "x": "None.", "cap": "Romantic room decoration in Dubai. He said it with about a thousand petals.\n\nromantic room decoration dubai · rose petals · surprise for wife dubai", "s": "No shoot. Phone photos from the client's Drive (Room decor). Do not use the ones with a guest's name.", "ig": [["Deyf7sfDdZX", "Flowers.ae \"Ways to say I love you\""], ["DcioB2JiHIb", "Flowers.ae rose-heart room, 2.8M"]], "pin": [["863283822378201846", "Decorated room reveal, video"]], "tile": {"k": "photo", "img": "img/s11.jpg", "pos": "50% 50%", "at": "none", "h": ""}},
+{"n": 12, "d": 19, "w": "Sat", "f": "Reel", "p": "Proposal", "t": "The proposal, with FLAYA", "c": "15 seconds from the proposal: the rose heart, her hands in his, then everyone with their bouquets. A new cut, so do not repeat shots from the first FLAYA reel or post 3. Post it as a Collab.", "x": "None.", "cap": "A proposal in Dubai, with every bouquet in the room. Flowers by Floarea, dresses by FLAYA.\n\nproposal dubai · marry me decoration dubai · luxury flowers dubai", "s": "No shoot. November footage: 5708 to 5711 and 5677 to 5691. FLAYA needs to accept the Collab. Same reel as the main page on this date: post it once as a Collab between both accounts.", "ig": [["DTITUv-kwMF", "Flowers.ae villa installation, 1.0M"], ["Df17epaOHvj", "Floarea with FLAYA, 30.4K"]], "pin": [["863283822378201846", "Rose arch \"will you marry me\", video"]], "tile": {"k": "photo", "img": "img/s12.jpg", "pos": "50% 50%", "at": "none", "h": ""}, "snd": "A sound from FLAYA's own account."},
+{"n": 13, "d": 21, "w": "Mon", "f": "Reel", "p": "Balloons", "t": "More balloons than he can hold", "c": "10 seconds. A pink flower basket, a florist, and one more balloon than he can manage.", "x": "None.", "cap": "Balloon and flower decoration in Dubai. One more won't hurt.\n\nballoon decoration dubai · flower basket dubai · event decoration dubai", "s": "No shoot. November footage: 5608, 5616, 5648, 5649, 5653.", "ig": [["Dfd8j4yjlgX", "Flowers.ae rose dome on a balcony"], ["DXcAeTaggn9", "Flowers.ae, balloons and giant pieces, 1.5M"]], "pin": [["1089941547344678543", "Rose dome unboxing, video"]], "tile": {"k": "photo", "img": "img/s13.jpg", "pos": "50% 50%", "at": "none", "h": ""}, "snd": "A current sound from the Instagram business library, chosen on edit day."},
+{"n": 14, "d": 22, "w": "Tue", "f": "Reel", "p": "Surprise", "t": "She thought everyone forgot", "c": "12 seconds. She walks into a room full of balloons and petals, covers her face, then opens the rose heart.", "x": "She thought everyone forgot. (small, white serif)", "cap": "Birthday surprise decoration in Dubai, with balloons, petals and roses waiting when the door opens.\n\nbirthday surprise dubai · room decoration dubai · balloons and flowers", "s": "No shoot. Five footage: C1154 (walking in), C1156 (her reaction), C1159 (opening the heart). Same reel as the main page on this date: post it once as a Collab between both accounts.", "ig": [["Dc-8as6iVZR", "Flowers.ae \"Happy Birthday\" rose heart, 640K"], ["DfWf_tJtw8b", "Flowers.ae same-day birthday, 380K"]], "pin": [["796011302918208737", "Couple in a candle-lit room, video"]], "tile": {"k": "photo", "img": "img/s14.jpg", "pos": "50% 50%", "at": "none", "h": ""}, "snd": "A current sound from the Instagram business library, chosen on edit day."},
+{"n": 15, "d": 23, "w": "Wed", "f": "Carousel", "p": "Rooms", "t": "The honeymoon suite", "c": "One real room, five details: the balloons on the ceiling, the letters, the petals, the bags on the bed, the view from the door.", "x": "None.", "cap": "Honeymoon room decoration in Dubai, ready before check-in.\n\nhoneymoon decoration dubai · hotel room decoration · rose petals", "s": "No shoot. Phone photos from the client's Drive (Room decor). Confirm each room is Floarea's own work, and leave out any with a customer's name.", "ig": [["DcioB2JiHIb", "Flowers.ae rose-heart room, 2.8M"], ["Deyf7sfDdZX", "Flowers.ae \"Ways to say I love you\""]], "pin": [["863283822378201846", "Decorated room reveal, video"]], "tile": {"k": "photo", "img": "img/s15.jpg", "pos": "50% 50%", "at": "none", "h": ""}},
+{"n": 16, "d": 24, "w": "Thu", "f": "Static", "p": "Greeting", "t": "Merry Christmas, from Floarea Events", "c": "The Five Palm tree in its glass hall. The greeting is in the caption.", "x": "None.", "cap": "Merry Christmas from the team behind the trees. Floarea Events, Dubai.\n\nchristmas tree decoration dubai · merry christmas dubai", "s": "No shoot. Photo from the client's Drive (Event Content, Five Palm).", "ig": [["DgbpYTXjXVc", "Flowers.ae, occasion post for National Day"]], "pin": [["1039276051522752664", "White wrapped gift, warm lights behind"]], "tile": {"k": "photo", "img": "img/s16.jpg", "pos": "50% 50%", "at": "none", "h": ""}},
+{"n": 17, "d": 26, "w": "Sat", "f": "Reel", "p": "Proposal", "t": "Ask before midnight", "c": "10 seconds. The florists step back, the neon switches on, the balloons settle. Made for people planning New Year's Eve.", "x": "None.", "cap": "New Year's Eve proposal in Dubai? Ask before midnight. We'll have the room ready.\n\nnew years eve proposal dubai · marry me decoration dubai", "s": "No shoot. November footage: 5647, 5671, 5674, 5676, 5685. Do not repeat shots from posts 3 and 10.", "ig": [["Dfeh5-4R_Wb", "Proposal Dubai hook reel, 174K"], ["DcioB2JiHIb", "Flowers.ae rose-heart room, 2.8M"]], "pin": [["863283822378201846", "Decorated room reveal, video"]], "tile": {"k": "photo", "img": "img/s17.jpg", "pos": "50% 50%", "at": "none", "h": ""}, "snd": "A current sound from the Instagram business library, chosen on edit day."},
+{"n": 18, "d": 28, "w": "Mon", "f": "Carousel", "p": "New Year's Eve", "t": "New Year's Eve, set up for you", "c": "Three places to spend it, one real photo each: on a yacht, in a hotel room, at home. Booking cut-off on the last slide.", "x": "None.", "cap": "New Year's Eve decoration in Dubai: yacht, hotel or home. Message us to book.\n\nnew years eve decoration dubai · yacht party decoration · balloons and flowers", "s": "No shoot. October yacht frames and Drive room photos. Booking cut-off from the client.", "ig": [["DgcqfcxNCeg", "Flowers.ae, pink bouquet on a boat"]], "pin": [["863283822378201846", "Decorated room reveal, video"]], "tile": {"k": "photo", "img": "img/s18.jpg", "pos": "50% 50%", "at": "none", "h": ""}},
+{"n": 19, "d": 29, "w": "Tue", "f": "Reel", "p": "Year recap", "t": "2026, set up", "c": "15 seconds, one finished room per beat: the yacht, the proposal, the birthday, the honeymoon, the Christmas trees.", "x": "None.", "cap": "A year of event decoration in Dubai. Thank you for letting us in early.\n\nevent decoration dubai · event florist dubai · year in review", "s": "No shoot. One or two clips from every 2026 set-up, none already used this month.", "ig": [["DXcAeTaggn9", "Flowers.ae florists with giant pieces, 1.5M"], ["DcioB2JiHIb", "Flowers.ae rose-heart room, 2.8M"]], "pin": [["585608757825993695", "Soft pink florist feed, cover mood"]], "tile": {"k": "photo", "img": "img/s19.jpg", "pos": "50% 50%", "at": "none", "h": ""}, "snd": "A current sound from the Instagram business library, chosen on edit day."},
+{"n": 20, "d": 31, "w": "Thu", "f": "Reel", "p": "New Year", "t": "2027, in red roses", "c": "10 seconds. Florists press the last roses into a 2027 made of flowers, then step back and it fills the frame with the Dubai skyline behind.", "x": "The flowers say it.", "cap": "Happy New Year from Floarea, Dubai. 2027, in red roses.\n\nhappy new year dubai · new year flowers · red roses dubai", "s": "NEW SHOOT, same half day as post 7. Four numbers in red roses, about 60 cm each, on a balcony or in the shop. No foam or gaps showing.", "ig": [["DfWf_tJtw8b", "Flowers.ae, a name in roses, 380K"], ["Dd0vIxQiQb_", "Flowers.ae \"Happy Birthday\" in roses, 555K"]], "pin": [["1107815208394028068", "Blush New Year greeting, layout only"]], "tile": {"k": "photo", "img": "img/s20.jpg", "pos": "50% 50%", "at": "mid", "h": "2027", "stand": 1}, "snd": "A current sound from the Instagram business library, chosen on edit day."}
+];
+const EXTRAS=[];
+const ICON={Reel:'<svg class="fm" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',Carousel:'<svg class="fm" viewBox="0 0 24 24"><path d="M4 8h12v12H4z"/><path d="M8 4h12v12h-2V6H8z"/></svg>',Static:''};
+function tileHTML(p,tag){
+  const t=p.tile, cls="tile "+(t.k=="photo"?"photo":t.k=="shoot"?"shoot "+t.tone:t.tone);
+  let inner="";
+  if(t.k=="photo") inner=`<img class="ph" src="${t.img}" alt="" style="object-position:${t.pos}"><span class="in ${t.at||""}${t.ink?" ink":""}"><span class="hd">${t.h}</span></span>${t.stand?`<span class="stand">${t.stand===1?"To shoot":t.stand}</span>`:""}`;
+  else if(t.k=="shoot") inner=`<span class="in"><span class="tag">To shoot</span><span class="hd">${t.h}</span><span class="sb">${t.sb}</span></span>`;
+  else inner=`<img class="lg" src="img/logo-${t.tone=="wine"?"white":"black"}.png" alt=""><span class="in"><span class="hd">${t.h}</span><span class="sb">${t.sb||""}</span></span>`;
+  const label=`Post ${p.n}: ${p.t}`;
+  return `<${tag} class="${cls}" ${tag=="button"?`type="button" data-go="p${p.n}" aria-label="${label}"`:""}><span class="no">${p.n}</span>${ICON[p.f]}${inner}</${tag}>`;
+}
+// feed, newest first
+const feed=document.getElementById("feed");
+feed.innerHTML=[...POSTS].reverse().map(p=>tileHTML(p,"button")).join("")+`<div class="tile live"><span class="in"><span class="hd">Already<br>live</span></span></div>`;
+feed.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){location.hash=b.dataset.go;}});
+
+function refs(list,fn){return list.map(([id,l])=>`<a href="${fn(id)}">${l}</a>`).join("")}
+function card(p,dated){
+  return `<article class="post" id="p${p.n}"><div class="mini">${tileHTML(p,"div")}</div><div>
+  <div class="meta"><span class="chip ${p.f}">${p.f}</span>${dated?`<b>${p.w} ${p.d} Dec</b>`:"<b>Spare</b>"}<span>${p.p}</span></div>
+  <h4>${p.n}. ${p.t}</h4><p>${p.c}</p>
+  <dl><dt>On-screen text</dt><dd>${p.x}</dd><dt>Caption</dt><dd class="cap">${p.cap}</dd><dt>Shoot</dt><dd>${p.s}</dd>${p.snd?`<dt>Sound</dt><dd>${p.snd}</dd>`:""}
+  <dt>Instagram</dt><dd class="refs">${refs(p.ig,IG)}</dd><dt>Pinterest</dt><dd class="refs">${refs(p.pin,PIN)}</dd></dl></div></article>`;
+}
+document.getElementById("posts").innerHTML=POSTS.map(p=>card(p,true)).join("");
+
+// calendar: 1 Dec 2026 is a Tuesday
+const cal=document.getElementById("cal");let h=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=>`<div class="dow">${d}</div>`).join("")+`<div class="day empty"></div>`;
+const live={};
+for(let d=1;d<=31;d++){const p=POSTS.find(x=>x.d==d);
+  h+=`<div class="day${d<4?" past":""}"><span class="d">${d}</span>${p?`<a href="#p${p.n}"><span class="chip ${p.f}">${p.f}</span><br>${p.n}. ${p.t}</a>`:(live[d]?`<span>${live[d]}</span>`:"")}</div>`;}
+cal.innerHTML=h;
+
+// single-tile mode for rendering tile images: index.html?tile=7
+const one=new URLSearchParams(location.search).get("tile");
+if(one){const p=POSTS.find(x=>String(x.n)==one);document.body.innerHTML=tileHTML(p,"div");document.body.style.cssText="margin:0;overflow:hidden";const t=document.body.firstElementChild;t.style.cssText="width:100vw;height:100vh;aspect-ratio:auto";t.querySelector(".no").remove();}
+</script>
+</body>
+</html>
