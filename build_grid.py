@@ -22,6 +22,8 @@ H = [
      dict(dark="#2E2422", mid="#CBA590", light="#F8F1EA", accent="#F0D3CA", font="'Bodoni Moda', Georgia, serif", caps=0)),
     ("elanbynickelloh", "Élan by Nickelloh", "Luxury beauty salon, pre-launch", "Élan", "elan",
      dict(dark="#2D2B23", mid="#917A4A", light="#F2EEE6", accent="#C1642F", font="'Montserrat', 'Helvetica Neue', sans-serif", caps=1)),
+    ("thecleanfreak.ae", "Clean Freak", "Window and sofa cleaning", "Clean Freak", "cleanfreak",
+     dict(dark="#0B4F8F", mid="#4F8FBF", light="#F3F8FC", accent="#12A5F0", font="'Figtree', 'Helvetica Neue', sans-serif", caps=0)),
 ]
 FIRST_MONTH = "2026-12"  # image folders for this month have no suffix; later months use '<folder>-YYYY-MM'
 
