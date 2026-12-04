@@ -11,7 +11,7 @@ H = [
     ("the_aurique", "Aurique", "Skincare", "Aurique", "aurique",
      dict(dark="#0C5158", mid="#4A918B", light="#FAF8F5", accent="#D8B868", font="'Rosario', Georgia, serif", caps=0)),
     ("mea.beauty.lounge", "mea Beauty Lounge", "Boutique salon", "mea", "mea",
-     dict(dark="#2F3A37", mid="#6F8780", light="#F3EFEA", accent="#C9907C", font="'Cormorant Garamond', Georgia, serif", caps=0)),
+     dict(dark="#534F48", mid="#647C76", light="#F7F5F4", accent="#C6CBC7", font="'Cormorant Garamond', Georgia, serif", caps=0)),
     ("floareauae", "Floarea", "Luxury flowers", "Floarea", "floarea",
      dict(dark="#3A0F16", mid="#7A1F2B", light="#F6EDE8", accent="#D9A7A0", font="'Playfair Display', Georgia, serif", caps=0)),
     ("floarea.events", "Floarea Events", "Weddings, parties, corporate", "Floarea Events", "floarea-events",
