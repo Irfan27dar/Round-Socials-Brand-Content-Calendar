@@ -66,6 +66,9 @@ for handle, name, niche, prefix, folder, pal in H:
             sl = [f"{sdir}/{n:02d}-{i}.jpg" for i in range(1, 21) if os.path.exists(f"grids/{sdir}/{n:02d}-{i}.jpg")]
             if p["f"] == "Carousel" and len(sl) > 1 and sl[-1].endswith(f"-{len(sl)}.jpg"):  # only complete sets
                 p["slides"] = sl
+            rv = f"{os.path.dirname(img)}-reels/{n:02d}.mp4"  # finished reels that ship with the page: <folder>-reels/NN.mp4
+            if p["f"] == "Reel" and os.path.exists("grids/" + rv):
+                p["vid"] = rv
             posts.append(p)
         stories = []
         st = f"{prefix} {m.group(1)} stories"
