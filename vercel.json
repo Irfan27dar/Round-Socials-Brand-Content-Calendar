@@ -1,7 +1,7 @@
 {
   "framework": null,
   "installCommand": "",
-  "buildCommand": "rm -rf site && mkdir site && cp -R grids/. site/ && cp grids/team.html site/index.html && rm site/content-grids.html",
+  "buildCommand": "rm -rf site && mkdir site && cp -R grids/. site/ && cp grids/team.html site/index.html && rm site/content-grids.html && rm -rf site/_ungraded",
   "outputDirectory": "site",
   "cleanUrls": true,
   "headers": [{ "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }]
