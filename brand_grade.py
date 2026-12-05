@@ -15,10 +15,8 @@ B = {
                     bands=[(185, 260, .85, 182, .35),   # sky/navy blues lean to brand teal, colour kept
                            (0, 22, .9, None, 0), (330, 360, .9, None, 0),  # reds a touch calmer
                            (60, 160, .9, 175, .2)]),    # greens lean teal
-    "floarea": dict(dark=(58, 15, 22), light=(247, 239, 230), sh=.22, hi=.14, sat=.92,
-                    bands=[(60, 170, .45, None, 0), (170, 260, .4, None, 0)]),  # greens and blues fade, reds/pinks stay
 }
-B["floarea-events"] = B["floarea"]  # same Floarea family colours
+# Aurique only (user, 5 Dec 2026): Floarea and Floarea Events stay natural and ungraded.
 
 def rgb2hsv(a):
     mx, mn = a.max(-1), a.min(-1); d = mx - mn; r, g, b = a[..., 0], a[..., 1], a[..., 2]
