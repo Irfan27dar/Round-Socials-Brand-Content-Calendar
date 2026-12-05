@@ -8,11 +8,13 @@ from PIL import Image
 
 # per brand: shadow tint, highlight tint, strengths, and saturation by hue band (degrees): (lo, hi, sat_mult, hue_pull_to, pull)
 B = {
-    "aurique": dict(dark=(12, 81, 88), light=(250, 246, 238), sh=.30, hi=.22, sat=.88,
-                    bands=[(185, 260, .55, 182, .55),   # sky/navy blues -> brand teal
-                           (0, 22, .62, None, 0), (330, 360, .62, None, 0),  # reds
-                           (22, 50, .68, None, 0),      # orange sand, warm skin stays but calmer
-                           (60, 160, .6, 175, .25)]),   # greens lean teal
+    # Aurique v2 (user, 5 Dec: "looking dull"): keep real colour, light teal in the shadows, warm cream highlights,
+    # a gentle S-curve for depth, bright overall. Only the cover and the first carousel slide are graded.
+    "aurique": dict(dark=(12, 81, 88), light=(252, 247, 238), sh=.14, hi=.10, sat=1.04, curve=.10, gain=1.03,
+                    first_slide_only=True,
+                    bands=[(185, 260, .85, 182, .35),   # sky/navy blues lean to brand teal, colour kept
+                           (0, 22, .9, None, 0), (330, 360, .9, None, 0),  # reds a touch calmer
+                           (60, 160, .9, 175, .2)]),    # greens lean teal
     "floarea": dict(dark=(58, 15, 22), light=(247, 239, 230), sh=.22, hi=.14, sat=.92,
                     bands=[(60, 170, .45, None, 0), (170, 260, .4, None, 0)]),  # greens and blues fade, reds/pinks stay
 }
@@ -44,11 +46,25 @@ def grade(im, p):
     dk, lt = np.array(p["dark"], np.float32) / 255, np.array(p["light"], np.float32) / 255
     a = a + p["sh"] * (1 - L) ** 2 * (dk - a) * .9      # shadows lean to the brand's dark colour
     a = a + p["hi"] * L ** 2 * (lt - a)                  # highlights lean to the brand's light colour
+    if p.get("curve"):                                    # S-curve: depth without crushing (lifted below)
+        c = p["curve"]; a = a + c * np.sin(2 * np.pi * a) * -.5 / np.pi * 2
+    a = a * p.get("gain", 1)
     a = a * .97 + .03                                    # house rule: bright, lifted shadows
     return Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8))
 
 def files(folder):
-    return sorted(glob.glob(f"grids/{folder}/[0-9][0-9].jpg") + glob.glob(f"grids/{folder}-slides/*.jpg"))
+    sl = "-1.jpg" if B[folder].get("first_slide_only") else ".jpg"
+    return sorted(glob.glob(f"grids/{folder}/[0-9][0-9].jpg") + glob.glob(f"grids/{folder}-slides/*{sl}"))
+
+def restore_slides(folder, log):
+    """Brands graded on the first slide only: later slides go back to their original colours."""
+    if not B[folder].get("first_slide_only"): return
+    for f in glob.glob(f"grids/{folder}-slides/*.jpg"):
+        if f.endswith("-1.jpg"): continue
+        bk = "grids/_ungraded/" + f[len("grids/"):]
+        if f in log and os.path.exists(bk):
+            if log[f] == hashlib.md5(open(f, "rb").read()).hexdigest(): shutil.copy(bk, f)  # still our graded copy
+            del log[f]
 
 def main():
     args = sys.argv[1:]; prev = None
@@ -56,6 +72,7 @@ def main():
     folders = args or list(B)
     log_p = "grids/_ungraded/graded.json"; log = json.load(open(log_p)) if os.path.exists(log_p) else {}
     for fo in folders:
+        if not prev: restore_slides(fo, log)
         for f in files(fo):
             bk = "grids/_ungraded/" + f[len("grids/"):]
             cur = hashlib.md5(open(f, "rb").read()).hexdigest()
