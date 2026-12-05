@@ -26,7 +26,7 @@ H = [
      dict(dark="#0073BC", mid="#4F9FD0", light="#F3F8FC", accent="#F58D1C", font="'Montserrat', 'Helvetica Neue', sans-serif", caps=0)),
 ]
 # Paused clients: left off the calendar, nothing deleted (workbook tabs, artwork, comments and edits all stay). Remove a handle here and rebuild to bring it back.
-HIDDEN = {"kyshmyshdubai", "empress.balinese.massage"}
+HIDDEN = {"kyshmyshdubai", "empress.balinese.massage", "mea.beauty.lounge"}  # mea: ads only, not social media (user, 5 Dec 2026)
 FIRST_MONTH = "2026-12"  # image folders for this month have no suffix; later months use '<folder>-YYYY-MM'
 
 
