@@ -81,6 +81,8 @@ for handle, name, niche, prefix, folder, pal in H:
                 simg = f"{folder if key == FIRST_MONTH else folder + '-' + key}-stories/{r - 1:02d}.jpg"
                 if os.path.exists("grids/" + simg):
                     st_["img"] = simg
+                if os.path.exists("grids/" + simg[:-4] + ".mp4"):  # video story: <folder>-stories/NN.mp4, jpg is its poster
+                    st_["vid"] = simg[:-4] + ".mp4"
                 stories.append(st_)
         label = dt.date.fromisoformat(key + "-01").strftime("%B %Y")
         months.setdefault(key, {"key": key, "label": label, "brands": []})["brands"].append(
