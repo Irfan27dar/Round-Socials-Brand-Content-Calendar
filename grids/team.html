@@ -216,7 +216,11 @@ svg.ic{width:13px;height:13px;flex:none}
 .post .bd{position:static;margin-top:4px}
 .stsum{display:flex;gap:6px;flex-wrap:wrap;margin:-6px 0 16px;align-items:center}
 .apf{border:2px solid transparent;cursor:pointer}.apf[aria-pressed="true"]{border-color:var(--ink)}.apsep{width:1px;height:18px;background:var(--line);margin:0 4px}
-.apdim{opacity:.28}.apfld{margin:10px 0}.apfld .seg{display:inline-flex;margin-top:6px}.apfld .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.apdim{opacity:.28}
+/* rejected: the grid space stays empty until a new post replaces it */
+.tile.rej,.post.rej{background:var(--bg)!important;color:var(--fg);box-shadow:none;outline:2px dashed color-mix(in srgb,var(--fg) 35%,transparent);outline-offset:-7px}
+.tile.rej>img,.tile.rej>.meta,.tile.rej>.hl,.tile.rej>.pil,.tile.rej>.co,.tile.rej>.ftag,.post.rej>img{visibility:hidden}
+.tile.rej::before{content:"Rejected\A New post pending";white-space:pre;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font:600 11px/1.5 var(--ui);letter-spacing:.06em;text-transform:uppercase;opacity:.6}.apfld{margin:10px 0}.apfld .seg{display:inline-flex;margin-top:6px}.apfld .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .pill{display:inline-flex;align-items:center;gap:6px;font:600 11.5px var(--ui);border-radius:999px;padding:3px 10px;background:var(--chip);color:var(--fg)}
 .work{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:16px;display:grid;gap:12px;min-width:0}
 .work .row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end}
@@ -464,7 +468,7 @@ view.addEventListener('click',e=>{const af=e.target.closest('.apf');if(af){apprF
   const a=view.querySelector('.detail'), y=a.getBoundingClientRect().top; if(y>innerHeight*.6||y<0)a.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth',block:'start'})});
 
 /* ---------- shared workflow state (db capability): posts/<key> = {status, owner, due}; comments/<id> = {post, by, text, at} ---------- */
-const STATUSES=[['idea','Idea','--idle'],['review','Client review','--info'],['changes','Changes requested','--bad'],['approved','Approved','--ok'],['shooting','Shooting','--warn'],['editing','Editing','--warn'],['ready','Ready','--ok'],['posted','Posted','--idle']];
+const STATUSES=[['idea','Idea','--idle'],['review','Client review','--info'],['changes','Changes requested','--bad'],['approved','Approved','--ok'],['shooting','Shooting','--warn'],['editing','Editing','--warn'],['ready','Ready','--ok'],['posted','Posted','--idle'],['rejected','Rejected','--bad']];
 const ST=Object.fromEntries(STATUSES.map(s=>[s[0],s]));
 let capDraft={};
 let db=null, user=null, me=null, canWrite=null, liveState='loading', writeErr='', draft={}, hits=[], confirmDel=null;
@@ -475,8 +479,10 @@ function el(tag,props,kids){const e=document.createElement(tag);for(const k in (
 function statusOf(key){return (live.posts[key]&&ST[live.posts[key].status])?live.posts[key].status:'idea'}
 const AFTER=new Set(['approved','shooting','editing','ready','posted']);
 let apprFilter=null;
-function apprOf(key){const p=live.posts[key]||{};return p.appr==='approved'||p.appr==='pending'?p.appr:(AFTER.has(p.status)?'approved':'pending')}
-function setAppr(key,v){const st=statusOf(key);savePost(key,v==='approved'?{appr:v,...(AFTER.has(st)?{}:{status:'approved'})}:{appr:v,...(st==='approved'?{status:'review'}:{})})}
+function apprOf(key){const p=live.posts[key]||{};if(p.status==='rejected')return 'rejected';return p.appr==='approved'||p.appr==='pending'?p.appr:(AFTER.has(p.status)?'approved':'pending')}
+function setAppr(key,v){const st=statusOf(key);if(v==='rejected')return savePost(key,{appr:'rejected',status:'rejected'});
+  const back=st==='rejected'?{status:v==='approved'?'approved':'idea'}:{};  /* un-rejecting puts the post back in the plan */
+  savePost(key,v==='approved'?{appr:v,...(AFTER.has(st)?{}:{status:'approved'}),...back}:{appr:v,...(st==='approved'?{status:'review'}:{}),...back})}
 function commentsOf(key){return live.comments.filter(c=>c.post===key)}
 function errText(e){const c=e&&e.code;return c==='invalid_argument'?'You have view access, so this change was not saved. Ask the owner for Contributor access.':c==='quota_exceeded'?'Storage for this page is full, so this was not saved.':'Could not save just now. Try again in a moment.'}
 function savePost(key,patch){
@@ -492,12 +498,12 @@ async function addComment(key,text){
 async function delComment(id){try{await db.doc('comments/'+id).delete();writeErr=''}catch(e){writeErr=errText(e)}confirmDel=null;refreshLive()}
 function badgeHtml(key){const s=ST[statusOf(key)], n=commentsOf(key).length, show=s[0]!=='idea';
   const a=apprOf(key);
-  return `<span class="ap ${a}" style="--st:var(${a==='approved'?'--ok':'--warn'})"><i></i>${a==='approved'?'Approved':'Pending'}</span>`+(show&&s[0]!=='approved'?`<span style="--st:var(${s[2]})"><i></i>${esc(s[1])}</span>`:'')+(n?`<span>${n} comment${n>1?'s':''}</span>`:'')}
-function updateBadges(){if(!curB)return;view.querySelectorAll('[data-bd]').forEach(x=>{const k=pkey(curB,+x.dataset.bd);x.innerHTML=db?badgeHtml(k):'';const t=x.closest('button');if(t)t.classList.toggle('apdim',!!(db&&apprFilter&&apprOf(k)!==apprFilter))});view.querySelectorAll('[data-bdk]').forEach(x=>{x.innerHTML=db?badgeHtml(x.dataset.bdk):'';const t=x.closest('button');if(t)t.classList.toggle('apdim',!!(db&&apprFilter&&apprOf(x.dataset.bdk)!==apprFilter))});
+  return `<span class="ap ${a}" style="--st:var(${a==='approved'?'--ok':a==='rejected'?'--bad':'--warn'})"><i></i>${a==='approved'?'Approved':a==='rejected'?'Rejected':'Pending'}</span>`+(show&&s[0]!=='approved'&&s[0]!=='rejected'?`<span style="--st:var(${s[2]})"><i></i>${esc(s[1])}</span>`:'')+(n?`<span>${n} comment${n>1?'s':''}</span>`:'')}
+function updateBadges(){if(!curB)return;view.querySelectorAll('[data-bd]').forEach(x=>{const k=pkey(curB,+x.dataset.bd);x.innerHTML=db?badgeHtml(k):'';const t=x.closest('button');if(t){t.classList.toggle('apdim',!!(db&&apprFilter&&apprOf(k)!==apprFilter));t.classList.toggle('rej',!!(db&&apprOf(k)==='rejected'))}});view.querySelectorAll('[data-bdk]').forEach(x=>{x.innerHTML=db?badgeHtml(x.dataset.bdk):'';const t=x.closest('button');if(t){t.classList.toggle('apdim',!!(db&&apprFilter&&apprOf(x.dataset.bdk)!==apprFilter));t.classList.toggle('rej',!!(db&&apprOf(x.dataset.bdk)==='rejected'))}});
   const box=$('stsum'); if(!box)return; if(!db){box.innerHTML='';return}
   const cnt={}; if(mode==='stories')curB.stories.forEach(x=>{const s=statusOf(skey(curB,x.i));cnt[s]=(cnt[s]||0)+1}); else curB.posts.forEach(p=>{const s=statusOf(pkey(curB,p.n));cnt[s]=(cnt[s]||0)+1});
-  const keys=mode==='stories'?curB.stories.map(x=>skey(curB,x.i)):curB.posts.map(p=>pkey(curB,p.n)), na=keys.filter(k=>apprOf(k)==='approved').length;
-  box.innerHTML=[['approved',na,'--ok','approved'],['pending',keys.length-na,'--warn','pending']].map(([v,n,c,l])=>`<button class="pill apf" data-apf="${v}" aria-pressed="${apprFilter===v}" title="Show only ${l} posts" style="--st:var(${c})"><i></i>${n} ${l}</button>`).join('')+'<span class="apsep"></span>'+STATUSES.filter(s=>cnt[s[0]]&&s[0]!=='approved').map(s=>`<span class="pill" style="--st:var(${s[2]})"><i></i>${cnt[s[0]]} ${esc(s[1].toLowerCase())}</span>`).join('')}
+  const keys=mode==='stories'?curB.stories.map(x=>skey(curB,x.i)):curB.posts.map(p=>pkey(curB,p.n)), na=keys.filter(k=>apprOf(k)==='approved').length, nr=keys.filter(k=>apprOf(k)==='rejected').length;
+  box.innerHTML=[['approved',na,'--ok','approved'],['pending',keys.length-na-nr,'--warn','pending'],...(nr?[['rejected',nr,'--bad','rejected']]:[])].map(([v,n,c,l])=>`<button class="pill apf" data-apf="${v}" aria-pressed="${apprFilter===v}" title="Show only ${l} posts" style="--st:var(${c})"><i></i>${n} ${l}</button>`).join('')+'<span class="apsep"></span>'+STATUSES.filter(s=>cnt[s[0]]&&s[0]!=='approved'&&s[0]!=='rejected').map(s=>`<span class="pill" style="--st:var(${s[2]})"><i></i>${cnt[s[0]]} ${esc(s[1].toLowerCase())}</span>`).join('')}
 async function fillNames(root){if(!user)return;const nodes=[...root.querySelectorAll('[data-uid]')], ids=[...new Set(nodes.map(n=>n.dataset.uid))];if(!ids.length)return;
   const ps=await user.profiles(ids);nodes.forEach(n=>{const p=ps[n.dataset.uid];n.textContent=(p&&p.name)||'Someone'})}
 function when(iso){const d=new Date(iso);return isNaN(d)?'':d.toLocaleString(undefined,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}
@@ -532,7 +538,7 @@ function renderWork(force){
   box.append(el('div',{class:'row'},[el('label',{class:'fld'},[el('span',{text:'Status'}),sel]),el('label',{class:'fld'},[el('span',{text:'Due'}),due]),
     !ro&&el('button',{class:'btn',text:'Request changes',onclick:()=>savePost(key,{status:'changes',appr:'pending'})})]));
   const ap=apprOf(key);
-  box.append(el('div',{class:'fld apfld'},[el('span',{text:'Client approval'}),el('div',{class:'seg',role:'group','aria-label':'Client approval'},[['approved','Approved'],['pending','Still pending']].map(([v,l])=>el('button',{type:'button','aria-pressed':String(ap===v),disabled:ro,onclick:()=>setAppr(key,v)},[l])))]));
+  box.append(el('div',{class:'fld apfld'},[el('span',{text:'Client approval'}),el('div',{class:'seg',role:'group','aria-label':'Client approval'},[['approved','Approved'],['pending','Still pending'],['rejected','Rejected']].map(([v,l])=>el('button',{type:'button','aria-pressed':String(ap===v),disabled:ro,onclick:()=>setAppr(key,v)},[l])))]));
   const ownerName=p.owner?el('span',{class:'pill','data-uid':p.owner,text:'…'}):el('span',{class:'msg',text:'Nobody yet'});
   const search=el('input',{id:'w-find',type:'search',placeholder:'Find a teammate',value:qVal,disabled:ro,oninput:async e=>{hits=user?await user.search(e.target.value):[];drawHits()},onfocus:async e=>{if(user&&!hits.length){hits=await user.search(e.target.value);drawHits()}}});
   const hitBox=el('div',{class:'hits',id:'w-hits'});
