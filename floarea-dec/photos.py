@@ -20,6 +20,15 @@ only = sys.argv[1:]
 for n, s in SPEC.items():
     if only and n not in only: continue
     im = src(s)
+    if "bg" in s:                                                 # recolour the red studio backdrop to a soft neutral, keep its shading
+        a = np.asarray(im).astype(np.float32) / 255; r, g_, b = a[..., 0], a[..., 1], a[..., 2]
+        mx = a.max(-1); mn = a.min(-1); sat = (mx - mn) / (mx + 1e-6)
+        redness = np.clip((r - np.maximum(g_, b)) / (mx + 1e-6), 0, 1)        # 1 = pure red hue
+        m = np.clip((sat - .3) / .25, 0, 1) * np.clip((redness - .45) / .25, 0, 1)
+        lum = mx; ref = np.percentile(lum[m > .9], 70) if (m > .9).any() else 1
+        tgt = np.array(s["bg"], np.float32) / 255 * np.clip(lum / ref, .55, 1.12)[..., None]
+        a = a * (1 - m[..., None]) + tgt * m[..., None]
+        im = Image.fromarray((np.clip(a, 0, 1) * 255).round().astype(np.uint8))
     if "pad" in s:                                                # extend the plain studio background upwards for the headline
         w, h = im.size; n_ = round(h * s["pad"]); q = round(h * s.get("strip", .11)); strip = im.crop((0, 0, w, q)); big = Image.new("RGB", (w, h + n_))
         y_ = n_; flip = True                                      # only the top 11% is mirrored, so no product shows up twice
