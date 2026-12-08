@@ -24,6 +24,8 @@ H = [
      dict(dark="#2D2B23", mid="#917A4A", light="#F2EEE6", accent="#C1642F", font="'Montserrat', 'Helvetica Neue', sans-serif", caps=1)),
     ("thecleanfreak.ae", "Clean Freak", "Window and sofa cleaning", "Clean Freak", "cleanfreak",
      dict(dark="#0073BC", mid="#4F9FD0", light="#F3F8FC", accent="#F58D1C", font="'Montserrat', 'Helvetica Neue', sans-serif", caps=0)),
+    ("roundsocial", "Round Social", "Digital agency, our own account", "Round Social", "roundsocial",
+     dict(dark="#0B0B0B", mid="#EB641D", light="#FFF7F0", accent="#FFD23F", font="'Satoshi', 'Helvetica Neue', sans-serif", caps=0)),
 ]
 # Paused clients: left off the calendar, nothing deleted (workbook tabs, artwork, comments and edits all stay). Remove a handle here and rebuild to bring it back.
 HIDDEN = {"kyshmyshdubai", "empress.balinese.massage", "mea.beauty.lounge"}  # mea: ads only, not social media (user, 5 Dec 2026)

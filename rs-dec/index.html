@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Round Social December grid</title>
+<meta name="claude:search" content="A daily Instagram plan for an agency's own account, one post a day from 9 to 31 December 2026. Switch between a phone-style profile grid of tile sketches and a day-by-day list with format, idea, what to shoot, caption line and keywords. Bold orange, yellow and cream agency branding. Also called a content calendar or social grid plan.">
+<style>
+/* VOICE: a confident agency talking to its own crowd, simple words, punchy.
+   IDEA: the agency's own Instagram profile, a month ahead, like a pinned planning board.
+   PICTURE: the phone profile grid of 23 tile sketches, newest top left.
+   COLOUR and TYPE: RS orange #EB641D leads, ink #0B0B0B, cream #FFF7F0, peach #FFE7D6, yellow #FFD23F accent; Satoshi 900/500.
+   LAYOUT: orange band with title and counts, then grid (phone) beside notes, list view below on toggle. */
+@font-face{font-family:Satoshi;src:url(brand/satoshi-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Satoshi;src:url(brand/satoshi-500.woff2) format("woff2");font-weight:500}
+@font-face{font-family:Satoshi;src:url(brand/satoshi-700.woff2) format("woff2");font-weight:700}
+@font-face{font-family:Satoshi;src:url(brand/satoshi-900.woff2) format("woff2");font-weight:900}
+:root{color-scheme:light dark;--or:#EB641D;--ink0:#0B0B0B;--cr:#FFF7F0;--pc:#FFE7D6;--ye:#FFD23F;
+--bg:light-dark(#FFF7F0,#121010);--ink:light-dark(#0B0B0B,#FFF7F0);--card:light-dark(#fff,#1c1816);--line:light-dark(#0B0B0B,#FFF7F0);--mut:light-dark(#5b4f47,#c9b9ad)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Satoshi,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--or);color:var(--ink0)}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+h1{font-weight:900;font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 12px;text-wrap:balance}
+header p{margin:0;max-width:60ch;font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stat{background:var(--cr);border:2px solid var(--ink0);box-shadow:5px 5px 0 var(--ink0);border-radius:14px;padding:12px}
+.stat b{display:block;font-size:30px;font-weight:900;line-height:1}
+.stat span{font-size:13px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 22px}
+.btn{font:700 15px Satoshi,sans-serif;min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btn:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.pill{font-size:13px;padding:4px 10px;border-radius:999px;border:1.5px solid var(--line)}
+.main{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:40px;align-items:start}
+.phone{background:#000;border-radius:34px;padding:16px 10px 20px;border:2px solid var(--line);box-shadow:8px 8px 0 var(--or)}
+.prof{display:flex;gap:14px;align-items:center;color:#fff;padding:4px 8px 14px}
+.av{width:62px;height:62px;border-radius:50%;background:var(--or);flex:none;display:grid;place-items:center;overflow:hidden;border:2px solid #f4a}
+.av img{width:100%;mix-blend-mode:screen}
+.prof b{font-size:15px}.prof small{display:block;font-size:13px;color:#bbb}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.t{position:relative;aspect-ratio:4/5;overflow:hidden;cursor:pointer;border:0;padding:0;text-align:left;font-family:Satoshi,sans-serif;display:flex;flex-direction:column;justify-content:flex-end}
+.t:focus-visible{outline:3px solid var(--ye);outline-offset:-3px}
+.t .h{font-weight:900;font-size:clamp(11px,3.1vw,15px);line-height:1.02;padding:8px;text-wrap:balance}
+.t .d{position:absolute;top:5px;left:6px;font:700 10px Satoshi;padding:1px 5px;border-radius:6px;background:rgba(0,0,0,.55);color:#fff}
+.t .k{position:absolute;top:5px;right:6px;width:14px;height:14px}
+.org{background:var(--or);color:var(--cr)}
+.yel{background:var(--ye);color:var(--ink0)}
+.crm{background:var(--cr);color:var(--ink0)}
+.ink{background:var(--ink0);color:var(--or)}
+.pho{background:linear-gradient(170deg,#9d8a7c 0%,#5d4c42 55%,#231b17 100%);color:#fff}
+.pch{background:var(--pc);color:var(--ink0)}
+.pch::before{content:"";position:absolute;inset:10% 12% 34%;border-radius:6px;background:linear-gradient(170deg,#b9a291,#6d564a)}
+.pho::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 6px,transparent 6px 14px)}
+.t>*{position:relative}
+.t.sel{outline:3px solid var(--ye);outline-offset:-3px}
+.note{font-size:13px;color:#999;margin:12px 6px 0}
+.detail{border:2px solid var(--line);border-radius:18px;background:var(--card);padding:22px;box-shadow:6px 6px 0 var(--line)}
+.detail h2{font-size:clamp(24px,3vw,32px);line-height:1.08;margin:6px 0 14px;font-weight:900;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:8px;font-size:13px}
+.tag{padding:3px 10px;border-radius:999px;background:var(--pc);color:var(--ink0);font-weight:700}
+.tag.f{background:var(--or);color:var(--cr)}
+dl{margin:16px 0 0;display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px 14px}
+dt{font-weight:700;font-size:14px;color:var(--mut)}dd{margin:0}
+.nav2{display:flex;gap:10px;margin-top:18px}
+.side h3{font-size:20px;margin:28px 0 8px;font-weight:900}
+.side ul{margin:0;padding-left:20px}.side li{margin:4px 0}
+.list{display:none}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;padding:18px 0;border-top:2px solid var(--line)}
+.row .t{width:110px;cursor:default}
+.row h3{margin:0 0 6px;font-size:20px;line-height:1.15;font-weight:900}
+.row p{margin:4px 0;font-size:15px}
+.row .cap{font-style:italic}
+.row .kw{font-size:13px;color:var(--mut)}
+body.lv .main{display:none}body.lv .list{display:block}
+footer{font-size:14px;color:var(--mut)}
+@media(max-width:900px){header .wrap,.main{grid-template-columns:minmax(0,1fr)}.phone{max-width:440px;margin:0 auto}}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.pills{margin-left:0}dl{grid-template-columns:minmax(0,1fr);gap:2px}dd{margin-bottom:8px}.row{grid-template-columns:80px minmax(0,1fr)}.row .t{width:80px}.row .t .h{font-size:9px;padding:4px}}
+@media(prefers-reduced-motion:no-preference){.t{transition:transform .15s}.grid .t:hover{transform:scale(.97)}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div>
+    <h1>One post a day on @roundsocial, 9 to 31 December</h1>
+    <p>23 posts for RS's own grid. Right now the account posts about once a week, so this plan keeps the same look (bold orange and yellow cards, Dubai events, BTS) and just turns up the rhythm.</p>
+  </div>
+  <div class="stats" id="stats"></div>
+</div></header>
+
+<section class="band"><div class="wrap">
+  <div class="bar">
+    <button class="btn" id="bg" aria-pressed="true">Grid</button>
+    <button class="btn" id="bl" aria-pressed="false">Day by day</button>
+    <div class="pills" id="pills"></div>
+  </div>
+
+  <div class="main">
+    <div>
+      <div class="phone">
+        <div class="prof"><div class="av"><img src="brand/round-logo.png" alt=""></div><div><b>roundsocial</b><small>107 posts now · 130 by New Year's Eve</small></div></div>
+        <div class="grid" id="grid"></div>
+      </div>
+      <p class="note">Tiles are layout sketches for colour and headline. Striped tiles use real footage or photos. Tap a tile to see the full brief.</p>
+    </div>
+    <div>
+      <div class="detail" id="detail" aria-live="polite"></div>
+      <div class="side">
+        <h3>What I saw on the grid today</h3>
+        <ul>
+          <li>107 posts, 14.1k followers. About 1 post a week since September.</li>
+          <li>Mix of the last 105: 33 reels, the rest statics and carousels.</li>
+          <li>The look: orange and yellow cards with big type, collage memes with model photos, Dubai event reels (Beautyworld, Global Village, Sephora x The Ordinary), BTS, and dated posts like "Q4 2026 important dates".</li>
+          <li>View counts are hidden on the profile, so I couldn't rank what works. The team can check Insights.</li>
+        </ul>
+        <h3>The weekly rhythm</h3>
+        <ul>
+          <li>Reels about every 3 days (7 total): team, BTS and Dubai.</li>
+          <li>Carousels every 3 to 4 days (6): tips people save and share.</li>
+          <li>Statics fill the rest (10): proof, memes and seasonal cards.</li>
+          <li>No two tiles of the same colour touch on the grid.</li>
+        </ul>
+        <h3>Check before posting</h3>
+        <ul>
+          <li>Dubai Shopping Festival dates for this season (post 10 Dec).</li>
+          <li>Ramadan and Eid 2027 dates are estimates until the moon sighting (21 and 29 Dec).</li>
+          <li>Client OK for anything showing a client shoot or case study (14, 15, 23, 26 Dec).</li>
+          <li>Case study numbers come only from RS's own case study pages. No made-up results.</li>
+          <li>A native speaker checks the Arabic line on 18 Dec.</li>
+          <li>Reels 9, 19 and 22 Dec need the team on camera. Book a shoot this week.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="list" id="list"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">Plan made 8 Dec 2026 from the live @roundsocial profile and roundsocial.com. Captions use search keywords, no hashtags.</div></footer>
+
+<script>
+{
+const P=[
+{d:9,f:"Reel",p:"Team",s:"pho",h:"POV: December at a Dubai agency",
+ b:"Fast cuts of the real office this week: briefs on the wall, a shoot setting up, someone on a call, the coffee run. One short line of text per cut. Ends on the logo.",
+ src:"Shoot in the office on a phone, 9:16, 10 to 12 clips of 1 to 2 s.",c:"Dubai marketing agency in December: here's what a week really looks like.",k:"Dubai marketing agency, social media agency Dubai, agency life, behind the scenes"},
+{d:10,f:"Carousel",p:"Tips",s:"org",h:"5 DSF posts that aren't just a discount",
+ b:"Cover + 5 slides + save slide. Ideas: a gift guide, a countdown, a restock BTS, a staff pick, a local collab. One idea and one example per slide.",
+ src:"Designed slides in RS style, Envato stock photos for the collage look.",c:"Dubai Shopping Festival content ideas for brands that don't want to just shout SALE.",k:"Dubai Shopping Festival marketing, DSF content ideas, retail marketing Dubai, Instagram ideas for brands"},
+{d:11,f:"Static",p:"Proof",s:"ink",h:"3.4× average ROAS on social",
+ b:"One huge number in orange on black. Small line under it: average return on ad spend across our social campaigns. Logo at the bottom.",
+ src:"Designed card. Number from roundsocial.com.",c:"Paid social in Dubai that pays for itself: 3.4× average ROAS across our campaigns.",k:"paid social Dubai, Meta ads agency Dubai, ROAS, performance marketing UAE"},
+{d:12,f:"Reel",p:"Dubai",s:"pho",h:"Dubai's festive windows, rated by an agency",
+ b:"Walk through 4 to 5 festive displays (Dubai Mall, City Walk, Mall of the Emirates). Score each one out of 10 on screen with one reason. Best one last.",
+ src:"Phone shoot on a weekday morning, 9:16.",c:"We rated Dubai's festive mall displays as a marketing agency. Who won?",k:"Dubai Christmas decorations, Dubai Mall Christmas, festive window displays, retail marketing"},
+{d:13,f:"Static",p:"Relatable",s:"yel",h:"The brief: make it pop. The budget: let's talk.",
+ b:"Meme card in the grid's collage style: a model photo cut out on yellow, two text boxes. Keep it kind, not a dig at clients.",
+ src:"Envato stock photo, cut out.",c:"Every Dubai marketer has heard this brief at least once.",k:"marketing memes, agency life, creative brief, social media agency Dubai"},
+{d:14,f:"Carousel",p:"Proof",s:"crm",h:"How we helped Honeypot grow online",
+ b:"Case study in 6 slides: the problem, the plan (paid ads, CRO, e-commerce), 2 to 3 visuals of the work, the result, what you can steal from it.",
+ src:"Visuals and numbers from the Honeypot case study. Client OK needed.",c:"Honeypot case study: paid ads, CRO and e-commerce working as one plan.",k:"e-commerce marketing Dubai, CRO agency, paid ads case study, Round Social work"},
+{d:15,f:"Reel",p:"Team",s:"pch",h:"Come on a client shoot with us",
+ b:"BTS of a real December client shoot: set-up, the shot list, the moment it works, a peek at the final post. Text on screen tells the story.",
+ src:"BTS clips from a December client shoot. Ask the client first.",c:"What a content shoot for a Dubai brand looks like, start to finish.",k:"content shoot Dubai, behind the scenes, content creation agency, brand photography Dubai"},
+{d:16,f:"Static",p:"Tips",s:"org",h:"Your bio has 3 seconds. Use them.",
+ b:"Checklist card: who you help, what you do, where you are, one clear link, one reason to follow. A fake phone bio drawn as an example.",
+ src:"Designed card.",c:"Instagram bio tips: what a Dubai brand should say in the first 3 seconds.",k:"Instagram bio tips, Instagram for business, social media tips Dubai, profile optimisation"},
+{d:17,f:"Carousel",p:"Tips",s:"yel",h:"Your 2027 Instagram audit in 7 questions",
+ b:"7 slides, one question each, with a quick 'how to check' line: who saves your posts, which posts bring DMs, is your grid one look, and so on. Last slide: DM us AUDIT.",
+ src:"Designed slides.",c:"Before 2027 starts, ask your Instagram these 7 questions.",k:"Instagram audit, social media strategy 2027, Instagram tips for business, Dubai marketing"},
+{d:18,f:"Static",p:"Season",s:"ink",h:"Your brand speaks two languages here. Does your content?",
+ b:"For World Arabic Language Day. One Arabic line and its English line, big and clean. Small tip: write Arabic captions first, not a straight translation.",
+ src:"Designed card. A native speaker checks the Arabic.",c:"World Arabic Language Day: bilingual content tips for brands in the UAE.",k:"Arabic content marketing, bilingual marketing UAE, Arabic Language Day, UAE brands"},
+{d:19,f:"Reel",p:"Team",s:"pho",h:"Who does what at Round Social",
+ b:"Each person: name, role, and one quick answer to the same question ('best brief you ever got?'). 2 s per person, fast and fun.",
+ src:"Team shoot, same spot and framing for everyone.",c:"Meet the people behind Round Social, Dubai's favourite digital agency.",k:"meet the team, Dubai marketing agency, creative agency Dubai, agency culture"},
+{d:20,f:"Static",p:"Proof",s:"crm",h:"“They grew our revenue 4× in six months.”",
+ b:"Testimonial card: the full quote big, 'Founder, DTC brand, Dubai' under it, five stars. Same words as on the website.",
+ src:"Quote from roundsocial.com.",c:"What our clients say after six months with Round Social.",k:"marketing agency reviews Dubai, client results, e-commerce growth, Round Social"},
+{d:21,f:"Carousel",p:"Tips",s:"org",h:"Ramadan 2027 is about 7 weeks away. Start here.",
+ b:"A 6-week plan, one slide per week: pick the offer, shoot early, build the iftar and suhoor posts, plan Eid. Last slide: our Ramadan planning DMs are open.",
+ src:"Designed slides. Dates are estimates until the moon sighting.",c:"Ramadan 2027 marketing: your 6-week content plan for the UAE.",k:"Ramadan marketing UAE, Ramadan content ideas, Ramadan 2027, Eid campaigns"},
+{d:22,f:"Reel",p:"Relatable",s:"yel",h:"Things clients say in December",
+ b:"Team skit, 5 short lines ('can we launch before the 25th?', 'just a small change'...), each with the team's face reacting. Trending audio.",
+ src:"Team shoot, 9:16. Designed yellow cover.",c:"Things every Dubai agency hears in December.",k:"agency memes, marketing humour, client life, social media agency Dubai"},
+{d:23,f:"Static",p:"Proof",s:"ink",h:"Haus & Haus: brand + social",
+ b:"Work showcase: 3 of our best posts for Haus & Haus laid out on black, with one line on the idea behind them.",
+ src:"Posts from the Haus & Haus case study. Client OK needed.",c:"Real estate social media in Dubai, done our way for Haus & Haus.",k:"real estate marketing Dubai, property social media, brand content, Round Social work"},
+{d:24,f:"Carousel",p:"Season",s:"crm",h:"Holiday campaigns we loved this year, and why they work",
+ b:"5 campaigns, one slide each: what they did and the one thing to learn. Credit each brand by name.",
+ src:"Small screenshots with credit, our own words.",c:"The best holiday marketing campaigns of 2026 and what brands can learn.",k:"holiday marketing campaigns, Christmas ads 2026, brand campaigns, marketing inspiration"},
+{d:25,f:"Static",p:"Season",s:"org",h:"Merry Christmas from the Round",
+ b:"The RS mark hanging like a tree ornament on orange. One short line wishing everyone a calm, happy day.",
+ src:"Designed card, 3D-look ornament.",c:"Merry Christmas from all of us at Round Social.",k:"Merry Christmas, Round Social, Dubai agency, season's greetings"},
+{d:26,f:"Reel",p:"Team",s:"pho",h:"One shoot day = one month of content",
+ b:"Timelapse of a real shoot day, then a fast scroll of the posts it made. Text: how many posts, reels and stories came out of one day.",
+ src:"Footage from a real shoot day. Ask the client first.",c:"How we make a month of Instagram content in one shoot day.",k:"content batching, content shoot Dubai, social media content plan, agency process"},
+{d:27,f:"Static",p:"Relatable",s:"yel",h:"Me on 2 January opening 400 unread emails",
+ b:"Collage meme: model photo with a shocked face on yellow, a fake inbox counter. Light and fun.",
+ src:"Envato stock photo, cut out.",c:"The first working day of the year in any Dubai office.",k:"marketing memes, new year at work, agency life, Dubai office"},
+{d:28,f:"Carousel",p:"Tips",s:"crm",h:"What 100+ projects taught us in 2026",
+ b:"8 short lessons, one per slide (for example: the hook matters more than the edit; test 3 creatives, not 1). Last slide: what we're doing more of in 2027.",
+ src:"Designed slides. The team picks the lessons.",c:"8 marketing lessons from 100+ projects in Dubai this year.",k:"marketing lessons 2026, social media strategy, Dubai marketing agency, brand growth"},
+{d:29,f:"Static",p:"Season",s:"crm",h:"Q1 2027: UAE dates to plan for",
+ b:"Same newspaper style as the Q4 2026 post: New Year, Ramadan (about early Feb), Valentine's Day, Eid al-Fitr (about early March), UAE Mother's Day (21 March).",
+ src:"Designed card, newspaper look. Check dates before posting.",c:"UAE marketing calendar Q1 2027: the dates your brand needs to plan for.",k:"UAE marketing calendar 2027, Ramadan 2027, Q1 marketing plan, Dubai events"},
+{d:30,f:"Reel",p:"Team",s:"pho",h:"Round Social 2026, wrapped",
+ b:"Year in 20 seconds: Beautyworld, Global Village, the Sephora x The Ordinary activation, shoots, team moments, then the numbers (100+ projects, 25K+ leads).",
+ src:"Clips already on the RS account and the BTS highlight.",c:"Round Social 2026 wrapped: our year in 20 seconds.",k:"2026 recap, year in review, Dubai marketing agency, Round Social"},
+{d:31,f:"Static",p:"Season",s:"org",h:"2027. Strategy. Design. Scale.",
+ b:"New Year card: 2027 huge, the three words from the website under it. Short caption thanking clients and followers.",
+ src:"Designed card.",c:"Happy New Year from Round Social. Here's to a bigger 2027.",k:"Happy New Year 2027, Round Social, Dubai agency, new year goals"}
+];
+const DAY=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const dname=d=>DAY[new Date(2026,11,d).getDay()]+" "+d+" Dec";
+const esc=t=>String(t).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));
+const ic={Reel:'<svg class="k" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zm3 5v6l5-3z"/></svg>',
+ Carousel:'<svg class="k" viewBox="0 0 24 24" fill="currentColor"><path d="M8 3h11a2 2 0 0 1 2 2v11h-2V5H8z"/><rect x="3" y="7" width="13" height="14" rx="2"/></svg>',Static:""};
+const tile=(x,i,tag)=>`<${tag} class="t ${x.s}" data-i="${i}" ${tag==="button"?`aria-label="${esc(dname(x.d)+": "+x.h)}"`:""}><span class="d">${x.d} Dec</span>${ic[x.f]}<span class="h">${esc(x.h)}</span></${tag}>`;
+const cnt=f=>P.filter(x=>x.f===f).length;
+document.getElementById("stats").innerHTML=[[P.length,"posts, one a day"],[cnt("Reel"),"reels"],[cnt("Carousel"),"carousels"],[cnt("Static"),"statics"]].map(a=>`<div class="stat"><b>${a[0]}</b><span>${a[1]}</span></div>`).join("");
+const pil=[...new Set(P.map(x=>x.p))];
+document.getElementById("pills").innerHTML=pil.map(p=>`<span class="pill">${p} · ${P.filter(x=>x.p===p).length}</span>`).join("");
+const order=P.map((x,i)=>i).reverse();
+const g=document.getElementById("grid");
+g.innerHTML=order.map(i=>tile(P[i],i,"button")).join("");
+let cur=order[0];
+function show(i){
+  cur=i;const x=P[i];
+  g.querySelectorAll(".t").forEach(t=>t.classList.toggle("sel",+t.dataset.i===i));
+  document.getElementById("detail").innerHTML=`<div class="meta"><span class="tag f">${x.f}</span><span class="tag">${x.p}</span><span class="tag">${dname(x.d)}</span></div>
+  <h2>${esc(x.h)}</h2><dl><dt>What it is</dt><dd>${esc(x.b)}</dd><dt>What we need</dt><dd>${esc(x.src)}</dd><dt>Caption opens</dt><dd>${esc(x.c)}</dd><dt>Keywords</dt><dd>${esc(x.k)}</dd></dl>
+  <div class="nav2"><button class="btn" id="pv">Day before</button><button class="btn" id="nx">Next day</button></div>`;
+  document.getElementById("pv").onclick=()=>show(Math.max(0,cur-1));
+  document.getElementById("nx").onclick=()=>show(Math.min(P.length-1,cur+1));
+}
+g.addEventListener("click",e=>{const t=e.target.closest(".t");if(t)show(+t.dataset.i)});
+show(0);
+document.getElementById("list").innerHTML=P.map((x,i)=>`<div class="row">${tile(x,i,"div")}<div><div class="meta"><span class="tag f">${x.f}</span><span class="tag">${x.p}</span><span class="tag">${dname(x.d)}</span></div>
+<h3>${esc(x.h)}</h3><p>${esc(x.b)}</p><p><b>Need:</b> ${esc(x.src)}</p><p class="cap">${esc(x.c)}</p><p class="kw">${esc(x.k)}</p></div></div>`).join("");
+const bg=document.getElementById("bg"),bl=document.getElementById("bl");
+function view(v){const l=v==="list";document.body.classList.toggle("lv",l);bg.setAttribute("aria-pressed",!l);bl.setAttribute("aria-pressed",l);}
+bg.onclick=()=>{location.hash="grid";};bl.onclick=()=>{location.hash="list";};
+const route=()=>view(location.hash==="#list"?"list":"grid");
+window.addEventListener("hashchange",route);route();
+const one=new URLSearchParams(location.search).get("tile");
+if(one){const i=+one-1;document.body.innerHTML=tile(P[i],i,"div");document.body.style.cssText="margin:0;overflow:hidden";const t=document.body.firstElementChild;t.style.cssText="width:100vw;height:100vh;aspect-ratio:auto";t.querySelector(".d").remove();const h=t.querySelector(".h");h.style.cssText="font-size:58px;padding:44px;line-height:1.02";const k=t.querySelector(".k");if(k)k.style.cssText="width:44px;height:44px;top:30px;right:30px";}
+document.addEventListener("keydown",e=>{if(document.body.classList.contains("lv"))return;if(e.key==="ArrowRight")show(Math.min(P.length-1,cur+1));if(e.key==="ArrowLeft")show(Math.max(0,cur-1));});
+}
+</script>
+</body>
+</html>
