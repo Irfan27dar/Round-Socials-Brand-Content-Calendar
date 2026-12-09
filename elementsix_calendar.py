@@ -1,5 +1,5 @@
 """Write elementsix's plan (elementsix-jan/index.html) into the team workbook as 'elementsix Dec posts'
-(the 4 suggested posts, D1-D4) and 'elementsix Jan posts' (posts 1-6), and copy the tiles into
+(the 4 suggested posts, D1-D4; D1 and D4 are carousels with designed slides from elementsix-jan/render_slides.sh) and 'elementsix Jan posts' (posts 1-6), and copy the tiles into
 grids/elementsix/ (December) and grids/elementsix-2027-01/ (January).
 Tiles come from elementsix-jan/render.sh (index.html?tile=N at 648x810 -> elementsix-jan/tiles/N.png).
 Run: uv run --with openpyxl --with pillow python elementsix_calendar.py"""
@@ -69,6 +69,12 @@ def write(tab, posts, folder, key_of):
                   REFS[key_of(p)], None, shoot(p), None, None, "Pending", "Not started"])
         for c in s[s.max_row]: c.alignment = Alignment(wrap_text=True, vertical="top")
         Image.open(f"elementsix-jan/tiles/{p['n']}.png").convert("RGB").save(f"grids/{folder}/{i:02d}.jpg", quality=86)
+        for k in range(1, 21):  # designed carousel slides: elementsix-jan/slides/<n>-<k>.jpg -> grids/<folder>-slides/NN-k.jpg
+            src = f"elementsix-jan/slides/{p['n']}-{k}.jpg"
+            if not os.path.exists(src):
+                break
+            os.makedirs(f"grids/{folder}-slides", exist_ok=True)
+            Image.open(src).convert("RGB").save(f"grids/{folder}-slides/{i:02d}-{k}.jpg", quality=88)
     s.auto_filter.ref = s.dimensions
     wb.save(F)
     print(tab, len(posts))
