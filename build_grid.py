@@ -24,6 +24,8 @@ H = [
      dict(dark="#2D2B23", mid="#917A4A", light="#F2EEE6", accent="#C1642F", font="'Montserrat', 'Helvetica Neue', sans-serif", caps=1)),
     ("thecleanfreak.ae", "Clean Freak", "Window and sofa cleaning", "Clean Freak", "cleanfreak",
      dict(dark="#0073BC", mid="#4F9FD0", light="#F3F8FC", accent="#F58D1C", font="'Montserrat', 'Helvetica Neue', sans-serif", caps=0)),
+    ("element6.cc", "elementsix", "Carbon and ESG consultancy", "elementsix", "elementsix",
+     dict(dark="#0F3D33", mid="#1E8C8A", light="#F3F6F4", accent="#73CDAB", font="'Montserrat', 'Helvetica Neue', sans-serif", caps=0)),
     ("roundsocial", "Round Social", "Digital agency, our own account", "Round Social", "roundsocial",
      dict(dark="#0B0B0B", mid="#EB641D", light="#FFF7F0", accent="#FFD23F", font="'Satoshi', 'Helvetica Neue', sans-serif", caps=0)),
 ]
