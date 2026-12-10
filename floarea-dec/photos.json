@@ -7,8 +7,7 @@
    226,
    216,
    204
-  ],
-  "pad": 0.12
+  ]
  },
  "2": {
   "id": "C1118_5.5",
@@ -28,7 +27,7 @@
   "id": "090_0",
   "url": "https://cdn.shopify.com/s/files/1/0769/0292/4473/files/250-pink-roses-basket-1.jpg?v=1779105905",
   "g": 0.9,
-  "pad": 0.19
+  "pad": 0.12
  },
  "5": {
   "id": "C1132_6.6",
@@ -62,7 +61,7 @@
   "id": "116_3",
   "url": "https://cdn.shopify.com/s/files/1/0769/0292/4473/files/DSC01190.jpg?v=1779188729",
   "g": 0.9,
-  "pad": 0.14
+  "pad": 0.09
  },
  "13": {
   "id": "084_0",
@@ -91,13 +90,13 @@
   "id": "114_3",
   "url": "https://cdn.shopify.com/s/files/1/0769/0292/4473/files/DSC01132.jpg?v=1779188114",
   "g": 0.9,
-  "pad": 0.19
+  "pad": 0.12
  },
  "20": {
   "id": "009_2",
   "url": "https://cdn.shopify.com/s/files/1/0769/0292/4473/files/Large_White_Forever_rose_3.png?v=1783419000",
   "g": 0.9,
-  "pad": 0.16
+  "pad": 0.1
  },
  "10": {
   "id": "C1104_7",
@@ -166,7 +165,6 @@
   "id": "067_0",
   "url": "https://cdn.shopify.com/s/files/1/0769/0292/4473/files/DSC02366.jpg?v=1773969044",
   "g": 0.9,
-  "pad": 0.1,
   "z": 0.92,
   "y": 0.45
  },
@@ -191,8 +189,7 @@
  "3": {
   "id": "002_2",
   "url": "https://cdn.shopify.com/s/files/1/0769/0292/4473/files/ChatGPT_Image_Jul_8_2026_02_45_56_PM_1.png?v=1783582488",
-  "g": 0.9,
-  "pad": 0.14
+  "g": 0.9
  },
  "11": {
   "id": "105_1",
