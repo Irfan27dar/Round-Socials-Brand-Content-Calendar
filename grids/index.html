@@ -47,6 +47,8 @@ svg.ic{width:13px;height:13px;flex:none}
 .tile.Carousel{background:var(--b-light);color:var(--b-dark);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--b-dark) 14%,transparent)}
 .tile.Carousel::after{content:"";position:absolute;left:9%;right:9%;bottom:5%;height:2px;background:var(--b-accent)}
 .tile[aria-pressed="true"]{outline:3px solid var(--b-accent);outline-offset:-3px}
+.tile[draggable="true"]{cursor:grab}.tile.dragging{opacity:.35}.tile.dropto{outline:3px dashed var(--fg);outline-offset:-3px}
+.mover{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px}.mover small{flex-basis:100%;opacity:.7;font:500 11px var(--ui)}
 .tile .co{position:absolute;right:8%;top:16%;font:600 8.5px var(--ui);letter-spacing:.06em;text-transform:uppercase;background:var(--b-accent);color:var(--b-dark);padding:2px 5px;border-radius:3px}
 .tile.img{padding:0;background:var(--b-dark)}
 .tile.img img{width:100%;height:100%;object-fit:cover;display:block}
@@ -277,10 +279,10 @@ function wirePlayer(p){
   a.addEventListener('click',()=>goSlide(slideNow()-1));b.addEventListener('click',()=>goSlide(slideNow()+1));
   s.addEventListener('keydown',e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){e.preventDefault();goSlide(Math.max(0,Math.min(n-1,slideNow()+k)))}})}
 const playing=()=>{const v=view.querySelector('video');return !!v&&(!v.paused||document.fullscreenElement===v)};
-function detail(d){return `<aside class="detail" aria-live="polite">${mediaHtml(d)}<div class="work" id="work"></div><div class="k">Post ${d.n} · ${esc(d.d)}</div><h3>${esc(d.h)}</h3><div class="tags"><span>${esc(d.f)}</span>${d.p?`<span>${esc(d.p)}</span>`:''}${d.edited?'<span>Edited on this page</span>':''}${d.collab?'<span>Collab with main account</span>':''}</div><div class="share"><button type="button" class="btn" data-share="post">Share post</button><button type="button" class="btn" data-share="link">Copy link</button><span class="sharemsg" role="status" aria-live="polite"></span></div>
+function detail(d){return `<aside class="detail" aria-live="polite">${mediaHtml(d)}<div class="work" id="work"></div><div class="k">Post ${d.n} · ${esc(d.d)}</div><h3>${esc(d.h)}</h3><div class="tags"><span>${esc(d.f)}</span>${d.p?`<span>${esc(d.p)}</span>`:''}${d.edited?'<span>Edited on this page</span>':''}${d.collab?'<span>Collab with main account</span>':''}</div><div class="share"><button type="button" class="btn" data-share="post">Share post</button><button type="button" class="btn" data-share="link">Copy link</button><span class="sharemsg" role="status" aria-live="polite"></span></div>${mode==='grid'&&canMove()?`<div class="mover"><button type="button" class="btn" data-move="-1" aria-label="Move this post one spot left in the grid">← Move left</button><button type="button" class="btn" data-move="1" aria-label="Move this post one spot right in the grid">Move right →</button><small>Swaps the date with the post next to it.</small></div>`:''}
   <div class="k">Concept</div><p>${esc(d.c)}</p><div class="k capro">Caption</div><p class="capro">${esc(d.cap)||'None yet'}</p><div class="k">Shoot</div><p>${esc(d.shoot)}</p>
   <div class="k">Instagram reference</div>${refList(d.ig)}<div class="k">Pinterest reference</div>${refList(d.pin)}</aside>`}
-function gridView(b,posts,s){return `<div><div class="grid">${posts.map(x=>`<button class="tile ${x.f}${x.img?' img':''}" aria-pressed="${x.n===s}" data-n="${x.n}" aria-label="Post ${x.n}, ${x.f}, ${esc(x.d)}, ${esc(x.h)}">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy">`:`<span class="meta"><span>${esc(x.d)}</span>${ICON[x.f]}</span><span class="hl">${esc(x.h)}</span><span class="pil">${esc(x.p)}</span>${x.collab?'<span class="co">Collab</span>':''}`}<span class="ftag ${x.f}">${ICON[x.f]}${FLABEL[x.f]||esc(x.f)}</span><span class="bd" data-bd="${x.n}"></span></button>`).join('')}</div><p class="note">Newest post is top-left, the way Instagram shows a profile; the bottom row is the first week of the month.</p></div>`}
+function gridView(b,posts,s){return `<div><div class="grid">${posts.map(x=>`<button class="tile ${x.f}${x.img?' img':''}" aria-pressed="${x.n===s}" data-n="${x.n}" draggable="${canMove()}" aria-label="Post ${x.n}, ${x.f}, ${esc(x.d)}, ${esc(x.h)}">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy">`:`<span class="meta"><span>${esc(x.d)}</span>${ICON[x.f]}</span><span class="hl">${esc(x.h)}</span><span class="pil">${esc(x.p)}</span>${x.collab?'<span class="co">Collab</span>':''}`}<span class="ftag ${x.f}">${ICON[x.f]}${FLABEL[x.f]||esc(x.f)}</span><span class="bd" data-bd="${x.n}"></span></button>`).join('')}</div><p class="note">Newest post is top-left, the way Instagram shows a profile; the bottom row is the first week of the month.${canMove()?' Drag a tile to a new spot to change the order. The dates stay in place and the posts move between them.':''}</p></div>`}
 function calView(b,s){
   const [Y,M]=month().key.split('-').map(Number), first=new Date(Date.UTC(Y,M-1,1)), days=new Date(Date.UTC(Y,M,0)).getUTCDate(), lead=(first.getUTCDay()+6)%7;
   const byDay={}, stDay={}; b.posts.forEach(p=>{(byDay[p.iso]=byDay[p.iso]||[]).push(p)}); b.stories.forEach(x=>{(stDay[x.iso]=stDay[x.iso]||[]).push(x)});
@@ -339,6 +341,21 @@ function el(tag,props,kids){const e=document.createElement(tag);for(const k in (
 function statusOf(key){return (live.posts[key]&&ST[live.posts[key].status])?live.posts[key].status:'idea'}
 const AFTER=new Set(['approved','shooting','editing','ready','posted']);
 let apprFilter=null;
+/* ---------- reorder: the grid's dates stay in their slots and the posts move between them ---------- */
+const canMove=()=>!!db&&canWrite!==false&&!editing;
+const gridOrder=b=>[...b.posts].sort((x,y)=>(y.iso||'').localeCompare(x.iso||'')||y.n-x.n);
+function movePost(n,to){
+  if(!canMove()||!curB)return; const order=gridOrder(curB), from=order.findIndex(x=>x.n===n); to=Math.max(0,Math.min(order.length-1,to));
+  if(from<0||from===to)return; const slots=order.map(x=>x.iso), list=[...order]; const [m]=list.splice(from,1); list.splice(to,0,m);
+  const stamp={by:me&&me.id||null,at:new Date().toISOString()}; writeErr='';
+  list.forEach((x,i)=>{if(x.iso!==slots[i]){const k=pkey(curB,x.n);writeEdit(k,{...(edits[k]||{}),iso:slots[i],...stamp})}});
+  sel[mi+':'+cur]=n; redraw(true)}
+let dragN=null;
+view.addEventListener('dragstart',e=>{const t=e.target.closest&&e.target.closest('.tile[draggable="true"]');if(!t)return;dragN=+t.dataset.n;t.classList.add('dragging');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',String(dragN))}catch(_){}});
+view.addEventListener('dragover',e=>{if(dragN===null)return;const t=e.target.closest('.tile');if(!t)return;e.preventDefault();e.dataTransfer.dropEffect='move';view.querySelectorAll('.tile.dropto').forEach(x=>x!==t&&x.classList.remove('dropto'));if(+t.dataset.n!==dragN)t.classList.add('dropto')});
+view.addEventListener('drop',e=>{if(dragN===null)return;const t=e.target.closest('.tile');if(!t)return;e.preventDefault();const n=dragN,to=gridOrder(curB).findIndex(x=>x.n===+t.dataset.n);dragN=null;movePost(n,to)});
+view.addEventListener('dragend',()=>{dragN=null;view.querySelectorAll('.tile.dragging,.tile.dropto').forEach(x=>x.classList.remove('dragging','dropto'))});
+view.addEventListener('click',e=>{const b=e.target.closest('[data-move]');if(!b||!curD||!curB)return;e.stopPropagation();const order=gridOrder(curB),i=order.findIndex(x=>x.n===curD.n);movePost(curD.n,i+(+b.dataset.move))},true);
 function apprOf(key){const p=live.posts[key]||{};if(p.status==='rejected')return 'rejected';return p.appr==='approved'||p.appr==='pending'?p.appr:(AFTER.has(p.status)?'approved':'pending')}
 function setAppr(key,v){const st=statusOf(key);if(v==='rejected')return savePost(key,{appr:'rejected',status:'rejected'});
   const back=st==='rejected'?{status:v==='approved'?'approved':'idea'}:{};  /* un-rejecting puts the post back in the plan */
