@@ -31,7 +31,12 @@ H = [
 ]
 # Paused clients: left off the calendar, nothing deleted (workbook tabs, artwork, comments and edits all stay). Remove a handle here and rebuild to bring it back.
 HIDDEN = {"kyshmyshdubai", "empress.balinese.massage", "mea.beauty.lounge"}  # mea: ads only, not social media (user, 5 Dec 2026)
-FIRST_MONTH = "2026-12"  # image folders for this month have no suffix; later months use '<folder>-YYYY-MM'
+FIRST_MONTH = "2026-12"
+# Story direction (goal, frames, sticker, how to post, tip): story-direction/out_<handle>.json, keyed "<YYYY-MM>_<handle>_sNN"
+import glob
+DIRS = {}
+for _f in glob.glob("story-direction/out_*.json"):
+    DIRS.update(json.load(open(_f)))  # image folders for this month have no suffix; later months use '<folder>-YYYY-MM'
 
 
 def refs(s):
@@ -87,6 +92,9 @@ for handle, name, niche, prefix, folder, pal in H:
                     st_["img"] = simg
                 if os.path.exists("grids/" + simg[:-4] + ".mp4"):  # video story: <folder>-stories/NN.mp4, jpg is its poster
                     st_["vid"] = simg[:-4] + ".mp4"
+                d_ = DIRS.get(f"{key}_{handle}_s{len(stories) + 1:02d}")
+                if d_:
+                    st_["dir"] = d_
                 stories.append(st_)
         label = dt.date.fromisoformat(key + "-01").strftime("%B %Y")
         months.setdefault(key, {"key": key, "label": label, "brands": []})["brands"].append(

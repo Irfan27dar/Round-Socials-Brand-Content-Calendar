@@ -1,0 +1,347 @@
+{
+ "handle": "floareauae",
+ "name": "Floarea",
+ "niche": "Luxury flowers",
+ "stories": [
+  {
+   "key": "2026-12_floareauae_s01",
+   "date": "2026-12-02",
+   "day": "Wed",
+   "type": "Feed reshare + question box",
+   "what": "Flowers hide her face on a Marina balcony + question box",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-stories/01.jpg",
+   "video": false,
+   "same_day_posts": []
+  },
+  {
+   "key": "2026-12_floareauae_s02",
+   "date": "2026-12-03",
+   "day": "Thu",
+   "type": "Client reaction",
+   "what": "Bouquet left at an apartment door, space for the tagged story",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-stories/02.jpg",
+   "video": false,
+   "same_day_posts": []
+  },
+  {
+   "key": "2026-12_floareauae_s03",
+   "date": "2026-12-04",
+   "day": "Fri",
+   "type": "Weekend order reminder",
+   "what": "SUV boot full of Floarea bags at dusk + link sticker",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-stories/03.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 1 (Static): December, in bloom."
+   ]
+  },
+  {
+   "key": "2026-12_floareauae_s04",
+   "date": "2026-12-05",
+   "day": "Sat",
+   "type": "Setup of the week",
+   "what": "Red rose hatbox on a hotel breakfast tray",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-stories/04.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 2 (Reel): My bag collection."
+   ]
+  },
+  {
+   "key": "2026-12_floareauae_s05",
+   "date": "2026-12-06",
+   "day": "Sun",
+   "type": "Flower of the week",
+   "what": "Dewy red rose macro",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-stories/05.jpg",
+   "video": false,
+   "same_day_posts": []
+  },
+  {
+   "key": "2026-12_floareauae_s06",
+   "date": "2026-12-07",
+   "day": "Mon",
+   "type": "Poll",
+   "what": "Pink and red rose hearts side by side + poll",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-stories/06.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 3 (Static): One box. A hundred roses."
+   ]
+  },
+  {
+   "key": "2026-12_floareauae_s07",
+   "date": "2026-12-08",
+   "day": "Tue",
+   "type": "Behind the scenes",
+   "what": "Hands tying the ribbon on a pink bouquet",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-stories/07.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 4 (Carousel): The Festive Gift Guide"
+   ]
+  },
+  {
+   "key": "2026-12_floareauae_s08",
+   "date": "2026-12-09",
+   "day": "Wed",
+   "type": "Feed reshare + question box",
+   "what": "Pink rose basket with pearls and perfume + question box",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-stories/08.jpg",
+   "video": false,
+   "same_day_posts": []
+  },
+  {
+   "key": "2026-12_floareauae_s09",
+   "date": "2026-12-10",
+   "day": "Thu",
+   "type": "Client reaction",
+   "what": "Walking out of a café with a pink bouquet",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-stories/09.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 5 (Reel): Chosen with a tap, held with all my heart."
+   ]
+  },
+  {
+   "key": "2026-12_floareauae_s10",
+   "date": "2026-12-11",
+   "day": "Fri",
+   "type": "Weekend order reminder",
+   "what": "Courier carrying the red rose heart down a hotel corridor + link",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-stories/10.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 6 (Reel): None. The bouquet carries it."
+   ]
+  },
+  {
+   "key": "2026-12_floareauae_s11",
+   "date": "2026-12-12",
+   "day": "Sat",
+   "type": "Setup of the week",
+   "what": "Tulip bag on the back seat of a pink vintage convertible",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-stories/11.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 7 (Reel): 60 seconds. One bouquet."
+   ]
+  },
+  {
+   "key": "2026-12_floareauae_s12",
+   "date": "2026-12-13",
+   "day": "Sun",
+   "type": "Flower of the week",
+   "what": "Pink forever rose on a marble vanity",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-stories/12.jpg",
+   "video": false,
+   "same_day_posts": []
+  },
+  {
+   "key": "2026-12_floareauae_s13",
+   "date": "2026-12-14",
+   "day": "Mon",
+   "type": "Poll",
+   "what": "Two hands offer a bouquet and a box + poll",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-stories/13.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 8 (Static): More than just a flower. The red rose."
+   ]
+  },
+  {
+   "key": "2026-12_floareauae_s14",
+   "date": "2026-12-15",
+   "day": "Tue",
+   "type": "Behind the scenes",
+   "what": "Florist's bench full of red roses, from above",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-stories/14.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 9 (Carousel): Make them last."
+   ]
+  },
+  {
+   "key": "2026-12_floareauae_s15",
+   "date": "2026-12-16",
+   "day": "Wed",
+   "type": "Feed reshare + question box",
+   "what": "Red roses hidden behind his back at dinner + question box",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-stories/15.jpg",
+   "video": false,
+   "same_day_posts": []
+  },
+  {
+   "key": "2026-12_floareauae_s16",
+   "date": "2026-12-17",
+   "day": "Thu",
+   "type": "Client reaction",
+   "what": "White forever rose by the bed, space for the thank-you",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-stories/16.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 10 (Reel): Made by hand."
+   ]
+  },
+  {
+   "key": "2026-12_floareauae_s17",
+   "date": "2026-12-18",
+   "day": "Fri",
+   "type": "Weekend order reminder",
+   "what": "Tulip bag on a villa door handle + link",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-stories/17.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 11 (Static): None. The roses carry it."
+   ]
+  },
+  {
+   "key": "2026-12_floareauae_s18",
+   "date": "2026-12-19",
+   "day": "Sat",
+   "type": "Setup of the week",
+   "what": "Red rose heart on a rooftop table at sunset",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-stories/18.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 12 (Reel): And then she said yes."
+   ]
+  },
+  {
+   "key": "2026-12_floareauae_s19",
+   "date": "2026-12-20",
+   "day": "Sun",
+   "type": "Flower of the week",
+   "what": "Face buried in white hydrangeas",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-stories/19.jpg",
+   "video": false,
+   "same_day_posts": []
+  },
+  {
+   "key": "2026-12_floareauae_s20",
+   "date": "2026-12-21",
+   "day": "Mon",
+   "type": "Poll",
+   "what": "Bouquet passed hand to hand + poll",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-stories/20.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 13 (Static): Forgot the flowers? There is still time."
+   ]
+  },
+  {
+   "key": "2026-12_floareauae_s21",
+   "date": "2026-12-22",
+   "day": "Tue",
+   "type": "Behind the scenes",
+   "what": "Fingers tying the bow on the pink rose heart",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-stories/21.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 14 (Reel): She thought everyone forgot."
+   ]
+  },
+  {
+   "key": "2026-12_floareauae_s22",
+   "date": "2026-12-23",
+   "day": "Wed",
+   "type": "Feed reshare + question box",
+   "what": "Rose box by the Christmas tree + question box",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-stories/22.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 15 (Carousel): Dress the table."
+   ]
+  },
+  {
+   "key": "2026-12_floareauae_s23",
+   "date": "2026-12-24",
+   "day": "Thu",
+   "type": "Client reaction",
+   "what": "Bellboy trolley of roses in a hotel lobby, space for reshare",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-stories/23.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 16 (Static): Merry Christmas, from Floarea."
+   ]
+  },
+  {
+   "key": "2026-12_floareauae_s24",
+   "date": "2026-12-25",
+   "day": "Fri",
+   "type": "Weekend order reminder",
+   "what": "Opening the rose hatbox on Christmas morning",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-stories/24.jpg",
+   "video": false,
+   "same_day_posts": []
+  },
+  {
+   "key": "2026-12_floareauae_s25",
+   "date": "2026-12-26",
+   "day": "Sat",
+   "type": "Setup of the week",
+   "what": "Pink rose heart on a white piano",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-stories/25.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 17 (Reel): None."
+   ]
+  },
+  {
+   "key": "2026-12_floareauae_s26",
+   "date": "2026-12-27",
+   "day": "Sun",
+   "type": "Flower of the week",
+   "what": "Black and gold forever roses",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-stories/26.jpg",
+   "video": false,
+   "same_day_posts": []
+  },
+  {
+   "key": "2026-12_floareauae_s27",
+   "date": "2026-12-28",
+   "day": "Mon",
+   "type": "Poll",
+   "what": "Roses or hydrangeas: one in each hand + poll",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-stories/27.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 18 (Carousel): The New Year's Eve Edit"
+   ]
+  },
+  {
+   "key": "2026-12_floareauae_s28",
+   "date": "2026-12-29",
+   "day": "Tue",
+   "type": "Behind the scenes",
+   "what": "Fresh white roses just in at the studio",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-stories/28.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 19 (Reel): 2026, in bloom."
+   ]
+  },
+  {
+   "key": "2026-12_floareauae_s29",
+   "date": "2026-12-30",
+   "day": "Wed",
+   "type": "Feed reshare + question box",
+   "what": "Pink roses and champagne on New Year's Eve + question box",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-stories/29.jpg",
+   "video": false,
+   "same_day_posts": []
+  },
+  {
+   "key": "2026-12_floareauae_s30",
+   "date": "2026-12-31",
+   "day": "Thu",
+   "type": "Client reaction",
+   "what": "Rose hatbox at the window, New Year fireworks",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-stories/30.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 20 (Static): Here's to a year in full bloom. 2027."
+   ]
+  }
+ ]
+}

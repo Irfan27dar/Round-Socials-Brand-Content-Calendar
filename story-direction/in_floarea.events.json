@@ -1,0 +1,347 @@
+{
+ "handle": "floarea.events",
+ "name": "Floarea Events",
+ "niche": "Weddings, parties, corporate",
+ "stories": [
+  {
+   "key": "2026-12_floarea.events_s01",
+   "date": "2026-12-02",
+   "day": "Wed",
+   "type": "Feed reshare + question box",
+   "what": "Rose heart arch on a skyline rooftop at dusk + question box",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-events-stories/01.jpg",
+   "video": false,
+   "same_day_posts": []
+  },
+  {
+   "key": "2026-12_floarea.events_s02",
+   "date": "2026-12-03",
+   "day": "Thu",
+   "type": "Client reaction",
+   "what": "Couple hugging by the window after a balloon and rose suite set-up, space for the tagged story",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-events-stories/02.jpg",
+   "video": false,
+   "same_day_posts": []
+  },
+  {
+   "key": "2026-12_floarea.events_s03",
+   "date": "2026-12-04",
+   "day": "Fri",
+   "type": "Dates open",
+   "what": "Freshly dressed living room with heart balloons and rose baskets + DM sticker",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-events-stories/03.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 1 (Carousel): None."
+   ]
+  },
+  {
+   "key": "2026-12_floarea.events_s04",
+   "date": "2026-12-05",
+   "day": "Sat",
+   "type": "Set-up of the week",
+   "what": "Proposal suite: rose heart wall and neon sign facing Burj Khalifa",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-events-stories/04.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 2 (Carousel): None."
+   ]
+  },
+  {
+   "key": "2026-12_floarea.events_s05",
+   "date": "2026-12-06",
+   "day": "Sun",
+   "type": "Detail",
+   "what": "Rose-petal trail from the suite door to the set-up, candles on the floor",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-events-stories/05.jpg",
+   "video": false,
+   "same_day_posts": []
+  },
+  {
+   "key": "2026-12_floarea.events_s06",
+   "date": "2026-12-07",
+   "day": "Mon",
+   "type": "Poll",
+   "what": "Poll: blue and silver tree or red and gold tree, side by side in a lobby",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-events-stories/06.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 3 (Reel): None."
+   ]
+  },
+  {
+   "key": "2026-12_floarea.events_s07",
+   "date": "2026-12-08",
+   "day": "Tue",
+   "type": "Build clip",
+   "what": "Florist on a gold ladder placing the star on a giant atrium tree",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-events-stories/07.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 4 (Carousel): None."
+   ]
+  },
+  {
+   "key": "2026-12_floarea.events_s08",
+   "date": "2026-12-09",
+   "day": "Wed",
+   "type": "Feed reshare + question box",
+   "what": "Yacht deck in Dubai Marina dressed in pink roses + question box",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-events-stories/08.jpg",
+   "video": false,
+   "same_day_posts": []
+  },
+  {
+   "key": "2026-12_floarea.events_s09",
+   "date": "2026-12-10",
+   "day": "Thu",
+   "type": "Client reaction",
+   "what": "Birthday surprise: she walks into balloons, roses and petals on the bed",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-events-stories/09.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 5 (Carousel): None."
+   ]
+  },
+  {
+   "key": "2026-12_floarea.events_s10",
+   "date": "2026-12-11",
+   "day": "Fri",
+   "type": "Dates open",
+   "what": "Villa garden party set-up at sunset with rose arch + DM sticker",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-events-stories/10.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 6 (Reel): None."
+   ]
+  },
+  {
+   "key": "2026-12_floarea.events_s11",
+   "date": "2026-12-12",
+   "day": "Sat",
+   "type": "Set-up of the week",
+   "what": "Restaurant terrace at night with the red and gold Christmas tree",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-events-stories/11.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 7 (Reel): None."
+   ]
+  },
+  {
+   "key": "2026-12_floarea.events_s12",
+   "date": "2026-12-13",
+   "day": "Sun",
+   "type": "Detail",
+   "what": "Close-up of a gold flower ornament in the tree (no text, add one line live)",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-events-stories/12.jpg",
+   "video": false,
+   "same_day_posts": []
+  },
+  {
+   "key": "2026-12_floarea.events_s13",
+   "date": "2026-12-14",
+   "day": "Mon",
+   "type": "Poll",
+   "what": "Poll: door garland or tree, at a restaurant entrance",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-events-stories/13.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 8 (Reel): None."
+   ]
+  },
+  {
+   "key": "2026-12_floarea.events_s14",
+   "date": "2026-12-15",
+   "day": "Tue",
+   "type": "Build clip",
+   "what": "Team on ladders building a red and gold tree in a car showroom",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-events-stories/14.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 9 (Carousel): None."
+   ]
+  },
+  {
+   "key": "2026-12_floarea.events_s15",
+   "date": "2026-12-16",
+   "day": "Wed",
+   "type": "Feed reshare + question box",
+   "what": "Christmas dinner table with red roses, pine and a gold reindeer + question box",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-events-stories/15.jpg",
+   "video": false,
+   "same_day_posts": []
+  },
+  {
+   "key": "2026-12_floarea.events_s16",
+   "date": "2026-12-17",
+   "day": "Thu",
+   "type": "Client reaction",
+   "what": "Guest carrying a huge round rose bouquet down a hotel corridor, space for the tagged story",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-events-stories/16.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 10 (Reel): None."
+   ]
+  },
+  {
+   "key": "2026-12_floarea.events_s17",
+   "date": "2026-12-18",
+   "day": "Fri",
+   "type": "Dates open",
+   "what": "Penthouse celebration set-up with skyline view + DM sticker",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-events-stories/17.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 11 (Carousel): None."
+   ]
+  },
+  {
+   "key": "2026-12_floarea.events_s18",
+   "date": "2026-12-19",
+   "day": "Sat",
+   "type": "Set-up of the week",
+   "what": "Long beach dinner table at sunset by the Burj Al Arab",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-events-stories/18.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 12 (Reel): None."
+   ]
+  },
+  {
+   "key": "2026-12_floarea.events_s19",
+   "date": "2026-12-20",
+   "day": "Sun",
+   "type": "Detail",
+   "what": "One table up close: rose bowl centrepiece, crystal and gold",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-events-stories/19.jpg",
+   "video": false,
+   "same_day_posts": []
+  },
+  {
+   "key": "2026-12_floarea.events_s20",
+   "date": "2026-12-21",
+   "day": "Mon",
+   "type": "Poll",
+   "what": "Poll: neon sign yes or no, on a rose heart wall",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-events-stories/20.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 13 (Reel): None."
+   ]
+  },
+  {
+   "key": "2026-12_floarea.events_s21",
+   "date": "2026-12-22",
+   "day": "Tue",
+   "type": "Build clip",
+   "what": "Florist placing the last rose into a pink hydrangea arch",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-events-stories/21.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 14 (Reel): She thought everyone forgot. (small, white serif)"
+   ]
+  },
+  {
+   "key": "2026-12_floarea.events_s22",
+   "date": "2026-12-23",
+   "day": "Wed",
+   "type": "Feed reshare + question box",
+   "what": "Christmas brunch on a sunny terrace with the gold and white tree + question box",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-events-stories/22.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 15 (Carousel): None."
+   ]
+  },
+  {
+   "key": "2026-12_floarea.events_s23",
+   "date": "2026-12-24",
+   "day": "Thu",
+   "type": "Client reaction",
+   "what": "Christmas Eve family table with red roses and candles, space for the tagged story",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-events-stories/23.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 16 (Static): None."
+   ]
+  },
+  {
+   "key": "2026-12_floarea.events_s24",
+   "date": "2026-12-25",
+   "day": "Fri",
+   "type": "Dates open",
+   "what": "Restaurant ready for Christmas day, blue and silver tree + DM sticker",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-events-stories/24.jpg",
+   "video": false,
+   "same_day_posts": []
+  },
+  {
+   "key": "2026-12_floarea.events_s25",
+   "date": "2026-12-26",
+   "day": "Sat",
+   "type": "Set-up of the week",
+   "what": "Hotel suite birthday: balloon ceiling, roses and cake with skyline view",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-events-stories/25.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 17 (Reel): None."
+   ]
+  },
+  {
+   "key": "2026-12_floarea.events_s26",
+   "date": "2026-12-27",
+   "day": "Sun",
+   "type": "Detail",
+   "what": "Close-up of coral, orange and red roses",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-events-stories/26.jpg",
+   "video": false,
+   "same_day_posts": []
+  },
+  {
+   "key": "2026-12_floarea.events_s27",
+   "date": "2026-12-28",
+   "day": "Mon",
+   "type": "Poll",
+   "what": "Poll: a New Year's Eve proposal, rose heart arch with Burj fireworks",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-events-stories/27.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 18 (Carousel): None."
+   ]
+  },
+  {
+   "key": "2026-12_floarea.events_s28",
+   "date": "2026-12-29",
+   "day": "Tue",
+   "type": "Build clip",
+   "what": "Florist in a Floarea apron finishing a balloon and rose basket",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-events-stories/28.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 19 (Reel): None."
+   ]
+  },
+  {
+   "key": "2026-12_floarea.events_s29",
+   "date": "2026-12-30",
+   "day": "Wed",
+   "type": "Feed reshare + question box",
+   "what": "New Year's Eve table with fireworks outside + question box",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-events-stories/29.jpg",
+   "video": false,
+   "same_day_posts": []
+  },
+  {
+   "key": "2026-12_floarea.events_s30",
+   "date": "2026-12-31",
+   "day": "Thu",
+   "type": "Client reaction",
+   "what": "Morning after: roses, glasses and confetti in sunrise light, thank-you for the year",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/floarea-events-stories/30.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 20 (Reel): The flowers say it."
+   ]
+  }
+ ]
+}

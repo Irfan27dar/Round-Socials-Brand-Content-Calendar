@@ -1,0 +1,359 @@
+{
+ "handle": "thecleanfreak.ae",
+ "name": "Clean Freak",
+ "niche": "Window and sofa cleaning",
+ "stories": [
+  {
+   "key": "2026-12_thecleanfreak.ae_s01",
+   "date": "2026-12-07",
+   "day": "Mon",
+   "type": "Before and after",
+   "what": "Slider sticker: drag from dirty to clean, one real job",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/cleanfreak-stories/01.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 1 (Reel): The vacuum missed this.\nOne pass on a sofa that looked clean"
+   ]
+  },
+  {
+   "key": "2026-12_thecleanfreak.ae_s02",
+   "date": "2026-12-14",
+   "day": "Mon",
+   "type": "New look",
+   "what": "Share the first reel: 'New look. Same elbow grease.'",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/cleanfreak-stories/02.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 7 (Reel): Second floor. No ladder.\nPure water does the climbing"
+   ]
+  },
+  {
+   "key": "2026-12_thecleanfreak.ae_s03",
+   "date": "2026-12-08",
+   "day": "Tue",
+   "type": "Price of the day",
+   "what": "Sofas: 2-seater AED 100 + VAT, WhatsApp link",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/cleanfreak-stories/03.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 2 (Carousel): A clean sofa, from AED 100\nEvery size and its price"
+   ]
+  },
+  {
+   "key": "2026-12_thecleanfreak.ae_s04",
+   "date": "2026-12-09",
+   "day": "Wed",
+   "type": "Ask a cleaner",
+   "what": "How often should you clean a mattress? Guess first. Answer: every six months for most homes",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/cleanfreak-stories/04.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 3 (Reel): One pull.\nAll view."
+   ]
+  },
+  {
+   "key": "2026-12_thecleanfreak.ae_s05",
+   "date": "2026-12-10",
+   "day": "Thu",
+   "type": "On the road",
+   "what": "Team in the van, which area today, 10 seconds",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/cleanfreak-stories/05.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 4 (Static): Know who's at your door.\nThe team behind the glass"
+   ]
+  },
+  {
+   "key": "2026-12_thecleanfreak.ae_s06",
+   "date": "2026-12-11",
+   "day": "Fri",
+   "type": "Weekend slots",
+   "what": "Saturday times still open, WhatsApp link",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/cleanfreak-stories/06.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 5 (Reel): Cola on the sofa?\nDon't rub it."
+   ]
+  },
+  {
+   "key": "2026-12_thecleanfreak.ae_s07",
+   "date": "2026-12-16",
+   "day": "Wed",
+   "type": "Poll",
+   "what": "'Rub it or blot it?' before the cola reel",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/cleanfreak-stories/07.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 9 (Carousel): Cleaned yesterday. Cloudy today.\nIt's the water, not you"
+   ]
+  },
+  {
+   "key": "2026-12_thecleanfreak.ae_s08",
+   "date": "2026-12-12",
+   "day": "Sat",
+   "type": "Guess the stain",
+   "what": "Quiz sticker on a macro photo, answer in the next frame",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/cleanfreak-stories/08.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 6 (Carousel): Guests at seven?\nClean in this order"
+   ]
+  },
+  {
+   "key": "2026-12_thecleanfreak.ae_s09",
+   "date": "2026-12-13",
+   "day": "Sun",
+   "type": "Customer words",
+   "what": "Website review from the customer who booked the sofas, then added the lounge and all the rugs",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/cleanfreak-stories/09.jpg",
+   "video": false,
+   "same_day_posts": []
+  },
+  {
+   "key": "2026-12_thecleanfreak.ae_s10",
+   "date": "2026-12-14",
+   "day": "Mon",
+   "type": "Before and after",
+   "what": "Slider sticker: drag from dirty to clean, one real job",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/cleanfreak-stories/10.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 7 (Reel): Second floor. No ladder.\nPure water does the climbing"
+   ]
+  },
+  {
+   "key": "2026-12_thecleanfreak.ae_s11",
+   "date": "2026-12-15",
+   "day": "Tue",
+   "type": "Price of the day",
+   "what": "Mattresses: single 100, queen 180, king 220, + VAT, WhatsApp link",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/cleanfreak-stories/11.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 8 (Reel): You changed the sheets.\nAnd the mattress?"
+   ]
+  },
+  {
+   "key": "2026-12_thecleanfreak.ae_s12",
+   "date": "2026-12-16",
+   "day": "Wed",
+   "type": "Ask a cleaner",
+   "what": "Why do clean windows get white rings? Answer: minerals left by tap water",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/cleanfreak-stories/12.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 9 (Carousel): Cleaned yesterday. Cloudy today.\nIt's the water, not you"
+   ]
+  },
+  {
+   "key": "2026-12_thecleanfreak.ae_s13",
+   "date": "2026-12-17",
+   "day": "Thu",
+   "type": "On the road",
+   "what": "Team in the van, which area today, 10 seconds",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/cleanfreak-stories/13.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 10 (Reel): 8am. The van's loaded.\nA day across Dubai"
+   ]
+  },
+  {
+   "key": "2026-12_thecleanfreak.ae_s14",
+   "date": "2026-12-18",
+   "day": "Fri",
+   "type": "Weekend slots",
+   "what": "Saturday times still open, WhatsApp link",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/cleanfreak-stories/14.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 11 (Reel): Dull rug?\nWatch the colour come back"
+   ]
+  },
+  {
+   "key": "2026-12_thecleanfreak.ae_s15",
+   "date": "2026-12-18",
+   "day": "Fri",
+   "type": "Creator reshare",
+   "what": "Repost the customer's own story",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/cleanfreak-stories/15.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 11 (Reel): Dull rug?\nWatch the colour come back"
+   ]
+  },
+  {
+   "key": "2026-12_thecleanfreak.ae_s16",
+   "date": "2026-12-19",
+   "day": "Sat",
+   "type": "Guess the stain",
+   "what": "Quiz sticker on a macro photo, answer in the next frame",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/cleanfreak-stories/16.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 12 (Static): Balcony season is open.\nCoffee's on you. Railings on us."
+   ]
+  },
+  {
+   "key": "2026-12_thecleanfreak.ae_s17",
+   "date": "2026-12-20",
+   "day": "Sun",
+   "type": "Customer words",
+   "what": "Website review of the 10-metre pergola, with a pergola photo",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/cleanfreak-stories/17.jpg",
+   "video": false,
+   "same_day_posts": []
+  },
+  {
+   "key": "2026-12_thecleanfreak.ae_s18",
+   "date": "2026-12-21",
+   "day": "Mon",
+   "type": "Before and after",
+   "what": "Slider sticker: drag from dirty to clean, one real job",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/cleanfreak-stories/18.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 13 (Reel): Lift your rug. Go on.\nWe'll wait"
+   ]
+  },
+  {
+   "key": "2026-12_thecleanfreak.ae_s19",
+   "date": "2026-12-22",
+   "day": "Tue",
+   "type": "Price of the day",
+   "what": "Windows outside: 3-bed villa in Mudon AED 280 + VAT, WhatsApp link",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/cleanfreak-stories/19.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 14 (Carousel): 'I can see clearly now!'\nA real customer, after the windows"
+   ]
+  },
+  {
+   "key": "2026-12_thecleanfreak.ae_s20",
+   "date": "2026-12-23",
+   "day": "Wed",
+   "type": "Ask a cleaner",
+   "what": "Is it safe for kids and pets? Answer on camera, with the product in hand",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/cleanfreak-stories/20.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 15 (Reel): 'It's just a quick wipe.'\nIt never is."
+   ]
+  },
+  {
+   "key": "2026-12_thecleanfreak.ae_s21",
+   "date": "2026-12-24",
+   "day": "Thu",
+   "type": "On the road",
+   "what": "Team in the van, which area today, 10 seconds",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/cleanfreak-stories/21.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 16 (Static): Our kind of white Christmas.\nFrom all of us at Clean Freak"
+   ]
+  },
+  {
+   "key": "2026-12_thecleanfreak.ae_s22",
+   "date": "2026-12-24",
+   "day": "Thu",
+   "type": "Christmas hours",
+   "what": "Opening hours over the holidays. Client to confirm",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/cleanfreak-stories/22.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 16 (Static): Our kind of white Christmas.\nFrom all of us at Clean Freak"
+   ]
+  },
+  {
+   "key": "2026-12_thecleanfreak.ae_s23",
+   "date": "2026-12-25",
+   "day": "Fri",
+   "type": "Christmas Day",
+   "what": "Team photo and a thank you. Nothing to book",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/cleanfreak-stories/23.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 21 (Static): Santa's a clean freak too.\nMerry Christmas, Dubai"
+   ]
+  },
+  {
+   "key": "2026-12_thecleanfreak.ae_s24",
+   "date": "2026-12-26",
+   "day": "Sat",
+   "type": "Guess the stain",
+   "what": "Quiz sticker on a macro photo, answer in the next frame",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/cleanfreak-stories/24.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 17 (Reel): The party's over.\nThe sofa remembers"
+   ]
+  },
+  {
+   "key": "2026-12_thecleanfreak.ae_s25",
+   "date": "2026-12-27",
+   "day": "Sun",
+   "type": "Customer words",
+   "what": "Website review of the Jumeirah villa cleaned after contractors",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/cleanfreak-stories/25.jpg",
+   "video": false,
+   "same_day_posts": []
+  },
+  {
+   "key": "2026-12_thecleanfreak.ae_s26",
+   "date": "2026-12-28",
+   "day": "Mon",
+   "type": "Before and after",
+   "what": "Slider sticker: drag from dirty to clean, one real job",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/cleanfreak-stories/26.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 18 (Reel): Fireworks in three nights.\nCan you see them from here?"
+   ]
+  },
+  {
+   "key": "2026-12_thecleanfreak.ae_s27",
+   "date": "2026-12-29",
+   "day": "Tue",
+   "type": "Price of the day",
+   "what": "Baby cot mattress AED 75 + VAT, WhatsApp link",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/cleanfreak-stories/27.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 19 (Carousel): Villa windows, from AED 180\nWhat homes like yours pay"
+   ]
+  },
+  {
+   "key": "2026-12_thecleanfreak.ae_s28",
+   "date": "2026-12-29",
+   "day": "Tue",
+   "type": "New Year countdown",
+   "what": "Last window slots before New Year's Eve",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/cleanfreak-stories/28.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 19 (Carousel): Villa windows, from AED 180\nWhat homes like yours pay"
+   ]
+  },
+  {
+   "key": "2026-12_thecleanfreak.ae_s29",
+   "date": "2026-12-30",
+   "day": "Wed",
+   "type": "Ask a cleaner",
+   "what": "How often should you clean a carpet? Answer: every six months for most family homes",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/cleanfreak-stories/29.jpg",
+   "video": false,
+   "same_day_posts": []
+  },
+  {
+   "key": "2026-12_thecleanfreak.ae_s30",
+   "date": "2026-12-31",
+   "day": "Thu",
+   "type": "On the road",
+   "what": "Team in the van, which area today, 10 seconds",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/cleanfreak-stories/30.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 20 (Static): See 2027 clearly.\nHappy New Year, Dubai"
+   ]
+  }
+ ]
+}

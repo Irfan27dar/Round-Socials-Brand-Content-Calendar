@@ -1,0 +1,294 @@
+{
+ "2026-12_the_aurique_s01": {
+  "goal": "Stop people with dry skin, then tell them delivery is free across the UAE.",
+  "frames": [
+   "Plain white frame. Your eye reads the question first, then drops to the green Hydra Glow jar. The black night jar sits blurred behind it."
+  ],
+  "text": "Is your skin dry by noon?",
+  "sticker": "Link sticker in the empty white space between the question and the jar. Set the link text to 'Free delivery, all over the UAE'. It opens the shop link in bio.",
+  "post": "Morning, 9-11am, right after Post 1 goes live. Soft piano, low volume. Reshare Post 1 as the next story frame.",
+  "tip": "The artwork has no delivery line, so the link sticker text must say it."
+ },
+ "2026-12_the_aurique_s02": {
+  "goal": "Get people to admit they own too many creams. Sets up two steps.",
+  "frames": [
+   "White frame with the green day jar and black night jar side by side. Your eye reads the question, then lands on the two jars."
+  ],
+  "text": "How many creams do you own?",
+  "sticker": "Poll sticker with no extra question, options: 1-2 / 3-5 / 6+. Place it in the white space between the question and the jars.",
+  "post": "Lunch, 12-2pm. No music. Post 1 hour before Post 2, then reshare Post 2 as the next frame. Two creams is the answer.",
+  "tip": "Don't type a second question on the poll. The artwork already asks it."
+ },
+ "2026-12_the_aurique_s03": {
+  "goal": "Make people own up to skipped nights, with a laugh, not guilt.",
+  "frames": [
+   "A hand presses the pump and cream drips into the other palm. Your eye follows the drip. The top left is empty white space."
+  ],
+  "text": "No text",
+  "sticker": "Emoji slider in the top left white space, above the hand. Question: 'How many nights a week do you skip your routine?' Emoji: 😴.",
+  "post": "Evening, 8-10pm, when people do their night routine. Soft lo-fi beat, low. Reshare Post 3 as the next frame: it shows the two steps that matter.",
+  "tip": "Type the question in the slider. Without it this story has no words at all."
+ },
+ "2026-12_the_aurique_s04": {
+  "goal": "Make Dubai people laugh at their AC skin and vote on it.",
+  "frames": [
+   "0-3s: Sunny balcony, Burj Khalifa behind. A weather card says Dubai today, 24°, sunny, AC all day. The green jar sits beside iced water.",
+   "3-7.5s: The card fades and the headline comes in: 'Skin forecast: dry by 3 pm.' The jar stays still in the middle."
+  ],
+  "text": "Dubai today / 24° / Sunny, AC all day / Skin forecast: dry by 3 pm.",
+  "sticker": "Poll in the blue sky between the headline and the jar lid. Options: Dry already / I'm fine.",
+  "post": "Early afternoon, 12-2pm, before the 3 pm joke. Light, bright acoustic music, low. Reshare Post 4 after this; keep Post 23 for the evening.",
+  "tip": "Post it before 3 pm, or the forecast joke falls flat."
+ },
+ "2026-12_the_aurique_s05": {
+  "goal": "A quick game. Make people look closely at a real Dubai bag.",
+  "frames": [
+   "Top-down flat lay on linen: sunglasses, karak cup, dates, car key, earbuds, Metro card, notebook, Dubai scarf. Your eye hunts across it for the green jar."
+  ],
+  "text": "Spot the jar in 3 seconds.",
+  "sticker": "None. The answer is the next story.",
+  "post": "Late morning, 10am-12pm. Post the answer story (s06) right after, 1-2 minutes apart. Light playful beat, low. Post 24 goes out later today.",
+  "tip": "Don't add any sticker. It would hide items and spoil the game."
+ },
+ "2026-12_the_aurique_s06": {
+  "goal": "Show the jar fits a real day out, then send people to the shop.",
+  "frames": [
+   "Same flat lay as the last story. A teal circle now rings the green jar, so your eye goes straight to it, then up to the words."
+  ],
+  "text": "Found it? / It goes everywhere with her.",
+  "sticker": "Link sticker in the small gap under the headline, right of the sunglasses. Text: 'Shop the jar'. It opens the shop link in bio.",
+  "post": "Right after s05, same music. Later in the day, reshare Post 24 as a third frame.",
+  "tip": "Keep the sticker well away from the teal circle."
+ },
+ "2026-12_the_aurique_s07": {
+  "goal": "A smart little list that explains why the pump jar keeps air out.",
+  "frames": [
+   "0-3s: Sunny kitchen counter. A finger presses a bag of coffee beans. '1. Coffee beans' shows under the headline.",
+   "3-5.5s: A glass box of rice and veg with a clip lid. '2. Leftovers'.",
+   "5.5-8s: A finger presses the green jar's pump. '3. Your face cream'."
+  ],
+  "text": "Things that keep the air out / 1. Coffee beans / 2. Leftovers / 3. Your face cream",
+  "sticker": "None. Let the list do the work.",
+  "post": "Morning, 8-10am, coffee time. Light upbeat kitchen beat, low. Reshare Post 6 after this; Post 25 stays on the feed.",
+  "tip": "Don't trim it. The jar at the end is the point."
+ },
+ "2026-12_the_aurique_s08": {
+  "goal": "Start the weekend chat with an easy vote.",
+  "frames": [
+   "Dubai beach, Burj Al Arab far behind. The green jar sits on a striped towel with flip-flops, sunglasses and a book."
+  ],
+  "text": "Saturday plan?",
+  "sticker": "Poll in the big empty sky between the headline and the jar. Options: Beach / Brunch / Bed.",
+  "post": "Saturday morning, 9-11am. Soft beach-day acoustic music, low. Post 26 goes out later; reshare it in the evening.",
+  "tip": "Keep the poll in the sky. Don't cover the Burj Al Arab."
+ },
+ "2026-12_the_aurique_s09": {
+  "goal": "Show a calm Sunday at home. One press fits right in.",
+  "frames": [
+   "0-1.5s: Breakfast tray in bed: croissant, latte, green jar. Burj Khalifa through the curtains. 'Sunday reset.' shows first.",
+   "1.5-7s: The second line joins it. The camera drifts in slowly toward the jar."
+  ],
+  "text": "Sunday reset. / Clean sheets, slow coffee, one press.",
+  "sticker": "None.",
+  "post": "Sunday morning, 9-11am. Slow acoustic guitar, low. Reshare Post 27 later in the day.",
+  "tip": "Post in the morning. A Sunday reset at night feels off."
+ },
+ "2026-12_the_aurique_s10": {
+  "goal": "Let office workers rate their dry AC skin.",
+  "frames": [
+   "Office desk with laptop, water bottle and the green jar. Big windows show Burj Khalifa and DIFC. Your eye reads the words, then goes to the jar."
+  ],
+  "text": "Office AC since 8 am. / Rate your skin.",
+  "sticker": "Emoji slider with the 🌵 emoji, no extra question. Place it over the window glass, right of the Burj, above the jar.",
+  "post": "Weekday, 11am-1pm, mid-shift. No music, or a soft office hum. Reshare Post 7 as the next frame; Post 28 goes out later.",
+  "tip": "Leave the slider question empty. The artwork already asks."
+ },
+ "2026-12_the_aurique_s11": {
+  "goal": "Make people feel the cooler nights and think of their night cream.",
+  "frames": [
+   "0-3s: Night balcony over Dubai Marina. A big temperature counts down from 34° to 19°. Black night jar, steaming mug, knit blanket.",
+   "3-7.5s: The number fades. The headline comes in over the city lights."
+  ],
+  "text": "34° counting down to 19° / Dubai winter is here. / Your skin noticed.",
+  "sticker": "None.",
+  "post": "Evening, 7-9pm, when it's cool out. Cozy lo-fi music, low. Reshare Post 8 after this; Post 29 stays on the feed.",
+  "tip": "Don't put a sticker over the top. The countdown numbers sit there."
+ },
+ "2026-12_the_aurique_s12": {
+  "goal": "A fun local vote. Karak fans against gahwa fans.",
+  "frames": [
+   "Café table by Dubai Creek with old boats behind. A glass of karak on the left, a brass dallah and gahwa cup on the right, the green jar between."
+  ],
+  "text": "Karak or gahwa?",
+  "sticker": "Poll in the sky between the headline and the dallah. Options: Karak / Gahwa.",
+  "post": "Afternoon tea time, 4-6pm. Soft oud-style instrumental, low. Reshare Post 9 after this; Post 30 goes out in the evening.",
+  "tip": "Put Karak on the left and Gahwa on the right, same as the cups."
+ },
+ "2026-12_the_aurique_s13": {
+  "goal": "Ask people where they want to see the jar next. Get replies.",
+  "frames": [
+   "0-6.5s: A hand holds up the green jar on an abra at sunset. The Creek water sparkles. The question fades in first."
+  ],
+  "text": "Where should our jar go next?",
+  "sticker": "Question box over the water at the bottom right, below the jar. Prompt: 'Name a spot in the UAE'.",
+  "post": "Sunset, 5-7pm, to match the light. Warm, slow acoustic music, low. Reshare Post 31 later in the evening.",
+  "tip": "Share the best answers as stories later in the week."
+ },
+ "2026-12_the_aurique_s14": {
+  "goal": "Get people to share what they pack for a desert trip.",
+  "frames": [
+   "Desert sand at golden hour. An open canvas bag on a red rug holds a blanket, lantern, torch, bottle and the black night jar."
+  ],
+  "text": "Off to the desert? / What's always in your bag?",
+  "sticker": "Question box in the sand between the words and the bag handle. Prompt: 'Tell us your must-have'.",
+  "post": "Friday afternoon, 3-5pm, before weekend camping. Calm desert-style instrumental, low. Reshare Post 11 next; Post 32 goes out later.",
+  "tip": "Keep the question box small so the bag stays the hero."
+ },
+ "2026-12_the_aurique_s15": {
+  "goal": "Show the simple rule: green in the morning, black at night.",
+  "frames": [
+   "0-3.5s: Bright windowsill, towel and vase. The green day jar. 'Green for the morning.' with '7:00 am' under it.",
+   "3.5-7.5s: Same spot turns warm and dim. The black night jar. 'Black for the night.' with '10:00 pm'."
+  ],
+  "text": "Green for the morning. / 7:00 am / Black for the night. / 10:00 pm",
+  "sticker": "None.",
+  "post": "Evening, 8-9pm. Soft piano, low. Reshare Post 33 after this.",
+  "tip": "Don't add stickers. Both halves need the full frame."
+ },
+ "2026-12_the_aurique_s16": {
+  "goal": "Bust the nine-step myth with a quick quiz.",
+  "frames": [
+   "Marble counter. The green jar stands sharp in front. A long blurred row of other bottles sits behind it. Your eye reads the claim, then the jar."
+  ],
+  "text": "Myth or fact: / you need nine steps.",
+  "sticker": "Quiz sticker on the marble under the jar. Options: Myth / Fact. Set Myth as the right answer.",
+  "post": "Lunch, 12-2pm. No music, or a light beat, low. Reshare Post 12 next: it explains the answer.",
+  "tip": "Mark Myth as correct before you post."
+ },
+ "2026-12_the_aurique_s17": {
+  "goal": "Show how easy the jar is to gift, with free delivery.",
+  "frames": [
+   "0-2.5s: Top-down. The Hydra Glow box and jar sit by kraft paper, teal ribbon and scissors. The paper folds around the box.",
+   "2.5-6.5s: Now it's a wrapped gift with a teal bow and pine sprig. The words fade in."
+  ],
+  "text": "Wrapped in 3 seconds. / Free delivery, all over the UAE.",
+  "sticker": "Link sticker in the plain cream space at the bottom left, under the ribbon. Text: 'Shop gifts'. It opens the shop link in bio.",
+  "post": "Evening, 7-9pm. Light festive bells music, low. Reshare Post 13 after this.",
+  "tip": "Keep the sticker off the gift. It shows from the first second."
+ },
+ "2026-12_the_aurique_s18": {
+  "goal": "Give office Secret Santa shoppers an easy answer.",
+  "frames": [
+   "Cozy table with pine, gold baubles and hot chocolate. The green jar wears a red string bow and a kraft gift tag."
+  ],
+  "text": "Secret Santa, sorted. / Free delivery, all over the UAE.",
+  "sticker": "Link sticker on the cloth at the bottom, under the jar. Text: 'Shop the jar'. It opens the shop link in bio.",
+  "post": "Lunch, 12-2pm, when offices plan Secret Santa. Soft festive piano, low. Reshare Post 14 later in the day.",
+  "tip": "Keep the gift tag clear. It tells the gift story."
+ },
+ "2026-12_the_aurique_s19": {
+  "goal": "Show a night routine so simple you'd actually do it.",
+  "frames": [
+   "0-2.5s: Warm bathroom basin, tap running, candles. '1. Wash'.",
+   "2.5-4.5s: Bedside table. A finger presses the black night jar. '2. One press'.",
+   "4.5-7s: Cool blue bedroom, moon and Burj outside. '3. Lights off'."
+  ],
+  "text": "Night routine / 1. Wash / 2. One press / 3. Lights off",
+  "sticker": "None.",
+  "post": "Night, 9-10:30pm. Slow calm piano, low. Reshare Post 15 after this.",
+  "tip": "Post it late. This one is for people already heading to bed."
+ },
+ "2026-12_the_aurique_s20": {
+  "goal": "Catch last-minute gift buyers and send them to the shop.",
+  "frames": [
+   "A hand holds an Aurique gift bag with the box and jar inside. Behind it, a villa door with a Christmas wreath and a lantern."
+  ],
+  "text": "Still need a gift? / Free delivery, all over the UAE.",
+  "sticker": "Link sticker on the plain wall at the left, between the words and the bag. Text: 'Shop gifts'. It opens the shop link in bio.",
+  "post": "Morning, 9-11am on 24 Dec, while there's still time. Light festive music, low. Reshare Post 16 as the next frame.",
+  "tip": "Don't promise a delivery time. Only free delivery is confirmed."
+ },
+ "2026-12_the_aurique_s21": {
+  "goal": "Say a warm Merry Christmas. No selling today.",
+  "frames": [
+   "Night window with Burj Khalifa lit up. A small tree with lights on the left. Both jars stand side by side on marble."
+  ],
+  "text": "Merry Christmas / from all of us at Aurique.",
+  "sticker": "None.",
+  "post": "Christmas morning, 9-11am, after Post 22 goes live. Soft bells instrumental, low. Reshare Post 22 as the next frame.",
+  "tip": "No link sticker today. Keep it a hello, not a sale."
+ },
+ "2026-12_the_aurique_s22": {
+  "goal": "Get people to rate their break. A cozy, easy tap.",
+  "frames": [
+   "0-6.5s: Sofa view. Feet in knit socks under a blanket. Black night jar, coffee and chocolates on a side table. The camera drifts a little. The words fade in."
+  ],
+  "text": "Rate your Christmas break.",
+  "sticker": "Emoji slider with the 🎄 emoji, no extra question. Place it on the plain wall between the words and the side table.",
+  "post": "Evening, 6-8pm. Cozy lo-fi music, low. Reshare Post 17 after this.",
+  "tip": "Share the slider result tomorrow as a quick extra story."
+ },
+ "2026-12_the_aurique_s23": {
+  "goal": "A funny year-end receipt that sums up life in Dubai.",
+  "frames": [
+   "Teal background. A paper receipt leans on the two jars. Your eye reads the title, then each line of the receipt down to the total."
+  ],
+  "text": "Your skin's 2026 receipt / AURIQUE / SKIN RECEIPT 2026 / Sunny days 300 / Hours in AC 2,000 / Desert trips 4 / Steps that really worked 2 / TOTAL happy skin",
+  "sticker": "None.",
+  "post": "Evening, 7-9pm. Light upbeat music, low. Reshare Post 5 after this.",
+  "tip": "Don't cover the receipt. People need to read every line."
+ },
+ "2026-12_the_aurique_s24": {
+  "goal": "Get real replies about how skin felt this month.",
+  "frames": [
+   "0-7.5s: A hand holds a phone in a bright living room. A green voice-note bubble pops up and plays. The green jar sits on the marble table."
+  ],
+  "text": "Send us a voice note: / How was your skin this month?",
+  "sticker": "Question box in the space right of the phone, above the jar. Prompt: 'Type it here or send a voice note in DMs'.",
+  "post": "Afternoon, 4-6pm. Soft acoustic music, low. Post 10 goes out on its own; reshare it later in the day.",
+  "tip": "Reply to every voice note in DMs within a day."
+ },
+ "2026-12_the_aurique_s25": {
+  "goal": "A light vote that shows the day jar and night jar.",
+  "frames": [
+   "Balcony at sunrise, pink sky, Burj Khalifa far off. The green and black jars stand side by side next to an espresso and pink flowers."
+  ],
+  "text": "Morning person / or night owl?",
+  "sticker": "Poll in the pink sky between the words and the skyline. Options: Morning / Night.",
+  "post": "Early morning, 7-9am. Soft morning piano, low. Reshare Post 18 later in the day.",
+  "tip": "Put Morning over the green jar side and Night over the black."
+ },
+ "2026-12_the_aurique_s26": {
+  "goal": "Say thank you for 2026, fast and warm.",
+  "frames": [
+   "0-3s: Quick cuts: jar on the beach, the desert bag, the Christmas window. 'Our 2026, in five seconds.'",
+   "3-4.5s: Plain teal screen with the Aurique logo.",
+   "4.5-6.5s: 'Thank you.' and 'See you in 2027.' come in under the logo."
+  ],
+  "text": "Our 2026, / in five seconds. / Thank you. / See you in 2027.",
+  "sticker": "None.",
+  "post": "Evening, 7-9pm. Warm upbeat music, low. Reshare Post 19 as the next frame.",
+  "tip": "Let the cuts play. Don't add text over the logo screen."
+ },
+ "2026-12_the_aurique_s27": {
+  "goal": "A fun New Year's Eve vote while people get ready.",
+  "frames": [
+   "Vanity with a lit mirror, sparkly top, gold heels and earrings. The green jar stands in the middle. Your eye reads the question, then the jar."
+  ],
+  "text": "New Year's Eve: / glam or natural?",
+  "sticker": "Poll on the plain wall between the words and the jar lid. Options: Glam / Natural.",
+  "post": "Late morning, 10am-12pm on 31 Dec. Upbeat party-prep music, low. Reshare Post 20 after this.",
+  "tip": "Keep the poll off the mirror lights."
+ },
+ "2026-12_the_aurique_s28": {
+  "goal": "Count down to 2027 together. End the year on a happy note.",
+  "frames": [
+   "0-3s: Night terrace, fireworks over Burj Khalifa. A big 3, then 2, then 1 over the sky. Both jars on the marble table.",
+   "3-6.5s: The numbers go. 'See you in 2027.' and 'Happy New Year from Aurique.' come in."
+  ],
+  "text": "3 / 2 / 1 / See you in 2027. / Happy New Year from Aurique.",
+  "sticker": "Countdown sticker set to midnight, 31 Dec. Name it 'Hello 2027'. Place it in the dark sky left of the Burj, under the words.",
+  "post": "Evening, 8-10pm on 31 Dec, before midnight. Bright celebration music, low. Post after s27; reshare Post 20 if it isn't shared yet.",
+  "tip": "Post before midnight, or the countdown has nothing to count to."
+ }
+}

@@ -1,0 +1,349 @@
+{
+ "handle": "the_aurique",
+ "name": "Aurique",
+ "niche": "Skincare",
+ "stories": [
+  {
+   "key": "2026-12_the_aurique_s01",
+   "date": "2026-12-06",
+   "day": "Sun",
+   "type": "Launch",
+   "what": "'Free delivery, all over the UAE.' Link sticker to the shop.",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/aurique-stories/01.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 1 (Static): Free delivery, all over the UAE"
+   ]
+  },
+  {
+   "key": "2026-12_the_aurique_s02",
+   "date": "2026-12-07",
+   "day": "Mon",
+   "type": "Poll",
+   "what": "'How many steps is your routine?' 1-2 / 3-5 / 6+",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/aurique-stories/02.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 2 (Reel): My skincare routine: 2 steps instead of nine"
+   ]
+  },
+  {
+   "key": "2026-12_the_aurique_s03",
+   "date": "2026-12-08",
+   "day": "Tue",
+   "type": "Slider",
+   "what": "'How many nights a week do you skip your routine?' Slider.",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/aurique-stories/03.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 3 (Carousel): Six steps every night? Here's the two that matter"
+   ]
+  },
+  {
+   "key": "2026-12_the_aurique_s04",
+   "date": "2026-12-09",
+   "day": "Wed",
+   "type": "Video",
+   "what": "Skin forecast. Video story, artwork ready. On screen: 'Today in Dubai: 24°, sunny, AC all day. / Skin forecast: dry by 3 pm.' Add when posting: Poll: Dry already / I'm fine.",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/aurique-stories/04.jpg",
+   "video": true,
+   "same_day_posts": [
+    "Post 4 (Reel): Why I started Aurique",
+    "Post 23 (Static): Let your skin eat"
+   ]
+  },
+  {
+   "key": "2026-12_the_aurique_s05",
+   "date": "2026-12-10",
+   "day": "Thu",
+   "type": "Static",
+   "what": "Spot the jar. Static story, artwork ready. On screen: 'Spot the jar in 3 seconds.' No sticker: the answer is the next story.",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/aurique-stories/05.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 24 (Reel): Free delivery is calling"
+   ]
+  },
+  {
+   "key": "2026-12_the_aurique_s06",
+   "date": "2026-12-10",
+   "day": "Thu",
+   "type": "Static",
+   "what": "Answer. Static story, artwork ready. On screen: 'Found it? / It goes everywhere with her.' Add when posting: Link sticker to the shop.",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/aurique-stories/06.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 24 (Reel): Free delivery is calling"
+   ]
+  },
+  {
+   "key": "2026-12_the_aurique_s07",
+   "date": "2026-12-11",
+   "day": "Fri",
+   "type": "Video",
+   "what": "Keep the air out. Video story, artwork ready. On screen: 'Things that keep the air out / 1. Coffee beans / 2. Leftovers / 3. Your face cream'.",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/aurique-stories/07.jpg",
+   "video": true,
+   "same_day_posts": [
+    "Post 6 (Reel): What I actually use, morning and night",
+    "Post 25 (Static): Weekend mode: on"
+   ]
+  },
+  {
+   "key": "2026-12_the_aurique_s08",
+   "date": "2026-12-12",
+   "day": "Sat",
+   "type": "Static",
+   "what": "Weekend. Static story, artwork ready. On screen: 'Saturday plan?' Add when posting: Poll: Beach / Brunch / Bed.",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/aurique-stories/08.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 26 (Static): The skincare I keep buying again and again"
+   ]
+  },
+  {
+   "key": "2026-12_the_aurique_s09",
+   "date": "2026-12-13",
+   "day": "Sun",
+   "type": "Video",
+   "what": "Sunday reset. Video story, artwork ready. On screen: 'Sunday reset. / Clean sheets, slow coffee, one press.'",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/aurique-stories/09.jpg",
+   "video": true,
+   "same_day_posts": [
+    "Post 27 (Static): Do not disturb"
+   ]
+  },
+  {
+   "key": "2026-12_the_aurique_s10",
+   "date": "2026-12-14",
+   "day": "Mon",
+   "type": "Static",
+   "what": "Desk kit. Static story, artwork ready. On screen: 'Office AC since 8 am. / Rate your skin.' Add when posting: Emoji slider: 🌵.",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/aurique-stories/10.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 7 (Carousel): Always out the door before your skincare?",
+    "Post 28 (Static): What's in my bag"
+   ]
+  },
+  {
+   "key": "2026-12_the_aurique_s11",
+   "date": "2026-12-15",
+   "day": "Tue",
+   "type": "Video",
+   "what": "Winter. Video story, artwork ready. On screen: '34° / 19° / Dubai winter is here. / Your skin noticed.'",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/aurique-stories/11.jpg",
+   "video": true,
+   "same_day_posts": [
+    "Post 8 (Reel): Your skincare routine is way too long",
+    "Post 29 (Reel): A note to my skin"
+   ]
+  },
+  {
+   "key": "2026-12_the_aurique_s12",
+   "date": "2026-12-16",
+   "day": "Wed",
+   "type": "Static",
+   "what": "This or that. Static story, artwork ready. On screen: 'Karak or gahwa?' Add when posting: Poll: Karak / Gahwa.",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/aurique-stories/12.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 9 (Carousel): Desert camping this weekend? Pack this",
+    "Post 30 (Static): Skin dinner"
+   ]
+  },
+  {
+   "key": "2026-12_the_aurique_s13",
+   "date": "2026-12-17",
+   "day": "Thu",
+   "type": "Video",
+   "what": "Abra. Video story, artwork ready. On screen: 'Where should our jar go next?' Add when posting: Question box.",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/aurique-stories/13.jpg",
+   "video": true,
+   "same_day_posts": [
+    "Post 31 (Reel): Hello? It's your skin"
+   ]
+  },
+  {
+   "key": "2026-12_the_aurique_s14",
+   "date": "2026-12-18",
+   "day": "Fri",
+   "type": "Static",
+   "what": "Desert bag. Static story, artwork ready. On screen: 'Off to the desert? / What's always in your bag?' Add when posting: Question box.",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/aurique-stories/14.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 11 (Reel): Delivered in a day, free anywhere in the UAE",
+    "Post 32 (Static): Gift her two steps"
+   ]
+  },
+  {
+   "key": "2026-12_the_aurique_s15",
+   "date": "2026-12-19",
+   "day": "Sat",
+   "type": "Video",
+   "what": "Day and night. Video story, artwork ready. On screen: '7:00 am / Green for the morning. / 10:00 pm / Black for the night.'",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/aurique-stories/15.jpg",
+   "video": true,
+   "same_day_posts": [
+    "Post 33 (Carousel): Dark spots after summer?"
+   ]
+  },
+  {
+   "key": "2026-12_the_aurique_s16",
+   "date": "2026-12-20",
+   "day": "Sun",
+   "type": "Static",
+   "what": "Myth or fact. Static story, artwork ready. On screen: 'Myth or fact: / you need nine steps.' Add when posting: Quiz: Myth / Fact (answer: Myth).",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/aurique-stories/16.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 12 (Carousel): Skin myths we stopped believing"
+   ]
+  },
+  {
+   "key": "2026-12_the_aurique_s17",
+   "date": "2026-12-21",
+   "day": "Mon",
+   "type": "Video",
+   "what": "Wrapped. Video story, artwork ready. On screen: 'Wrapped in 3 seconds. / Free delivery, all over the UAE.' Add when posting: Link sticker to the shop.",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/aurique-stories/17.jpg",
+   "video": true,
+   "same_day_posts": [
+    "Post 13 (Reel): Why our jar has a pump"
+   ]
+  },
+  {
+   "key": "2026-12_the_aurique_s18",
+   "date": "2026-12-22",
+   "day": "Tue",
+   "type": "Static",
+   "what": "Secret Santa. Static story, artwork ready. On screen: 'Secret Santa, sorted.' Add when posting: Link sticker to the shop.",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/aurique-stories/18.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 14 (Carousel): A Dubai December day, as your skin feels it"
+   ]
+  },
+  {
+   "key": "2026-12_the_aurique_s19",
+   "date": "2026-12-23",
+   "day": "Wed",
+   "type": "Video",
+   "what": "Night in 3. Video story, artwork ready. On screen: '1. Wash / 2. One press / 3. Lights off'.",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/aurique-stories/19.jpg",
+   "video": true,
+   "same_day_posts": [
+    "Post 15 (Reel): Grandma's secret to glowing skin"
+   ]
+  },
+  {
+   "key": "2026-12_the_aurique_s20",
+   "date": "2026-12-24",
+   "day": "Thu",
+   "type": "Static",
+   "what": "Last minute. Static story, artwork ready. On screen: 'Still need a gift? / Free delivery, all over the UAE.' Add when posting: Link sticker to the shop.",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/aurique-stories/20.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 16 (Carousel): Gifts under 200 AED for the girl who has everything"
+   ]
+  },
+  {
+   "key": "2026-12_the_aurique_s21",
+   "date": "2026-12-25",
+   "day": "Fri",
+   "type": "Static",
+   "what": "Merry Christmas. Static story, artwork ready. On screen: 'Merry Christmas / from all of us at Aurique.'",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/aurique-stories/21.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 22 (Static): Merry Christmas"
+   ]
+  },
+  {
+   "key": "2026-12_the_aurique_s22",
+   "date": "2026-12-26",
+   "day": "Sat",
+   "type": "Video",
+   "what": "Rate your break. Video story, artwork ready. On screen: 'Rate your Christmas break.' Add when posting: Emoji slider: 🎄.",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/aurique-stories/22.jpg",
+   "video": true,
+   "same_day_posts": [
+    "Post 17 (Reel): Rating my Christmas break"
+   ]
+  },
+  {
+   "key": "2026-12_the_aurique_s23",
+   "date": "2026-12-27",
+   "day": "Sun",
+   "type": "Static",
+   "what": "Skin receipt. Static story, artwork ready. On screen: 'Your skin's 2026 receipt'.",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/aurique-stories/23.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 5 (Static): Made in the UAE"
+   ]
+  },
+  {
+   "key": "2026-12_the_aurique_s24",
+   "date": "2026-12-28",
+   "day": "Mon",
+   "type": "Video",
+   "what": "Voice notes. Video story, artwork ready. On screen: 'Send us a voice note: / how was your skin this month?' Add when posting: Question box.",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/aurique-stories/24.jpg",
+   "video": true,
+   "same_day_posts": [
+    "Post 10 (Static): Sunrise run or sunset walk?"
+   ]
+  },
+  {
+   "key": "2026-12_the_aurique_s25",
+   "date": "2026-12-29",
+   "day": "Tue",
+   "type": "Static",
+   "what": "Morning or night. Static story, artwork ready. On screen: 'Morning person / or night owl?' Add when posting: Poll: Morning / Night.",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/aurique-stories/25.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 18 (Reel): What I love about Aurique"
+   ]
+  },
+  {
+   "key": "2026-12_the_aurique_s26",
+   "date": "2026-12-30",
+   "day": "Wed",
+   "type": "Video",
+   "what": "2026 recap. Video story, artwork ready. On screen: 'Our 2026 / in five seconds. / Thank you.'",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/aurique-stories/26.jpg",
+   "video": true,
+   "same_day_posts": [
+    "Post 19 (Carousel): Our 2026, in photos"
+   ]
+  },
+  {
+   "key": "2026-12_the_aurique_s27",
+   "date": "2026-12-31",
+   "day": "Thu",
+   "type": "Static",
+   "what": "Outfit check. Static story, artwork ready. On screen: 'New Year's Eve: / glam or natural?' Add when posting: Poll: Glam / Natural.",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/aurique-stories/27.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 20 (Reel): New Year's Eve: getting ready"
+   ]
+  },
+  {
+   "key": "2026-12_the_aurique_s28",
+   "date": "2026-12-31",
+   "day": "Thu",
+   "type": "Video",
+   "what": "Countdown. Video story, artwork ready. On screen: '3 / 2 / 1 / See you in 2027.' Add when posting: Countdown sticker to midnight.",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/aurique-stories/28.jpg",
+   "video": true,
+   "same_day_posts": [
+    "Post 20 (Reel): New Year's Eve: getting ready"
+   ]
+  }
+ ]
+}

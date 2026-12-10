@@ -1,0 +1,357 @@
+{
+ "handle": "elanbynickelloh",
+ "name": "Élan by Nickelloh",
+ "niche": "Luxury beauty salon, pre-launch",
+ "stories": [
+  {
+   "key": "2026-12_elanbynickelloh_s01",
+   "date": "2026-12-02",
+   "day": "Wed",
+   "type": "Feed reshare + question box",
+   "what": "Share today's post, 'What do you want at Élan?'",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/elan-stories/01.jpg",
+   "video": false,
+   "same_day_posts": []
+  },
+  {
+   "key": "2026-12_elanbynickelloh_s02",
+   "date": "2026-12-03",
+   "day": "Thu",
+   "type": "Sneak peek",
+   "what": "5s detail of the space or a service",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/elan-stories/02.jpg",
+   "video": false,
+   "same_day_posts": []
+  },
+  {
+   "key": "2026-12_elanbynickelloh_s03",
+   "date": "2026-12-04",
+   "day": "Fri",
+   "type": "Countdown",
+   "what": "Countdown sticker to opening (once date is set)",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/elan-stories/03.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 1 (Reel): Élan is coming / Part 1 · The arrival"
+   ]
+  },
+  {
+   "key": "2026-12_elanbynickelloh_s04",
+   "date": "2026-12-05",
+   "day": "Sat",
+   "type": "Look of the week",
+   "what": "One nail or lash look",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/elan-stories/04.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 2 (Static): Coming soon / Dubai · 2027"
+   ]
+  },
+  {
+   "key": "2026-12_elanbynickelloh_s05",
+   "date": "2026-12-06",
+   "day": "Sun",
+   "type": "Brand word",
+   "what": "Opulence / Indulgence / Elegance still",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/elan-stories/05.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 3 (Reel): Red lip glam / The first look"
+   ]
+  },
+  {
+   "key": "2026-12_elanbynickelloh_s06",
+   "date": "2026-12-07",
+   "day": "Mon",
+   "type": "Poll",
+   "what": "Which shade / which shape?",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/elan-stories/06.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 4 (Carousel): From drawing to door / The plan"
+   ]
+  },
+  {
+   "key": "2026-12_elanbynickelloh_s07",
+   "date": "2026-12-08",
+   "day": "Tue",
+   "type": "Founder note",
+   "what": "One line from Nickelloh on a cream card",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/elan-stories/07.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 5 (Carousel): Élan is coming / Part 2 · The pedicure lounge"
+   ]
+  },
+  {
+   "key": "2026-12_elanbynickelloh_s08",
+   "date": "2026-12-09",
+   "day": "Wed",
+   "type": "Feed reshare + question box",
+   "what": "Share today's post, 'What do you want at Élan?'",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/elan-stories/08.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 6 (Carousel): Nickelloh / Founder of Élan by Nickelloh"
+   ]
+  },
+  {
+   "key": "2026-12_elanbynickelloh_s09",
+   "date": "2026-12-10",
+   "day": "Thu",
+   "type": "Sneak peek",
+   "what": "5s detail of the space or a service",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/elan-stories/09.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 7 (Carousel): Opulence. Indulgence. Elegance. / Three words. Swipe."
+   ]
+  },
+  {
+   "key": "2026-12_elanbynickelloh_s10",
+   "date": "2026-12-11",
+   "day": "Fri",
+   "type": "Countdown",
+   "what": "Countdown sticker to opening (once date is set)",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/elan-stories/10.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 8 (Reel): Something is coming / Sound on"
+   ]
+  },
+  {
+   "key": "2026-12_elanbynickelloh_s11",
+   "date": "2026-12-12",
+   "day": "Sat",
+   "type": "Look of the week",
+   "what": "One nail or lash look",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/elan-stories/11.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 9 (Carousel): Coming soon / You're not meant to see it yet"
+   ]
+  },
+  {
+   "key": "2026-12_elanbynickelloh_s12",
+   "date": "2026-12-13",
+   "day": "Sun",
+   "type": "Brand word",
+   "what": "Opulence / Indulgence / Elegance still",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/elan-stories/12.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 10 (Reel): Élan is coming / Part 3 · The VIP room"
+   ]
+  },
+  {
+   "key": "2026-12_elanbynickelloh_s13",
+   "date": "2026-12-14",
+   "day": "Mon",
+   "type": "Poll",
+   "what": "Which shade / which shape?",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/elan-stories/13.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 11 (Carousel): The café bar / Stay a little longer"
+   ]
+  },
+  {
+   "key": "2026-12_elanbynickelloh_s14",
+   "date": "2026-12-15",
+   "day": "Tue",
+   "type": "Founder note",
+   "what": "One line from Nickelloh on a cream card",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/elan-stories/14.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 12 (Static): Where elegance meets extravagance"
+   ]
+  },
+  {
+   "key": "2026-12_elanbynickelloh_s15",
+   "date": "2026-12-16",
+   "day": "Wed",
+   "type": "Feed reshare + question box",
+   "what": "Share today's post, 'What do you want at Élan?'",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/elan-stories/15.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 13 (Reel): Bridal glow / Soft, lit from within"
+   ]
+  },
+  {
+   "key": "2026-12_elanbynickelloh_s16",
+   "date": "2026-12-17",
+   "day": "Thu",
+   "type": "Sneak peek",
+   "what": "5s detail of the space or a service",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/elan-stories/16.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 14 (Reel): Five things I live by"
+   ]
+  },
+  {
+   "key": "2026-12_elanbynickelloh_s17",
+   "date": "2026-12-18",
+   "day": "Fri",
+   "type": "Countdown",
+   "what": "Countdown sticker to opening (once date is set)",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/elan-stories/17.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 15 (Carousel): The details matter / Inside the kit"
+   ]
+  },
+  {
+   "key": "2026-12_elanbynickelloh_s18",
+   "date": "2026-12-19",
+   "day": "Sat",
+   "type": "Look of the week",
+   "what": "One nail or lash look",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/elan-stories/18.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 16 (Carousel): Who is Élan for? / Swipe"
+   ]
+  },
+  {
+   "key": "2026-12_elanbynickelloh_s19",
+   "date": "2026-12-20",
+   "day": "Sun",
+   "type": "Brand word",
+   "what": "Opulence / Indulgence / Elegance still",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/elan-stories/19.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 17 (Reel): Behind the brush / Sound on"
+   ]
+  },
+  {
+   "key": "2026-12_elanbynickelloh_s20",
+   "date": "2026-12-21",
+   "day": "Mon",
+   "type": "Poll",
+   "what": "Which shade / which shape?",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/elan-stories/20.jpg",
+   "video": false,
+   "same_day_posts": []
+  },
+  {
+   "key": "2026-12_elanbynickelloh_s21",
+   "date": "2026-12-22",
+   "day": "Tue",
+   "type": "Founder note",
+   "what": "One line from Nickelloh on a cream card",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/elan-stories/21.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 18 (Static): Be first in the chair / Join the list · link in bio"
+   ]
+  },
+  {
+   "key": "2026-12_elanbynickelloh_s22",
+   "date": "2026-12-23",
+   "day": "Wed",
+   "type": "Feed reshare + question box",
+   "what": "Share today's post, 'What do you want at Élan?'",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/elan-stories/22.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 19 (Reel): Opening a salon vs reality / Sound on"
+   ]
+  },
+  {
+   "key": "2026-12_elanbynickelloh_s23",
+   "date": "2026-12-24",
+   "day": "Thu",
+   "type": "Sneak peek",
+   "what": "5s detail of the space or a service",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/elan-stories/23.jpg",
+   "video": false,
+   "same_day_posts": []
+  },
+  {
+   "key": "2026-12_elanbynickelloh_s24",
+   "date": "2026-12-25",
+   "day": "Fri",
+   "type": "Countdown",
+   "what": "Countdown sticker to opening (once date is set)",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/elan-stories/24.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 20 (Static): A season of indulgence / With love, Élan"
+   ]
+  },
+  {
+   "key": "2026-12_elanbynickelloh_s25",
+   "date": "2026-12-26",
+   "day": "Sat",
+   "type": "Look of the week",
+   "what": "One nail or lash look",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/elan-stories/25.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 21 (Carousel): New Year's Eve glam / The Élan edit"
+   ]
+  },
+  {
+   "key": "2026-12_elanbynickelloh_s26",
+   "date": "2026-12-27",
+   "day": "Sun",
+   "type": "Brand word",
+   "what": "Opulence / Indulgence / Elegance still",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/elan-stories/26.jpg",
+   "video": false,
+   "same_day_posts": []
+  },
+  {
+   "key": "2026-12_elanbynickelloh_s27",
+   "date": "2026-12-28",
+   "day": "Mon",
+   "type": "Poll",
+   "what": "Which shade / which shape?",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/elan-stories/27.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 22 (Carousel): The Élan ritual / What to expect"
+   ]
+  },
+  {
+   "key": "2026-12_elanbynickelloh_s28",
+   "date": "2026-12-29",
+   "day": "Tue",
+   "type": "Founder note",
+   "what": "One line from Nickelloh on a cream card",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/elan-stories/28.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 23 (Reel): 2026, in the making"
+   ]
+  },
+  {
+   "key": "2026-12_elanbynickelloh_s29",
+   "date": "2026-12-30",
+   "day": "Wed",
+   "type": "Feed reshare + question box",
+   "what": "Share today's post, 'What do you want at Élan?'",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/elan-stories/29.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 24 (Static): 2027. The year of Élan. / Coming soon"
+   ]
+  },
+  {
+   "key": "2026-12_elanbynickelloh_s30",
+   "date": "2026-12-31",
+   "day": "Thu",
+   "type": "Sneak peek",
+   "what": "5s detail of the space or a service",
+   "artwork": "/Users/mac/Documents/Uplux Properties/Claude Code/content-planning/grids/elan-stories/30.jpg",
+   "video": false,
+   "same_day_posts": [
+    "Post 25 (Reel): A letter to the woman I was"
+   ]
+  }
+ ]
+}
