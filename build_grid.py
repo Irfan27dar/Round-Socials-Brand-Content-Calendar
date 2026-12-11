@@ -30,7 +30,7 @@ H = [
      dict(dark="#0B0B0B", mid="#EB641D", light="#FFF7F0", accent="#FFD23F", font="'Satoshi', 'Helvetica Neue', sans-serif", caps=0)),
 ]
 # Paused clients: left off the calendar, nothing deleted (workbook tabs, artwork, comments and edits all stay). Remove a handle here and rebuild to bring it back.
-HIDDEN = {"kyshmyshdubai", "empress.balinese.massage", "mea.beauty.lounge"}  # mea: ads only, not social media (user, 5 Dec 2026)
+HIDDEN = {"kyshmyshdubai", "empress.balinese.massage", "mea.beauty.lounge", "element6.cc"}  # mea: ads only, not social media (user, 5 Dec 2026); element6: removed by user 11 Dec 2026
 FIRST_MONTH = "2026-12"
 # Story direction (goal, frames, sticker, how to post, tip): story-direction/out_<handle>.json, keyed "<YYYY-MM>_<handle>_sNN"
 import glob
