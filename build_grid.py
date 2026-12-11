@@ -105,9 +105,19 @@ last = dt.date.fromisoformat(out[-1]["key"] + "-01")
 nxt = (last.replace(day=28) + dt.timedelta(days=5)).replace(day=1)
 out.append({"key": nxt.strftime("%Y-%m"), "label": nxt.strftime("%B %Y"), "brands": []})  # next month, not planned yet
 
+# KEEP_DATA=1: reuse the posts/stories data already in grids/content-grids.html instead of the workbook, so a template or
+# ads change can ship without publishing teammates' unfinished workbook edits.
+if os.environ.get("KEEP_DATA"):
+    _s = open("grids/content-grids.html").read(); _i = _s.index("const MONTHS=") + len("const MONTHS=")
+    out = json.JSONDecoder().raw_decode(_s[_i:])[0]
+# Ad creatives tab (ads-only clients): ads.json from ads.py, palettes from H.
+_pal = {h: pal for h, _n, _ni, _sh, _f, pal in H}
+ads = json.load(open("ads.json")) if os.path.exists("ads.json") else []
+for _a in ads:
+    _a["pal"] = _pal[_a["handle"]]
 os.makedirs("grids", exist_ok=True)
 tpl = open("grid_template.html").read()
-page = tpl.replace("/*DATA*/", json.dumps(out, ensure_ascii=False))
+page = tpl.replace("/*DATA*/", json.dumps(out, ensure_ascii=False)).replace("/*ADS*/", json.dumps(ads, ensure_ascii=False))
 open("grids/content-grids.html", "w").write(page)
 # Stand-alone copy for static hosting (GitHub Pages etc.). Status, owners and comments only work inside Claude.
 note = '<p class="viewonly" style="margin:0 0 16px;font:700 12px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--fg);background:var(--chip);border:2px solid var(--ink);border-radius:999px;padding:8px 14px;display:inline-block">View only. To edit, comment or change status, open the <a href="https://claude.ai/artifact/XbTBMyXWMMZbrC9PeBaeob" style="color:inherit">team page in Claude</a>.</p>'

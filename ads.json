@@ -1,0 +1,332 @@
+[
+ {
+  "handle": "mea.beauty.lounge",
+  "name": "mea Beauty Lounge",
+  "niche": "Paid ads, boutique salon",
+  "campaigns": [
+   {
+    "name": "Festive Collection",
+    "note": "Set D, the paid-ad round: packages, prices and savings up front. Sage and ivory versions for A/B tests.",
+    "items": [
+     {
+      "id": "a01",
+      "t": "Static",
+      "title": "The Festive Edit, version 1",
+      "img": "ads/mea/01.jpg"
+     },
+     {
+      "id": "a02",
+      "t": "Static",
+      "title": "The Festive Edit, version 2",
+      "img": "ads/mea/02.jpg"
+     },
+     {
+      "id": "a03",
+      "t": "Static",
+      "title": "The Christmas Glow, version 1",
+      "img": "ads/mea/03.jpg"
+     },
+     {
+      "id": "a04",
+      "t": "Static",
+      "title": "The Christmas Glow, version 2",
+      "img": "ads/mea/04.jpg"
+     },
+     {
+      "id": "a05",
+      "t": "Static",
+      "title": "The Ultimate, version 1",
+      "img": "ads/mea/05.jpg"
+     },
+     {
+      "id": "a06",
+      "t": "Static",
+      "title": "The Ultimate, version 2",
+      "img": "ads/mea/06.jpg"
+     },
+     {
+      "id": "a07",
+      "t": "Static",
+      "title": "The Ultimate, version 3",
+      "img": "ads/mea/07.jpg"
+     },
+     {
+      "id": "a08",
+      "t": "Static",
+      "title": "Facial, version 1",
+      "img": "ads/mea/08.jpg"
+     },
+     {
+      "id": "a09",
+      "t": "Static",
+      "title": "Facial, version 2",
+      "img": "ads/mea/09.jpg"
+     },
+     {
+      "id": "a10",
+      "t": "Static",
+      "title": "Lashes, version 1",
+      "img": "ads/mea/10.jpg"
+     },
+     {
+      "id": "a11",
+      "t": "Static",
+      "title": "Lashes, version 2",
+      "img": "ads/mea/11.jpg"
+     }
+    ]
+   },
+   {
+    "name": "Christmas videos",
+    "note": "Three festive 9:16 ads from the salon's own footage.",
+    "items": [
+     {
+      "id": "a12",
+      "t": "Video",
+      "title": "Festive service showcase",
+      "img": "ads/mea/12.jpg",
+      "vid": "ads/mea/12.mp4",
+      "len": 24
+     },
+     {
+      "id": "a13",
+      "t": "Video",
+      "title": "The gift of mea",
+      "img": "ads/mea/13.jpg",
+      "vid": "ads/mea/13.mp4",
+      "len": 33
+     },
+     {
+      "id": "a14",
+      "t": "Video",
+      "title": "Split screens and the service tree",
+      "img": "ads/mea/14.jpg",
+      "vid": "ads/mea/14.mp4",
+      "len": 23
+     }
+    ]
+   },
+   {
+    "name": "Signature California Blonde",
+    "note": "Round 2 editorial statics and the five funnel videos (MOFU and BOFU).",
+    "items": [
+     {
+      "id": "a15",
+      "t": "Static",
+      "title": "Before and after",
+      "img": "ads/mea/15.jpg"
+     },
+     {
+      "id": "a16",
+      "t": "Static",
+      "title": "Root detail",
+      "img": "ads/mea/16.jpg"
+     },
+     {
+      "id": "a17",
+      "t": "Static",
+      "title": "Editorial",
+      "img": "ads/mea/17.jpg"
+     },
+     {
+      "id": "a18",
+      "t": "Static",
+      "title": "Meet Mehrnaz",
+      "img": "ads/mea/18.jpg"
+     },
+     {
+      "id": "a19",
+      "t": "Static",
+      "title": "Complimentary",
+      "img": "ads/mea/19.jpg"
+     },
+     {
+      "id": "a20",
+      "t": "Static",
+      "title": "Magazine",
+      "img": "ads/mea/20.jpg"
+     },
+     {
+      "id": "a21",
+      "t": "Video",
+      "title": "MOFU: Expertise (44s)",
+      "img": "ads/mea/21.jpg",
+      "vid": "ads/mea/21.mp4",
+      "len": 44
+     },
+     {
+      "id": "a22",
+      "t": "Video",
+      "title": "MOFU: Expertise, short (20s)",
+      "img": "ads/mea/22.jpg",
+      "vid": "ads/mea/22.mp4",
+      "len": 21
+     },
+     {
+      "id": "a23",
+      "t": "Video",
+      "title": "MOFU: Come with me (43s)",
+      "img": "ads/mea/23.jpg",
+      "vid": "ads/mea/23.mp4",
+      "len": 43
+     },
+     {
+      "id": "a24",
+      "t": "Video",
+      "title": "BOFU: Introducing (24s)",
+      "img": "ads/mea/24.jpg",
+      "vid": "ads/mea/24.mp4",
+      "len": 24
+     },
+     {
+      "id": "a25",
+      "t": "Video",
+      "title": "BOFU: Retargeting (16s)",
+      "img": "ads/mea/25.jpg",
+      "vid": "ads/mea/25.mp4",
+      "len": 16
+     }
+    ]
+   },
+   {
+    "name": "Service ads",
+    "note": "Highlights and Healthy Hair Reset video ads.",
+    "items": [
+     {
+      "id": "a26",
+      "t": "Video",
+      "title": "Highlights",
+      "img": "ads/mea/26.jpg",
+      "vid": "ads/mea/26.mp4",
+      "len": 25
+     },
+     {
+      "id": "a27",
+      "t": "Video",
+      "title": "Healthy Hair Reset",
+      "img": "ads/mea/27.jpg",
+      "vid": "ads/mea/27.mp4",
+      "len": 23
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "handle": "empress.balinese.massage",
+  "name": "Empress Balinese Massage",
+  "niche": "Paid ads, home massage",
+  "campaigns": [
+   {
+    "name": "Date Night",
+    "note": "Set 4, the photo-led round.",
+    "items": [
+     {
+      "id": "a01",
+      "t": "Static",
+      "title": "Greeting",
+      "img": "ads/empress/01.jpg"
+     },
+     {
+      "id": "a02",
+      "t": "Static",
+      "title": "Swans",
+      "img": "ads/empress/02.jpg"
+     },
+     {
+      "id": "a03",
+      "t": "Static",
+      "title": "Side by side",
+      "img": "ads/empress/03.jpg"
+     },
+     {
+      "id": "a04",
+      "t": "Static",
+      "title": "Switch off",
+      "img": "ads/empress/04.jpg"
+     },
+     {
+      "id": "a05",
+      "t": "Static",
+      "title": "Gallery print",
+      "img": "ads/empress/05.jpg"
+     },
+     {
+      "id": "a06",
+      "t": "Static",
+      "title": "Mosaic",
+      "img": "ads/empress/06.jpg"
+     }
+    ]
+   },
+   {
+    "name": "All services videos",
+    "note": "Two 9:16 ads that walk through the treatments, with Google reviews and the booking card.",
+    "items": [
+     {
+      "id": "a07",
+      "t": "Video",
+      "title": "What does your body need? (26s)",
+      "img": "ads/empress/07.jpg",
+      "vid": "ads/empress/07.mp4",
+      "len": 26
+     },
+     {
+      "id": "a08",
+      "t": "Video",
+      "title": "The spa that comes to you (36s)",
+      "img": "ads/empress/08.jpg",
+      "vid": "ads/empress/08.mp4",
+      "len": 36
+     }
+    ]
+   },
+   {
+    "name": "Inside the body",
+    "note": "The skin turns see-through under the therapist's hands to show what each massage does.",
+    "items": [
+     {
+      "id": "a09",
+      "t": "Video",
+      "title": "Combined A: hot stone, deep tissue, reflexology (28s)",
+      "img": "ads/empress/09.jpg",
+      "vid": "ads/empress/09.mp4",
+      "len": 28
+     },
+     {
+      "id": "a10",
+      "t": "Video",
+      "title": "Combined B: madero, lymphatic, reflexology (28s)",
+      "img": "ads/empress/10.jpg",
+      "vid": "ads/empress/10.mp4",
+      "len": 28
+     },
+     {
+      "id": "a11",
+      "t": "Video",
+      "title": "Deep tissue (20s)",
+      "img": "ads/empress/11.jpg",
+      "vid": "ads/empress/11.mp4",
+      "len": 20
+     },
+     {
+      "id": "a12",
+      "t": "Video",
+      "title": "Foot reflexology (19s)",
+      "img": "ads/empress/12.jpg",
+      "vid": "ads/empress/12.mp4",
+      "len": 19
+     },
+     {
+      "id": "a13",
+      "t": "Video",
+      "title": "Hot stone (18s)",
+      "img": "ads/empress/13.jpg",
+      "vid": "ads/empress/13.mp4",
+      "len": 18
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -215,6 +215,17 @@ select:disabled{cursor:not-allowed}
 .ftag{position:absolute;top:6px;left:6px;display:flex;align-items:center;gap:4px;font:700 9.5px var(--ui);letter-spacing:.06em;text-transform:uppercase;color:#fff;border-radius:999px;padding:3px 7px 3px 6px;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.25);z-index:1}
 .ftag .ic{width:10px;height:10px}
 .ftag.Reel{background:#EB641D}.ftag.Static{background:#0B0B0B}.ftag.Carousel{background:#2b5fd9}
+.camp{margin:0 0 26px}.camp h3{font:700 15px var(--ui);margin:0 0 2px}.camp>p{font:400 13px var(--ui);color:var(--muted);margin:0 0 10px;max-width:62ch}
+.adg{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.adt{position:relative;border:2px solid var(--ink);border-radius:8px;padding:0;overflow:hidden;background:var(--b-dark);cursor:pointer;aspect-ratio:4/5;display:block;box-shadow:3px 3px 0 var(--ink)}
+.adt.Video{aspect-ratio:9/16}.adt img{width:100%;height:100%;object-fit:cover;display:block}
+.adt[aria-pressed=true]{outline:3px solid var(--b-accent);outline-offset:2px}
+.adt .ln{position:absolute;right:6px;top:6px;font:700 10px var(--mono);background:rgba(11,11,11,.78);color:#fff;border-radius:999px;padding:3px 7px}
+.adt .bd{position:absolute;left:6px;bottom:6px;margin:0}
+.adt.apdim{opacity:.3}
+.adprev{width:min(100%,300px);border-radius:10px;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);overflow:hidden;margin:0 0 16px;background:#000}
+.adprev img,.adprev video{width:100%;display:block}
+body.adsmode label[for="month"],body.adsmode #month{display:none}
 .tile:not(.img) .meta .ic{display:none}.tile:not(.img) .meta{justify-content:flex-end}
 .detail .share{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 14px}
 .sharemsg{font:500 12px var(--ui);color:var(--muted)}
@@ -239,6 +250,7 @@ label.btn[aria-disabled=true]{opacity:.55;pointer-events:none}
         <button id="v-grid" aria-pressed="true">Grid</button>
         <button id="v-cal" aria-pressed="false">Calendar</button>
         <button id="v-st" aria-pressed="false">Stories</button>
+        <button id="v-ads" aria-pressed="false">Ad creatives</button>
       </div>
     </div>
   </div>
@@ -249,18 +261,19 @@ label.btn[aria-disabled=true]{opacity:.55;pointer-events:none}
 </div>
 <script>
 const MONTHS=/*DATA*/;
+const ADS=/*ADS*/;
 const FLABEL={Reel:'Reel',Static:'Post',Carousel:'Carousel'};
 const ICON={Reel:'<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>',Carousel:'<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="4.5" width="9" height="9" rx="1.5" fill="currentColor"/><path d="M5 2.5h7.5A1.5 1.5 0 0 1 14 4v7.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',Static:'<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function lum(h){const n=parseInt(h.slice(1),16);return (0.299*(n>>16)+0.587*((n>>8)&255)+0.114*(n&255))/255}
 const $=id=>document.getElementById(id);
 const nav=$('nav'), view=$('view'), monthSel=$('month');
-let mi=0, cur=0, mode='grid', sel={}, curB=null, curD=null, curKey=null;
+let mi=0, cur=0, mode='grid', sel={}, curB=null, curD=null, curKey=null, acur=0;
 function store(k,v){try{localStorage.setItem(k,v)}catch(_){}}
 function load(k){try{return localStorage.getItem(k)}catch(_){return null}}
 function month(){return MONTHS[mi]}
 function drawMonths(){monthSel.innerHTML=MONTHS.map((m,i)=>`<option value="${i}">${esc(m.label)}${m.brands.length?'':' (not planned yet)'}</option>`).join('');monthSel.value=mi}
-function drawNav(){const b=month().brands;nav.hidden=!b.length;nav.innerHTML=b.map((x,i)=>`<button role="tab" aria-selected="${i===cur}" data-i="${i}"><i style="background:${x.pal.mid}"></i>@${esc(x.handle)}</button>`).join('')}
+function drawNav(){if(mode==='ads'){nav.hidden=!ADS.length;nav.innerHTML=ADS.map((x,i)=>`<button role="tab" aria-selected="${i===acur}" data-i="${i}"><i style="background:${x.pal.mid}"></i>@${esc(x.handle)}</button>`).join('');return}const b=month().brands;nav.hidden=!b.length;nav.innerHTML=b.map((x,i)=>`<button role="tab" aria-selected="${i===cur}" data-i="${i}"><i style="background:${x.pal.mid}"></i>@${esc(x.handle)}</button>`).join('')}
 function refList(a){return a.length?`<ul class="refs">${a.map(r=>`<li><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.u.replace('https://www.','').replace(/\/$/,''))}</a> <small>${esc(r.t)}</small></li>`).join('')}</ul>`:'<p>None yet</p>'}
 const ARROW=p=>`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${p}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const hasMedia=d=>d.f==='Reel'?!!d.vid:d.f==='Carousel'&&!!(d.slides&&d.slides.length);
@@ -305,7 +318,32 @@ function storiesView(b,si){
   const list=`<div><div class="types">${Object.keys(cnt).map(k=>`<span class="pill">${cnt[k]} × ${esc(k)}</span>`).join('')}</div>${Object.keys(weeks).sort().map(k=>`<div class="week"><h3>Week of ${esc(fmt(k,{day:'numeric',month:'long'}))}</h3>${weeks[k].map(([s,i])=>{const p=postDay[s.iso];return `<button class="srow${p?' has':''}" data-s="${i}" aria-pressed="${i===si}"><span class="dt">${esc(fmt(s.iso,{weekday:'short',day:'numeric',month:'short'}))}</span><span class="ty">${esc(s.t)}</span><span class="wh">${s.img?`<img class="sth" src="${esc(s.img)}" alt="" loading="lazy">`:''}${esc(s.w)}${p?`<small>Same day as feed post ${p.n}: ${esc(p.h)}</small>`:''}<span class="bd" data-bdk="${esc(skey(b,i))}"></span></span></button>`}).join('')}</div>`).join('')}<p class="note">One story a day. Each type is a reusable template, so the team designs it once per brand and refills it. Select a story to set its status, owner and due date or to comment.</p></div>`;
   const side=`<aside class="detail" aria-live="polite"><div class="sprev${cur.img||cur.vid?' has':''}">${cur.vid?`<video src="${esc(cur.vid)}" controls playsinline preload="none"${cur.img?` poster="${esc(cur.img)}"`:''} aria-label="Video for story ${si}"></video>`:cur.img?`<img src="${esc(cur.img)}" alt="Artwork for story ${si}">`:`<span class="bar"></span><span class="st">${esc(cur.txt||cur.t)}</span><span class="sn">No artwork yet</span>`}</div><div class="work" id="work"></div><div class="k">Story ${si} · ${esc(fmt(cur.iso,{weekday:'short',day:'numeric',month:'short'}))}${cur.edited?' · edited on this page':''}</div><h3>${esc(cur.t)}</h3>${cur.txt?`<div class="k">On-screen text</div><p>${esc(cur.txt)}</p>`:''}<div class="k">What it is</div><p>${esc(cur.w)}</p>${dirHtml(cur.dir)}${cp?`<div class="k">Same-day feed post</div><p>Post ${cp.n}: ${esc(cp.h)}</p>`:''}</aside>`;
   return `<div class="cols">${list}${side}</div>`}
+const akey=(b,id)=>`ads_${b.handle}_${id}`;
+const adItems=b=>b.campaigns.flatMap(c=>c.items.map(it=>({...it,camp:c.name})));
+function adsView(b,id){
+  const all=adItems(b), it=all.find(x=>x.id===id)||all[0];
+  const list=`<div>${b.campaigns.map(c=>`<div class="camp"><h3>${esc(c.name)}</h3><p>${esc(c.note)} ${c.items.length} creative${c.items.length>1?'s':''}.</p><div class="adg">${c.items.map(x=>`<button class="adt ${x.t}" data-a="${esc(x.id)}" aria-pressed="${x.id===it.id}" aria-label="${esc(c.name)}: ${esc(x.title)}, ${x.t==='Video'?'video':'static'}"><img src="${esc(x.img)}" alt="" loading="lazy"><span class="ftag ${x.t==='Video'?'Reel':'Static'}">${ICON[x.t==='Video'?'Reel':'Static']}${x.t==='Video'?'Video':'Static'}</span>${x.len?`<span class="ln">${x.len}s</span>`:''}<span class="bd" data-bdk="${esc(akey(b,x.id))}"></span></button>`).join('')}</div></div>`).join('')}<p class="note">Paid ads only: these brands have no feed or stories plan. Select a creative to see it full size, approve it or leave a comment.</p></div>`;
+  const side=`<aside class="detail" aria-live="polite"><div class="adprev">${it.vid?`<video src="${esc(it.vid)}" controls playsinline preload="none" poster="${esc(it.img)}" aria-label="${esc(it.title)}"></video>`:`<img src="${esc(it.img)}" alt="${esc(it.title)}">`}</div><div class="work" id="work"></div><div class="k">${esc(it.camp)} · ${it.t==='Video'?`Video, ${it.len}s`:'Static, 4:5'}</div><h3>${esc(it.title)}</h3></aside>`;
+  return [`<div class="cols">${list}${side}</div>`,it]}
+function drawAds(){
+  document.body.classList.add('adsmode');
+  $('title').textContent='Ad creatives';
+  if(!ADS.length){curB=curD=curKey=null;view.innerHTML='<div class="empty"><b>No ad creatives yet</b></div>';return}
+  if(acur>=ADS.length)acur=0;
+  const b=ADS[acur], p=b.pal, all=adItems(b);
+  $('lede').textContent='Finished paid-ad creatives for the ads-only clients, latest round of each campaign. Not tied to a month.';
+  view.style.cssText=`--b-dark:${p.dark};--b-mid:${p.mid};--b-light:${p.light};--b-accent:${p.accent};--b-onmid:${lum(p.mid)>0.6?p.dark:p.light};--bf:${p.font}`;
+  view.className=p.caps?'caps':'';
+  const nv=all.filter(x=>x.t==='Video').length, mix=`<span>${all.length-nv} statics</span><span>${nv} videos</span><span>${b.campaigns.length} campaigns</span>`;
+  const oldV=view.querySelector('.adprev video'), wasOn=!!oldV&&!oldV.paused;
+  const [html,it]=adsView(b,sel['a'+acur]);
+  view.innerHTML=`<div class="head"><div class="avatar" style="background:${p.dark};color:${p.light};font-family:${p.font}">${esc(b.name[0])}</div><div><h2>@${esc(b.handle)}</h2><p>${esc(b.name)} · ${esc(b.niche)}</p></div><div class="mix">${mix}</div></div><div class="stsum" id="stsum"></div>${html}`;
+  const nV=view.querySelector('.adprev video'); if(oldV&&nV&&oldV.getAttribute('src')===nV.getAttribute('src')){nV.replaceWith(oldV);if(wasOn)oldV.play().catch(()=>{})}
+  curB={...b,posts:[],stories:[],ads:all}; curD=null; curKey=akey(b,it.id); refreshLive()}
 function draw(){
+  $('v-ads').setAttribute('aria-pressed',mode==='ads');
+  if(mode==='ads'){$('v-grid').setAttribute('aria-pressed',false);$('v-cal').setAttribute('aria-pressed',false);$('v-st').setAttribute('aria-pressed',false);drawAds();return}
+  document.body.classList.remove('adsmode');
   const m=month(); $('title').textContent=m.label+' content plan';
   $('v-grid').setAttribute('aria-pressed',mode==='grid'); $('v-cal').setAttribute('aria-pressed',mode==='cal'); $('v-st').setAttribute('aria-pressed',mode==='stories');
   if(!m.brands.length){curB=curD=curKey=null;$('lede').textContent='';view.removeAttribute('style');view.innerHTML=`<div class="empty"><b>No calendar yet for ${esc(m.label)}</b>It will appear here once that month is planned in the workbook.</div>`;return}
@@ -328,8 +366,9 @@ monthSel.addEventListener('change',()=>{mi=+monthSel.value;store('plan-month',mo
 $('v-grid').addEventListener('click',()=>{mode='grid';store('plan-view',mode);redraw(true)});
 $('v-cal').addEventListener('click',()=>{mode='cal';store('plan-view',mode);redraw(true)});
 $('v-st').addEventListener('click',()=>{mode='stories';store('plan-view',mode);redraw(true)});
-nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;confirmAll=false;store('plan-tab',cur);redraw()});
-view.addEventListener('click',e=>{const af=e.target.closest('.apf');if(af){apprFilter=apprFilter===af.dataset.apf?null:af.dataset.apf;updateBadges();return}const r=e.target.closest('.srow');if(r){sel['s'+mi+':'+cur]=+r.dataset.s;redraw(true);return}const t=e.target.closest('.tile,.post');if(!t)return;sel[mi+':'+cur]=+t.dataset.n;redraw(true);
+$('v-ads').addEventListener('click',()=>{mode='ads';store('plan-view',mode);redraw(true)});
+nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(mode==='ads'){acur=+b.dataset.i;confirmAll=false;store('plan-adtab',acur);redraw();return}cur=+b.dataset.i;confirmAll=false;store('plan-tab',cur);redraw()});
+view.addEventListener('click',e=>{const af=e.target.closest('.apf');if(af){apprFilter=apprFilter===af.dataset.apf?null:af.dataset.apf;updateBadges();return}const at=e.target.closest('.adt');if(at){sel['a'+acur]=at.dataset.a;redraw(true);const a=view.querySelector('.detail'),y=a.getBoundingClientRect().top;if(y>innerHeight*.6||y<0)a.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth',block:'start'});return}const r=e.target.closest('.srow');if(r){sel['s'+mi+':'+cur]=+r.dataset.s;redraw(true);return}const t=e.target.closest('.tile,.post');if(!t)return;sel[mi+':'+cur]=+t.dataset.n;redraw(true);
   const a=view.querySelector('.detail'), y=a.getBoundingClientRect().top; if(y>innerHeight*.6||y<0)a.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth',block:'start'})});
 
 /* ---------- shared workflow state (db capability): posts/<key> = {status, owner, due}; comments/<id> = {post, by, text, at} ---------- */
@@ -347,7 +386,7 @@ let apprFilter=null;
 let confirmAll=false;
 view.addEventListener('click',e=>{const b=e.target.closest('[data-apall]');if(!b||!curB)return;e.stopPropagation();const v=b.dataset.apall;
   if(v==='ask'){confirmAll=true;updateBadges();return} confirmAll=false;
-  if(v==='yes'){const keys=mode==='stories'?curB.stories.map(x=>skey(curB,x.i)):curB.posts.map(p=>pkey(curB,p.n)); keys.filter(k=>apprOf(k)==='pending').forEach(k=>setAppr(k,'approved'))}
+  if(v==='yes'){const keys=mode==='ads'?curB.ads.map(x=>akey(curB,x.id)):mode==='stories'?curB.stories.map(x=>skey(curB,x.i)):curB.posts.map(p=>pkey(curB,p.n)); keys.filter(k=>apprOf(k)==='pending').forEach(k=>setAppr(k,'approved'))}
   updateBadges()},true);
 /* ---------- reorder: the grid's dates stay in their slots and the posts move between them ---------- */
 const canMove=()=>!!db&&canWrite!==false&&!editing;
@@ -386,9 +425,9 @@ function badgeHtml(key){const s=ST[statusOf(key)], n=commentsOf(key).length, sho
   return `<span class="ap ${a}" style="--st:var(${a==='approved'?'--ok':a==='rejected'?'--bad':'--warn'})"><i></i>${a==='approved'?'Approved':a==='rejected'?'Rejected':'Pending'}</span>`+(show&&s[0]!=='approved'&&s[0]!=='rejected'?`<span style="--st:var(${s[2]})"><i></i>${esc(s[1])}</span>`:'')+(n?`<span>${n} comment${n>1?'s':''}</span>`:'')}
 function updateBadges(){if(!curB)return;view.querySelectorAll('[data-bd]').forEach(x=>{const k=pkey(curB,+x.dataset.bd);x.innerHTML=db?badgeHtml(k):'';const t=x.closest('button');if(t){t.classList.toggle('apdim',!!(db&&apprFilter&&apprOf(k)!==apprFilter));t.classList.toggle('rej',!!(db&&apprOf(k)==='rejected'))}});view.querySelectorAll('[data-bdk]').forEach(x=>{x.innerHTML=db?badgeHtml(x.dataset.bdk):'';const t=x.closest('button');if(t){t.classList.toggle('apdim',!!(db&&apprFilter&&apprOf(x.dataset.bdk)!==apprFilter));t.classList.toggle('rej',!!(db&&apprOf(x.dataset.bdk)==='rejected'))}});
   const box=$('stsum'); if(!box)return; if(!db){box.innerHTML='';return}
-  const cnt={}; if(mode==='stories')curB.stories.forEach(x=>{const s=statusOf(skey(curB,x.i));cnt[s]=(cnt[s]||0)+1}); else curB.posts.forEach(p=>{const s=statusOf(pkey(curB,p.n));cnt[s]=(cnt[s]||0)+1});
-  const keys=mode==='stories'?curB.stories.map(x=>skey(curB,x.i)):curB.posts.map(p=>pkey(curB,p.n)), na=keys.filter(k=>apprOf(k)==='approved').length, nr=keys.filter(k=>apprOf(k)==='rejected').length;
-  box.innerHTML=[['approved',na,'--ok','approved'],['pending',keys.length-na-nr,'--warn','pending'],...(nr?[['rejected',nr,'--bad','rejected']]:[])].map(([v,n,c,l])=>`<button class="pill apf" data-apf="${v}" aria-pressed="${apprFilter===v}" title="Show only ${l} posts" style="--st:var(${c})"><i></i>${n} ${l}</button>`).join('')+'<span class="apsep"></span>'+STATUSES.filter(s=>cnt[s[0]]&&s[0]!=='approved'&&s[0]!=='rejected').map(s=>`<span class="pill" style="--st:var(${s[2]})"><i></i>${cnt[s[0]]} ${esc(s[1].toLowerCase())}</span>`).join('')+(()=>{const pend=keys.filter(k=>apprOf(k)==='pending').length, what=mode==='stories'?'stories':'posts'; if(canWrite===false||!pend){confirmAll=false;return ''}
+  const cnt={}; if(mode==='ads')curB.ads.forEach(x=>{const s=statusOf(akey(curB,x.id));cnt[s]=(cnt[s]||0)+1}); else if(mode==='stories')curB.stories.forEach(x=>{const s=statusOf(skey(curB,x.i));cnt[s]=(cnt[s]||0)+1}); else curB.posts.forEach(p=>{const s=statusOf(pkey(curB,p.n));cnt[s]=(cnt[s]||0)+1});
+  const keys=mode==='ads'?curB.ads.map(x=>akey(curB,x.id)):mode==='stories'?curB.stories.map(x=>skey(curB,x.i)):curB.posts.map(p=>pkey(curB,p.n)), na=keys.filter(k=>apprOf(k)==='approved').length, nr=keys.filter(k=>apprOf(k)==='rejected').length;
+  box.innerHTML=[['approved',na,'--ok','approved'],['pending',keys.length-na-nr,'--warn','pending'],...(nr?[['rejected',nr,'--bad','rejected']]:[])].map(([v,n,c,l])=>`<button class="pill apf" data-apf="${v}" aria-pressed="${apprFilter===v}" title="Show only ${l} posts" style="--st:var(${c})"><i></i>${n} ${l}</button>`).join('')+'<span class="apsep"></span>'+STATUSES.filter(s=>cnt[s[0]]&&s[0]!=='approved'&&s[0]!=='rejected').map(s=>`<span class="pill" style="--st:var(${s[2]})"><i></i>${cnt[s[0]]} ${esc(s[1].toLowerCase())}</span>`).join('')+(()=>{const pend=keys.filter(k=>apprOf(k)==='pending').length, what=mode==='ads'?'ads':mode==='stories'?'stories':'posts'; if(canWrite===false||!pend){confirmAll=false;return ''}
     return confirmAll?`<span class="apall"><span>Approve all ${pend} pending ${what} for @${esc(curB.handle)}?</span><button type="button" class="btn pri" data-apall="yes">Yes, approve all</button><button type="button" class="btn" data-apall="no">Cancel</button></span>`:`<span class="apall"><button type="button" class="btn pri" data-apall="ask" title="Mark every pending ${what.slice(0,-1)} on this account as approved">✓ Approve all ${what}</button></span>`})()}
 async function fillNames(root){if(!user)return;const nodes=[...root.querySelectorAll('[data-uid]')], ids=[...new Set(nodes.map(n=>n.dataset.uid))];if(!ids.length)return;
   const ps=await user.profiles(ids);nodes.forEach(n=>{const p=ps[n.dataset.uid];n.textContent=(p&&p.name)||'Someone'})}
@@ -434,8 +473,8 @@ function renderWork(force){
   const cs=commentsOf(key);
   const list=el('ul',{class:'thread'},cs.map(c=>el('li',{},[el('div',{class:'who'},[el('span',{},[c.by?el('span',{'data-uid':c.by,text:'…'}):el('span',{text:'Someone'}),document.createTextNode(' · '+when(c.at))]),
     (!ro&&me&&me.id&&c.by===me.id)&&el('button',{class:'del',text:confirmDel===c.id?'Confirm delete':'Delete',onclick:()=>{if(confirmDel===c.id)delComment(c.id);else{confirmDel=c.id;renderWork()}}})]),el('p',{text:c.text})])));
-  const ta=el('textarea',{id:'w-comment',placeholder:mode==='stories'?'Add a comment on this story':'Add a comment on this post',maxlength:'2000',disabled:ro,oninput:e=>{draft[key]=e.target.value}});ta.value=draft[key]||'';
-  box.append(el('div',{class:'fld'},[el('h4',{text:cs.length?`Comments (${cs.length})`:'Comments'}),cs.length?list:el('p',{class:'msg',text:mode==='stories'?'No comments on this story yet.':'No comments on this post yet.'}),ta,
+  const ta=el('textarea',{id:'w-comment',placeholder:mode==='ads'?'Add a comment on this ad':mode==='stories'?'Add a comment on this story':'Add a comment on this post',maxlength:'2000',disabled:ro,oninput:e=>{draft[key]=e.target.value}});ta.value=draft[key]||'';
+  box.append(el('div',{class:'fld'},[el('h4',{text:cs.length?`Comments (${cs.length})`:'Comments'}),cs.length?list:el('p',{class:'msg',text:mode==='ads'?'No comments on this ad yet.':mode==='stories'?'No comments on this story yet.':'No comments on this post yet.'}),ta,
     !ro&&el('div',{class:'row'},[el('button',{class:'btn pri',text:'Post comment',onclick:()=>addComment(key,ta.value)})])]));
   if(ro)box.append(el('p',{class:'msg',text:'You have view access: you can read status and comments but not change them.'}));
   if(writeErr)box.append(el('p',{class:'msg err',text:writeErr}));
@@ -547,7 +586,7 @@ function renderMedia(box,key,ro){
   if(mediaMsg[key])kids.push(el('p',{class:'msg',role:'status',text:mediaMsg[key]}));
   if(kids.length)box.append(el('div',{class:'fld'},[el('h4',{text:reel?'Reel':'Carousel slides'}),...kids]))}
 function renderEdit(box,key,ro){
-  if(ro||liveState==='off')return;
+  if(ro||liveState==='off'||mode==='ads')return;
   if(editing!==key){
     box.append(el('div',{class:'row'},[el('button',{class:'btn',text:mode==='stories'?'Edit story':'Edit content',onclick:()=>startEdit(key)}),
       mode!=='stories'?el('button',{class:'btn',text:'Add post',onclick:addPost}):el('button',{class:'btn',text:'Add story',onclick:addStory}),
@@ -606,7 +645,7 @@ view.addEventListener('click',async e=>{const btn=e.target.closest('[data-share]
   say(await copyText(txt+'\n\n'+url)?'Post details and link copied, ready to paste':'Could not copy. Link: '+url)},true);
 function openFromLink(){const h=new URLSearchParams(location.hash.slice(1)).get('post');if(!h)return false;
   const [mk,hd,n]=h.split('/'), m=MONTHS.findIndex(x=>x.key===mk);if(m<0)return false; const bi=MONTHS[m].brands.findIndex(x=>x.handle===hd);if(bi<0)return false;
-  mi=m;cur=bi;if(mode==='stories')mode='grid';sel[mi+':'+cur]=+n;return true}
+  mi=m;cur=bi;if(mode==='stories'||mode==='ads')mode='grid';sel[mi+':'+cur]=+n;return true}
 window.addEventListener('hashchange',()=>{if(openFromLink()){drawMonths();redraw();setTimeout(()=>{const x=view.querySelector('.detail');x&&x.scrollIntoView({block:'start'})},50)}});
-(function init(){const k=load('plan-month'), i=MONTHS.findIndex(m=>m.key===k); mi=i>=0?i:0; {const v=load('plan-view'); if(v==='cal'||v==='stories')mode=v} const t=load('plan-tab'); if(t!==null&&+t>=0)cur=+t; const linked=openFromLink(); drawMonths(); drawNav(); draw(); if(linked)setTimeout(()=>{const x=view.querySelector('.detail');x&&x.scrollIntoView({block:'start'})},80)})();
+(function init(){const k=load('plan-month'), i=MONTHS.findIndex(m=>m.key===k); mi=i>=0?i:0; {const v=load('plan-view'); if(v==='cal'||v==='stories'||v==='ads')mode=v; const a=load('plan-adtab'); if(a!==null&&+a>=0)acur=+a} const t=load('plan-tab'); if(t!==null&&+t>=0)cur=+t; const linked=openFromLink(); drawMonths(); drawNav(); draw(); if(linked)setTimeout(()=>{const x=view.querySelector('.detail');x&&x.scrollIntoView({block:'start'})},80)})();
 </script>
