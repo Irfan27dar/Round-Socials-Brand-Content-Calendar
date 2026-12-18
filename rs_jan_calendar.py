@@ -23,6 +23,15 @@ X = {  # post: pillar, headline, concept, check before posting
  11: ("Teach", "Interview your agency", "Five questions to ask before you hire an agency. DM keyword ROUND.", "Question four says the client owns the footage and the ad account. Only post if Round Social works that way."),
  12: ("Client work", "Round magazine: the details issue", "Magazine cover parody with Floarea flowers over the title.", "Floarea: client OK needed."),
  13: ("Teach", "Valentine's falls in Ramadan this year", "Four ways to change a Valentine's plan: warm tone, gifts, family, after sunset.", "Floarea: client OK needed. Check the 'shot by Round Social' credit."),
+ # Tue/Thu set from the RS - CLIENTS Drive + Haneefa's references + the team's "Ads content text" sheet (18 Dec)
+ 14: ("Behind the scenes", "What you see. What we see.", "Our real set on one side, the finished picture pinned on top. Crew photos from the Floarea and Biryaniwalla shoots in the Drive.", "OK needed from Floarea, Biryaniwalla, the model and the crew. The dinner photo and the light photo are from the same restaurant, not proven to be the same day."),
+ 15: ("Teach", "Your content is pretty. So why isn't it selling?", "The team's own line from the 'RS - Ads content text' sheet, turned into three reasons. DM keyword PRETTY.", "The likes and orders numbers on the cover are made up as an example. Someone has to answer the PRETTY DMs."),
+ 16: ("Culture", "Things you'll hear on our shoots", "Five lines over real crew photos from the Drive: kitchen, garden wall, Ronin, sunset, camera screen.", "The quotes are jokes, not real ones. Crew, model, Aurique and Biryaniwalla: OK needed."),
+ 17: ("Teach", "Your customers are asking AI. Does it know you?", "The team's SEO, GEO and AEO idea, in plain words, with three things to fix first.", None),
+ 18: ("Teach", "You asked. We answered.", "Haneefa's question-bubble reference in our own look: one question each on ads, PR, SEO and social.", "Crew and chef in the cover photo: OK needed. Make sure the answers match what the team tells clients."),
+ 19: ("Client work", "308,613 views, and the part most agencies skip", "Real Instagram numbers from the Drive screenshots (1 to 30 June 2026), with the ads share shown openly.", "The client isn't named, but still get their OK. The top reel was a collab, so say so if anyone asks."),
+ 20: ("Client work", "Good brands get noticed. Smart brands get featured.", "The team's PR line with three real headlines about our clients.", "Both Khaleej Times pieces are in its KT Network section. Check if they were paid, and that Honeypot and Two Guys are happy to be shown."),
+ 21: ("Opinion", "Your problem. Our job.", "Haneefa's chat-bubble reference: three problems owners bring us and our short answer.", "Crew photo: OK needed."),
 }
 src = open("rs-jan/finish.py").read(); ns = {}
 exec(src[src.index("P=["):src.index("shutil.rmtree")], ns)
