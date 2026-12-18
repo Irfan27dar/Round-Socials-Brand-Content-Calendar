@@ -1,0 +1,117 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:PF;src:url("fonts/PlayfairDisplay[wght].ttf");font-weight:400 900}
+@font-face{font-family:PF;font-style:italic;src:url("fonts/PlayfairDisplay-Italic[wght].ttf");font-weight:400 900}
+@font-face{font-family:SA;src:url(fonts/satoshi-500.woff2);font-weight:500}
+@font-face{font-family:SA;src:url(fonts/satoshi-700.woff2);font-weight:700}
+@font-face{font-family:SA;src:url(fonts/satoshi-900.woff2);font-weight:900}
+*{box-sizing:border-box;margin:0}body{background:#777;font-variant-numeric:lining-nums}
+:root{--o:#F0641E;--k:#141312;--c:#F1ECE3}
+.s{position:relative;width:1080px;height:1440px;overflow:hidden;background:var(--c);color:var(--k);font-family:SA;font-weight:500;margin-bottom:20px}
+.ph{position:absolute;inset:0;background-size:cover}
+.bw{filter:grayscale(1) contrast(1.05)}
+.sh{position:absolute;inset:0}
+h1,h2{font-family:PF;font-weight:500;letter-spacing:-.022em;line-height:1.02;text-wrap:balance}
+i{font-style:italic;color:var(--o);font-weight:500;letter-spacing:-.03em}
+h1{font-size:136px}h2{font-size:104px}
+p{font-size:38px;line-height:1.36;text-wrap:pretty}
+.t{position:absolute;left:84px;right:84px}
+.logo{position:absolute;top:70px;left:50%;width:104px;transform:translateX(-50%)}
+.n{font:italic 500 46px PF;color:var(--o);margin-bottom:18px}
+.w{color:#fff}.w i,.w .n{color:#FF8A45}
+.on i{color:#fff}
+.sw{position:absolute;right:84px;bottom:74px;font-size:30px;font-weight:700}
+</style><body><script>
+const out=[];const L=c=>`<img class=logo src=img/logo_${c}.png>`;
+const S=(id,h,cls='',st='')=>out.push(`<div class="s ${cls}" id="${id}" style="${st}">${h}</div>`);
+// photo slide: o={pos,size,shade,where(top px or bottom px),dark}
+const P=(id,img,html,o={})=>{const w=o.ink?'':'w',side=o.b!=null?`bottom:${o.b}px`:`top:${o.t??210}px`;
+ const a=o.a??.62,c=o.ink?'244,240,233':'14,11,9';
+ const sh=o.b!=null?`linear-gradient(0deg,rgba(${c},${a}) 0,rgba(${c},${a*.8}) ${o.h??34}%,rgba(${c},0) ${(o.h??34)+28}%)`:`linear-gradient(180deg,rgba(${c},${a}) 0,rgba(${c},${a*.8}) ${o.h??34}%,rgba(${c},0) ${(o.h??34)+28}%)`;
+ S(id,`<div class="ph ${o.bw?'bw':''}" style="background-image:url(img/${img}.jpg);background-position:${o.pos||'50% 50%'};background-size:${o.size||'cover'}"></div><div class=sh style="background:${sh}"></div>${o.logo?L(o.ink?'k':'w'):''}<div class=t style="${side};${o.al?'text-align:'+o.al:''}">${html}</div>${o.sw?'<div class=sw>Swipe →</div>':''}`,w)};
+const st=(n,h,p)=>`<div class=n>${n}</div><h2>${h}</h2><p style="margin-top:28px">${p}</p>`;
+
+// 01 hello january
+S('01',`<div style="position:absolute;left:0;right:0;top:56px;text-align:center;color:var(--o);font:900 238px/1 PF;letter-spacing:-.05em;transform:scaleY(2.5);transform-origin:top;white-space:nowrap" id=jan>JANUARY</div>
+<img src=img/cut_model_hips.png style="position:absolute;bottom:0;left:50%;height:1080px;transform:translateX(-50%);filter:grayscale(1) contrast(1.08)">
+<div class=t style="left:64px;bottom:88px;right:auto;font:500 46px/1.1 PF">New year.</div><div class=t style="right:56px;left:auto;bottom:88px;text-align:right;font:500 46px/1.1 PF">Same <i>orange.</i></div>`);
+
+// 02 Q1 dates
+S('02-1',`<div class=t style="top:70px;left:70px;right:70px"><div style="display:flex;justify-content:space-between;font-size:25px;font-weight:700;border-bottom:3px solid;padding-bottom:16px"><span>Dubai, January 2027</span><span>@roundsocial</span></div>
+<div style="font:900 150px/1.05 PF;letter-spacing:-.045em;text-align:center;border-bottom:3px solid;padding:8px 0 30px;white-space:nowrap">The Round Up</div>
+<h1 style="font-size:124px;margin:44px 0 40px;text-align:center">UAE dates to <i>plan around</i> in Q1</h1>
+<div style="height:690px;background:url(img/model_full.jpg) 50% 38%/cover;filter:grayscale(1) contrast(1.1)"></div></div>`,'','background:url(img/paper.jpg)');
+const D=(id,img,m,rows,o)=>P(id,img,`<h1 style="font-size:150px;margin-bottom:34px"><i>${m}</i></h1>`+rows.map(r=>`<div style="display:flex;gap:34px;border-top:2px solid rgba(255,255,255,.5);padding:26px 0;align-items:baseline"><b style="font:500 54px/1 PF;font-variant-numeric:lining-nums;width:316px;flex:none;white-space:nowrap">${r[0]}</b><span style="font-size:38px;line-height:1.25;font-weight:700">${r[1]}</span></div>`).join(''),o);
+D('02-2','room','January',[['1 Jan','New Year’s Day'],['To 17 Jan','Dubai Shopping Festival'],['From 29 Jan','Lunar New Year events across Dubai, to 7 Feb']],{b:100,h:46,a:.86});
+D('02-3','roses2','February',[['6 Feb','Lunar New Year'],['8 Feb*','Ramadan is expected to begin'],['14 Feb','Valentine’s Day, inside Ramadan this year']],{b:100,h:46,a:.86});
+D('02-4','pinkclose','March',[['8 Mar','International Women’s Day'],['9–10 Mar*','Eid Al Fitr is expected'],['15 Mar','Emirati Children’s Day'],['21 Mar','Mother’s Day in the UAE']],{b:80,h:46,a:.86,pos:'50% 35%'});
+S('02-5',`${L('w')}<div class="t on w" style="top:400px;text-align:center"><h1>Now count back <i>four weeks</i> from each one.</h1><p style="margin-top:50px;font-size:42px">That’s when the content should start.<br>Save this so you don’t miss it.</p></div><div class="t w" style="bottom:80px;text-align:center;font-size:27px">*Subject to moon sighting</div>`,'','background:var(--o)');
+
+// 03 bingo
+const B=[['New year,<br>new logo?'],['Can we<br>go viral?'],['My cousin<br>does design'],['Just one<br>small change'],['Free karak','f'],['Can you make<br>it pop?'],['We need it<br>yesterday'],['Let’s circle<br>back'],['Same budget,<br>more posts']];
+S('03',`${L('w')}<div class="t on w" style="top:170px;text-align:center"><h1 style="font-size:128px">Agency <i>bingo</i></h1><p style="font-weight:700;margin-top:10px">January edition</p></div>
+<div style="position:absolute;left:84px;top:450px;width:912px;height:840px;background:var(--c);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:4px;background:var(--k);border:4px solid var(--k)">${B.map(b=>`<div style="background:${b[1]?'#F6CF4A':'var(--c)'};display:flex;align-items:center;justify-content:center;text-align:center;font:${b[1]?'italic':''} 600 ${b[1]?50:37}px/1.14 PF">${b[0]}</div>`).join('')}</div>
+<svg viewBox="0 0 1080 1440" style="position:absolute;inset:0" fill=none stroke="#E0341B" stroke-width=9 stroke-linecap=round><path d="M112 862c0-108 268-128 278-8s-268 132-282 22 160-142 268-92"/><path d="M406 582c0-108 264-124 272-6s-262 128-276 20 158-138 262-88"/><path d="M706 1150c0-108 272-126 280-6s-270 130-284 22 160-140 270-90"/></svg>
+<div class="t w" style="bottom:64px;text-align:center;font-size:34px;font-weight:700">How many did you get this week?</div>`,'','background:var(--o)');
+
+// 04 resolutions
+P('04-1','pink',`<h1 style="font-size:118px">Five marketing<br><i>resolutions</i> you’ll<br>actually keep</h1>`,{t:205,logo:1,ink:1,a:.55,h:30,al:'center',pos:'50% 100%',sw:0});
+P('04-2','latte',st('One','Plan the month <i>before</i> it starts.','Pick your dates, your offers and your shoot day by the 25th. Then coffee.'),{b:84,h:36,a:.84});
+P('04-3','cake',st('Two','Shoot once. Post all <i>month.</i>','One good half day gives you more than ten rushed ones.'),{b:84,h:34,a:.84,pos:'50% 0'});
+P('04-4','sushi',st('Three','Reply to every <i>comment.</i>','A fast answer is the cheapest marketing you have.'),{b:84,h:34,a:.82,pos:'40% 0'});
+P('04-5','room',st('Four','Look at your numbers every <i>Monday.</i>','Saves, shares, messages. Likes can wait.'),{b:84,h:38,a:.86});
+P('04-6','pasties',st('Five','Stop <i>copying</i> the brand next door.','They’re copying someone too. Show people what only you have.'),{b:84,h:36,a:.84});
+
+// 05 ramadan
+P('05-1','tandoori',`<h1 style="font-size:124px">Ramadan is<br><i>four weeks</i> away.</h1>`,{t:230,logo:1,a:.25,h:30,al:'center',pos:'50% 100%',sw:0});
+P('05-2','drizzle',st('Week one','Decide your <i>offer.</i>','Iftar, suhoor, gifting, new hours. If your team can’t say it in one line, your customer won’t get it.'),{b:84,h:36,a:.88});
+P('05-3','plate',st('Week two','Shoot all of it <i>together.</i>','Food, people, the space at sunset. Once Ramadan starts, nobody has time for a shoot.'),{b:84,h:36,a:.88,pos:'50% 0'});
+P('05-4','hand',st('Week three','Write it in <i>Arabic</i> too.','Write it fresh. A translated caption always sounds translated.'),{b:84,h:34,a:.86});
+P('05-5','tandoori2',st('Week four','Schedule it. Then be <i>there.</i>','People scroll after iftar and late into the night. Be around to reply.<br><br><b>Need a hand? DM us RAMADAN.</b>'),{b:84,h:42,a:.9});
+
+// 06 quote
+S('06',`${L('k')}<div class=t style="top:470px;text-align:center"><h1 style="font-size:158px">“Post more” is not a <i>strategy.</i></h1></div><div class=t style="bottom:80px;text-align:center;font-size:30px;font-weight:700">@roundsocial</div>`,'','background:url(img/paper.jpg)');
+
+// 07 one table
+P('07-1','table',`<h1 style="font-size:150px">One table.<br><i>Five</i> posts.</h1>`,{b:110,h:28,a:.8,pos:'50% 30%',sw:0});
+P('07-2','chef',st('Post one','The <i>person.</i>','People follow people. Show who’s cooking.'),{b:84,h:32,a:.86,pos:'50% 20%'});
+P('07-3','sprinkle',st('Post two','The <i>movement.</i>','Something falling, pouring or sizzling. That’s your reel.'),{b:84,h:32,a:.88,pos:'50% 60%'});
+P('07-4','close',st('Post three','The <i>close-up.</i>','Near enough to smell it.'),{b:84,h:28,a:.88,pos:'50% 40%'});
+P('07-5','curry',st('Post four','The <i>quiet</i> one.','One plate, clean table, lots of space. Your grid needs to breathe.'),{b:84,h:32,a:.84,pos:'50% 30%'});
+P('07-6','mocktail',st('Post five','The <i>extra.</i>','The drink, the side, the thing they didn’t know you had.<br><br><b>Shot by Round Social for Biryaniwalla &amp; Co.</b>'),{b:84,h:40,a:.88,pos:'50% 20%'});
+
+// 08 blue monday
+S('08',`<div style="position:absolute;inset:0 50% 0 0;background:#9CCBEA"></div><div style="position:absolute;inset:0 0 0 50%;background:var(--o)"></div>
+<div style="position:absolute;left:325px;top:466px;width:430px;height:944px;filter:drop-shadow(0 22px 26px rgba(0,0,0,.22))"><img src=img/glass_b.png style="position:absolute;height:944px;clip-path:inset(0 50% 0 0)"><img src=img/glass_o.png style="position:absolute;height:944px;clip-path:inset(0 0 0 50%)"></div>
+<div style="position:absolute;top:110px;left:0;width:540px;text-align:center"><h2 style="font-size:100px">They say<br>blue<br>Monday.</h2></div>
+<div class="on w" style="position:absolute;top:110px;right:0;width:540px;text-align:center"><h2 style="font-size:100px">We only<br>do<br><i>orange.</i></h2></div>`);
+
+// 09 receipt
+const R=[['Idea','14 versions'],['Shot list','1'],['Finding the location','3 days'],['Photos taken','214'],['Photos used','1'],['Colour grade','“a bit warmer”'],['Caption rewrites','6'],['Karak','7']];
+S('09',`<div style="position:absolute;left:170px;top:96px;width:740px;height:1250px;background:url(img/paper.jpg);transform:rotate(-2.2deg);box-shadow:0 30px 60px rgba(60,15,0,.35);padding:62px 58px;clip-path:polygon(0 0,100% 0,100% 98.5%,${Array.from({length:21},(_,i)=>(100-(i+.5)*100/21)+'% '+(i%2?98.5:100)+'%').join(',')},0 98.5%)">
+<img src=img/logo_k.png style="width:96px;display:block;margin:0 auto 24px"><div style="font:500 76px/1 PF;text-align:center;letter-spacing:-.02em">One <i>quick</i> post</div><div style="text-align:center;font-size:27px;margin:18px 0 34px">Order taken: Wednesday, 20 January</div>
+${R.map(r=>`<div style="display:flex;justify-content:space-between;font-size:34px;padding:16px 0;border-bottom:2px dashed #bdb6aa"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}
+<div style="display:flex;justify-content:space-between;font:600 58px/1 PF;margin-top:44px;white-space:nowrap"><span>Total</span><span>1 post</span></div><div style="text-align:center;font:italic 500 40px PF;color:var(--o);margin-top:46px">Looks easy. That’s the job.</div></div>`,'','background:var(--o)');
+
+// 10 screenshot
+P('10','bag',`<h1 style="font-size:148px">Be the brand they <i>screenshot.</i></h1>`,{b:100,h:34,a:.82,bw:1,al:'center',pos:'50% 18%',logo:0});
+
+// 11 interview
+P('11-1','chair',`<h1 style="font-size:150px">Interview your <i>agency.</i></h1>`,{t:200,logo:1,ink:1,a:.5,h:24,bw:1,al:'center',pos:'50% 60%',sw:0});
+const Q=[['Who will <i>actually</i> work on my account?','Ask for names, not job titles.','12% 100%'],['What happens in the first <i>30 days?</i>','You want a plan with dates on it.','95% 100%'],['Which numbers will you <i>show</i> me?','And how often. “Reach went up” isn’t a report.','40% 100%'],['Who owns the <i>footage</i> and the ad account?','It should be you. Get it in writing.','75% 100%'],['What would you tell me <i>not</i> to do?','If they say yes to everything, keep looking.<br><br><b>Ask us all five. DM us ROUND.</b>','20% 100%']];
+Q.forEach((q,i)=>P('11-'+(i+2),'chair',st('Question '+['one','two','three','four','five'][i],q[0],q[1]),{t:110,ink:1,a:.6,h:32,bw:1,pos:q[2].replace('100%','0'),size:['1290px','1180px','1340px','1230px','1290px'][i]+' auto'}));
+
+// 12 magazine
+S('12',`<div class=ph style="background:url(img/pinkclose.jpg) 50% 0/cover;filter:brightness(1.08)"></div>
+<div style="position:absolute;top:24px;left:0;right:0;text-align:center;font:900 330px/1 PF;letter-spacing:-.055em;color:var(--o)">Round</div>
+<div style="position:absolute;inset:0;background:url(img/full_pinkclose.png) 50% 0/cover;filter:brightness(1.08)"></div>
+<div class=sh style="background:linear-gradient(0deg,rgba(20,12,10,.78),rgba(20,12,10,0) 42%)"></div>
+<div class="t w" style="left:64px;right:64px;bottom:70px"><h1 style="font-size:132px">The <i>details</i> issue</h1><div style="display:flex;justify-content:space-between;font-size:30px;font-weight:700;margin-top:30px"><span>Flowers by Floarea</span><span>January 2027</span></div></div>`);
+
+// 13 valentine
+P('13-1','roses2',`<h1 style="font-size:128px">Valentine’s falls in <i>Ramadan</i> this year.</h1>`,{t:200,logo:1,a:.62,h:30,al:'center',pos:'50% 0',sw:0});
+P('13-2','rosesfar',st('One','Keep it <i>warm,</i> not flirty.','Kind words travel further than cheeky ones this February.'),{t:100,a:.74,h:30,pos:'50% 0'});
+P('13-3','box',st('Two','Sell the <i>gift,</i> not the date.','Something to take to iftar works better than a lunch for two.'),{b:84,h:32,a:.86,pos:'50% 0'});
+P('13-4','candle',st('Three','Think <i>family,</i> not just couples.','Mums, sisters, friends, the neighbour who sends food over.'),{b:84,h:28,a:.82,pos:'50% 60%'});
+P('13-5','roses',st('Four','Post <i>after</i> sunset.','Save the sweets and dinner shots for the evening. Start planning now.<br><br><b>Flowers by Floarea, shot by Round Social.</b>'),{b:84,h:40,a:.88});
+document.body.insertAdjacentHTML('beforeend',out.join(''));
+</script>
