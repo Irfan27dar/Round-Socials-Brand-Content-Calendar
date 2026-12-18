@@ -50,6 +50,14 @@ for i, dd, t, f, c, k in ns["P"]:
         for j, x in enumerate(fs, 1):
             o = f"roundsocial-2027-01-slides/{i}-{j}.jpg"; Image.open(x).convert("RGB").save("grids/" + o, quality=90); p["slides"].append(o)
     posts.append(p)
+# Reel, 18 Dec: built in ../rs-bts-reel (reel.py + mix.py)
+Image.open("../rs-bts-reel/cover.jpg").convert("RGB").save("grids/roundsocial-2027-01/22.jpg", quality=90)
+posts.append({"n": 22, "iso": "2027-01-23", "d": "Sat 23 Jan", "f": "Reel", "p": "Behind the scenes", "h": "Behind every pretty shot, there\u2019s someone\u2026",
+    "c": "25 second reel. Five funny crew moments from the Drive, each one followed by the finished shot it made. Ends on 'That someone is us.'",
+    "cap": "Behind the scenes at a content agency in Dubai. The squats, the softbox fights, and the last take that is never the last take.\n\nYou see the pretty shot. We remember how we got it.\n\nTag the person on your team who always says \u201cone more\u201d.\n\ncontent agency dubai \u00b7 behind the scenes shoot \u00b7 product videography dubai \u00b7 food videography dubai \u00b7 social media agency dubai",
+    "ig": [], "pin": [], "shoot": "Ready, edit done. Check first: OK needed from Aurique, Floarea and Biryaniwalla, both Aurique models, the Floarea model, the chef and the crew.",
+    "collab": False, "img": "roundsocial-2027-01/22.jpg", "vid": "roundsocial-2027-01-reels/22.mp4"})
+posts.sort(key=lambda p: p["iso"])
 wb = load_workbook(F)
 if TAB in wb.sheetnames: s = wb[TAB]; s.delete_rows(2, s.max_row)
 else:
