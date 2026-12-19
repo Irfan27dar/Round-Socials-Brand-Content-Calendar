@@ -39,7 +39,7 @@ posts = []
 shutil.rmtree("grids/roundsocial-2027-01-slides", ignore_errors=True)
 for d in ("grids/roundsocial-2027-01", "grids/roundsocial-2027-01-slides"): os.makedirs(d, exist_ok=True)
 for i, dd, t, f, c, k in ns["P"]:
-    n = int(i); day = dt.date(2027, 1, int(dd[:2])); pil, h, con, chk = X[n]
+    n = int(i); day = dt.date(2026, 12, int(dd[:2])) if "Dec" in dd else dt.date(2027, 1, int(dd[:2])); pil, h, con, chk = X[n]
     fs = sorted(glob.glob(f"rs-jan/slides/{i}.png") + glob.glob(f"rs-jan/slides/{i}-*.png"))
     Image.open(fs[0]).convert("RGB").save(f"grids/roundsocial-2027-01/{i}.jpg", quality=88)
     p = {"n": n, "iso": day.isoformat(), "d": day.strftime("%a %-d %b"), "f": "Static" if f == "Single" else f, "p": pil, "c": con, "h": h,
@@ -52,7 +52,7 @@ for i, dd, t, f, c, k in ns["P"]:
     posts.append(p)
 # Reel, 18 Dec: built in ../rs-bts-reel (reel.py + mix.py)
 Image.open("../rs-bts-reel/cover.jpg").convert("RGB").save("grids/roundsocial-2027-01/22.jpg", quality=90)
-posts.append({"n": 22, "iso": "2027-01-23", "d": "Sat 23 Jan", "f": "Reel", "p": "Behind the scenes", "h": "Behind every pretty shot, there\u2019s someone\u2026",
+posts.append({"n": 22, "iso": "2026-12-23", "d": "Wed 23 Dec", "f": "Reel", "p": "Behind the scenes", "h": "Behind every pretty shot, there\u2019s someone\u2026",
     "c": "25 second reel. Five funny crew moments from the Drive, each one followed by the finished shot it made. Ends on 'That someone is us.'",
     "cap": "Behind the scenes at a content agency in Dubai. The squats, the softbox fights, and the last take that is never the last take.\n\nYou see the pretty shot. We remember how we got it.\n\nTag the person on your team who always says \u201cone more\u201d.\n\ncontent agency dubai \u00b7 behind the scenes shoot \u00b7 product videography dubai \u00b7 food videography dubai \u00b7 social media agency dubai",
     "ig": [], "pin": [], "shoot": "Ready, edit done. Check first: OK needed from Aurique, Floarea and Biryaniwalla, both Aurique models, the Floarea model, the chef and the crew.",
@@ -71,6 +71,14 @@ g = "grids/content-grids.html"; h = open(g).read(); a = h.index("const MONTHS=")
 data, b = json.JSONDecoder().raw_decode(h[a:])
 rs = next(x for x in data[0]["brands"] if x["handle"] == "roundsocial")
 m = next(x for x in data if x["key"] == KEY)
-m["brands"] = [x for x in m["brands"] if x["handle"] != "roundsocial"] + [{**{q: rs[q] for q in ("handle", "name", "niche", "pal")}, "posts": posts, "stories": []}]
+jan = [p for p in posts if p["iso"] >= "2027"]
+m["brands"] = [x for x in m["brands"] if x["handle"] != "roundsocial"] + [{**{q: rs[q] for q in ("handle", "name", "niche", "pal")}, "posts": jan, "stories": []}]
+# 19 Dec: user moved 17 posts to 19-31 Dec. They replace the old plan there (Merry Christmas and the New Year card stay).
+# December numbers are n+23 so they never clash with the old posts' saved edits. Replaced posts are kept in rs-dec/hidden_posts.json.
+new = [{**p, "n": p["n"] + 23} for p in posts if p["iso"] < "2027"]
+hid = [p for p in rs["posts"] if p["n"] <= 23 and p["iso"] >= "2026-12-19" and p["n"] not in (17, 23)]
+if hid: json.dump(hid, open("rs-dec/hidden_posts.json", "w"), ensure_ascii=False, indent=1)
+rs["posts"] = sorted([p for p in rs["posts"] if p["n"] <= 23 and p not in hid] + new, key=lambda p: (p["iso"], p["n"]))
+print("december", len(rs["posts"]), "hidden", len(hid), "january", len(jan))
 open(g, "w").write(h[:a] + json.dumps(data, ensure_ascii=False) + h[a + b:])
 print(len(posts), sum(len(p.get("slides", [])) for p in posts))
