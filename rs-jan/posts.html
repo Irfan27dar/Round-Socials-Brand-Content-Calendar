@@ -1,16 +1,16 @@
 <!doctype html><meta charset=utf8><style>
-@font-face{font-family:PF;src:url("fonts/PlayfairDisplay[wght].ttf");font-weight:400 900}
+/* brand fonts (user, 19 Dec 2026): ITC Avant Garde Bold, and Playfair Display Italic for the italic words only. Avant Garde is live from Adobe Fonts, so it is called by name */
+@font-face{font-family:PF;src:local("ITCAvantGardePro-Bold");font-weight:400 900;size-adjust:84%}
 @font-face{font-family:PF;font-style:italic;src:url("fonts/PlayfairDisplay-Italic[wght].ttf");font-weight:400 900}
-@font-face{font-family:SA;src:url(fonts/adventor-400.otf);font-weight:400 599}
-@font-face{font-family:SA;src:url(fonts/adventor-700.otf);font-weight:600 900}
+@font-face{font-family:SA;src:local("ITCAvantGardePro-Bold");font-weight:400 900}
 *{box-sizing:border-box;margin:0}body{background:#777;font-variant-numeric:lining-nums}
 :root{--o:#F0641E;--k:#141312;--c:#F1ECE3;--y:#FFDF59;--b:#B1D4E1;--p:#FB9DB6;--m:#FFA41F;--g:#BFEBAC;--l:#BFC4EE}
 .s{position:relative;width:1080px;height:1440px;overflow:hidden;background:var(--c);color:var(--k);font-family:SA;font-weight:500;letter-spacing:-.02em;margin-bottom:20px}
 .ph{position:absolute;inset:0;background-size:cover}
 .bw{filter:grayscale(1) contrast(1.05)}
 .sh{position:absolute;inset:0}
-h1,h2{font-family:PF;font-weight:500;letter-spacing:-.022em;line-height:1.02;text-wrap:balance}
-i{font-style:italic;color:var(--o);font-weight:500;letter-spacing:-.03em}
+h1,h2{font-family:PF;font-weight:500;letter-spacing:-.038em;line-height:1;text-wrap:balance}
+i{font-style:italic;color:var(--o);font-weight:600;letter-spacing:-.03em;line-height:0}
 h1{font-size:136px}h2{font-size:104px}
 p{font-size:37px;line-height:1.36;letter-spacing:-.02em;text-wrap:pretty}
 .t{position:absolute;left:84px;right:84px}
@@ -38,7 +38,7 @@ const C=(id,bg,n,h,p,pic,o={})=>S(id,`${pic}<div class=t style="${o.b?'bottom:90
 const F=(id,bg,img,pos,html,extra='')=>S(id,`<div style="position:absolute;left:64px;right:64px;top:64px;height:960px;background:url(img/${img}.jpg) ${pos}/cover"></div>${extra}<div class=t style="left:64px;right:64px;top:1070px">${html}</div>`,'pa',`background:var(--${bg})`);
 
 // 01 hello january
-S('01',`<div style="position:absolute;left:0;right:0;top:56px;text-align:center;color:var(--o);font:900 238px/1 PF;letter-spacing:-.05em;transform:scaleY(2.5);transform-origin:top;white-space:nowrap" id=jan>JANUARY</div>
+S('01',`${[0,1,2,3].map(k=>`<div style="position:absolute;left:0;right:0;top:${52+k*196}px;text-align:center;color:var(--o);font:900 252px/1 PF;letter-spacing:-.05em;white-space:nowrap">JANUARY</div>`).join('')}
 <img src=img/cut_model_hips.png style="position:absolute;bottom:0;left:50%;height:1080px;transform:translateX(-50%);filter:grayscale(1) contrast(1.08)">
 <div class=t style="left:64px;bottom:88px;right:auto;font:500 46px/1.1 PF">New year.</div><div class=t style="right:56px;left:auto;bottom:88px;text-align:right;font:500 46px/1.1 PF">Same <i>orange.</i></div>`,'','background:var(--p)');
 
@@ -49,7 +49,7 @@ S('02-1',`<div class=t style="top:70px;left:70px;right:70px"><div style="display
 <div style="height:690px;background:url(img/model_full.jpg) 50% 38%/cover;"></div></div>`,'pa','background:var(--p)');
 const D=(id,bg,pic,m,rows)=>S(id,`${pic}<div class=t style="bottom:90px"><h1 style="font-size:150px;margin-bottom:34px"><i>${m}</i></h1>`+rows.map(r=>`<div style="display:flex;gap:34px;border-top:2px solid rgba(20,19,18,.4);padding:26px 0;align-items:baseline"><b style="font:500 54px/1 PF;font-variant-numeric:lining-nums;width:316px;flex:none;white-space:nowrap">${r[0]}</b><span style="font-size:38px;line-height:1.25;font-weight:700">${r[1]}</span></div>`).join('')+'</div>','pa',`background:var(--${bg})`);
 D('02-2','y',cut('glass_b','right:90px;top:70px;height:700px'),'January',[['1 Jan','New Year’s Day'],['To 17 Jan','Dubai Shopping Festival'],['From 29 Jan','Lunar New Year events across Dubai, to 7 Feb']]);
-D('02-3','b',cut('cut_roses','left:50%;top:60px;width:680px;transform:translateX(-50%)'),'February',[['6 Feb','Lunar New Year'],['8 Feb*','Ramadan is expected to begin'],['14 Feb','Valentine’s Day, inside Ramadan this year']]);
+D('02-3','b',cut('cut_roses','left:50%;top:50px;width:590px;transform:translateX(-50%)'),'February',[['6 Feb','Lunar New Year'],['8 Feb*','Ramadan is expected to begin'],['14 Feb','Valentine’s Day, inside Ramadan this year']]);
 D('02-4','g',cut('cut_box','right:70px;top:60px;height:600px'),'March',[['8 Mar','International Women’s Day'],['9–10 Mar*','Eid Al Fitr is expected'],['15 Mar','Emirati Children’s Day'],['21 Mar','Mother’s Day in the UAE']]);
 S('02-5',`${L('k')}<div class="t" style="top:400px;text-align:center"><h1>Now count back <i>four weeks</i> from each one.</h1><p style="margin-top:50px;font-size:42px">That’s when the content should start.<br>Save this so you don’t miss it.</p></div><div class=t style="bottom:80px;text-align:center;font-size:27px">*Subject to moon sighting</div>`,'pa','background:var(--l)');
 
@@ -79,7 +79,7 @@ C('05-5','l','Week four','Schedule it. Then be <i>there.</i>','People scroll aft
 S('06',`${L('k')}<div class=t style="top:470px;text-align:center"><h1 style="font-size:158px">“Post more” is not a <i>strategy.</i></h1></div><div class=t style="bottom:80px;text-align:center;font-size:30px;font-weight:700">@roundsocial</div>`,'pa','background:var(--y)');
 
 // 07 one table
-S('07-1',`${cut('cut_mock','right:60px;top:70px;height:500px')}${cut('cut_plate','left:50px;top:60px;height:580px')}${cut('cut_close','left:330px;top:480px;width:560px')}<div class=t style="bottom:84px"><h1 style="font-size:158px">One table.<br><i>Five</i> posts.</h1></div>`,'pa','background:var(--b)');
+S('07-1',`${cut('cut_mock','right:60px;top:70px;height:500px')}${cut('cut_plate','left:50px;top:60px;height:580px')}${cut('cut_close','left:330px;top:450px;width:540px')}<div class=t style="bottom:84px"><h1 style="font-size:158px">One table.<br><i>Five</i> posts.</h1></div>`,'pa','background:var(--b)');
 C('07-2','p','Post one','The <i>person.</i>','People follow people. Show who’s cooking.',cut('cut_chef','left:50%;bottom:-190px;height:1240px;transform:translateX(-50%)'));
 C('07-3','g','Post two','The <i>movement.</i>','Something falling, pouring or sizzling. That’s your reel.',cut('cut_santa','right:0;top:0;width:940px')+[[300,690],[360,760],[250,800],[330,860],[400,920],[280,960]].map((q,i)=>`<div style="position:absolute;left:${q[0]}px;top:${q[1]}px;width:${14+i%3*6}px;height:${14+i%3*6}px;border-radius:50%;background:#3E7A2A"></div>`).join(''),{b:1});
 C('07-4','y','Post three','The <i>close-up.</i>','Near enough to smell it.',cut('cut_close','left:-170px;top:430px;width:1480px'));
@@ -109,7 +109,7 @@ Q.forEach((q,i)=>S('11-'+(i+2),`<div class=t style="top:100px">${st('Question '+
 
 // 12 magazine
 S('12',`<div class=ph style="background:url(img/pinkclose.jpg) 50% 0/cover;filter:brightness(1.08)"></div>
-<div style="position:absolute;top:24px;left:0;right:0;text-align:center;font:900 330px/1 PF;letter-spacing:-.055em;color:var(--y)">Round</div>
+<div style="position:absolute;top:24px;left:0;right:0;text-align:center;font:900 400px/1 PF;letter-spacing:-.06em;color:var(--y)">Round</div>
 <div style="position:absolute;inset:0;background:url(img/full_pinkclose.png) 50% 0/cover;filter:brightness(1.08)"></div>
 <div class="t" style="left:0;right:0;bottom:0;background:var(--y);padding:34px 64px 52px"><h1 style="font-size:128px">The <i>details</i> issue</h1><div style="display:flex;justify-content:space-between;font-size:32px;font-weight:700;margin-top:26px"><span>Flowers by Floarea</span><span>December 2026</span></div></div>`,'pa');
 
@@ -152,7 +152,7 @@ SY('16-6','l','Okay. <i>That’s</i> the one.',cut('cut_toast','left:50%;top:610
 
 // 17 asking AI
 S('17-1',`${L('k')}<div class=t style="top:240px;text-align:center"><h1 style="font-size:136px">Your customers are asking AI.</h1><h1 style="font-size:136px;margin-top:34px"><i>Does it know you?</i></h1></div><div class=t style="bottom:130px;background:#fff;border-radius:64px;padding:44px 40px 44px 56px;display:flex;justify-content:space-between;align-items:center;font-size:44px"><span>Best florist near me in Dubai<span style="display:inline-block;width:4px;height:50px;background:var(--o);vertical-align:-10px;margin-left:8px"></span></span><span style="width:84px;height:84px;border-radius:50%;background:var(--o);color:#fff;display:grid;place-items:center;flex:none"><svg width=40 height=40 viewBox="0 0 40 40" fill=none stroke=#fff stroke-width=5 stroke-linecap=round stroke-linejoin=round><path d="M20 35V6M7 18 20 5l13 13"/></svg></span></div>`,'pa','background:var(--g)');
-const BIG=(id,w,h,p,bg)=>S(id,`<div class=t style="top:100px;left:70px"><div style="font:500 400px/.9 PF;letter-spacing:-.05em">${w}</div></div><div class=t style="bottom:110px"><h2 style="font-size:112px">${h}</h2><p style="margin-top:36px;font-size:43px">${p}</p></div>`,'pa',`background:var(--${bg})`);
+const BIG=(id,w,h,p,bg)=>S(id,`<div class=t style="top:100px;left:70px"><div style="font:500 530px/.9 PF;letter-spacing:-.055em">${w}</div></div><div class=t style="bottom:110px"><h2 style="font-size:112px">${h}</h2><p style="margin-top:36px;font-size:43px">${p}</p></div>`,'pa',`background:var(--${bg})`);
 BIG('17-2','SEO','gets you <i>found.</i>','Search engine optimisation. Someone types what they need into Google and your page comes up.','y');
 BIG('17-3','GEO','gets you <i>mentioned.</i>','Generative engine optimisation. AI writes a list of brands to try, and you’re on it.','b');
 BIG('17-4','AEO','gets you <i>quoted.</i>','Answer engine optimisation. Someone asks a question and the answer comes from your website.','p');
@@ -180,7 +180,7 @@ const clip=(o,h,c,rot,x)=>`<div style="background:${c};color:var(--k);padding:34
 S('20',`${L('k')}<div class=t style="top:210px;text-align:center"><h1 style="font-size:94px">Good brands get noticed. Smart brands get <i>featured.</i></h1></div><div class=t style="bottom:96px;left:96px;right:96px;display:grid;gap:22px">${clip('Khaleej Times','Honeypot Furniture UAE opens its first Dubai showroom in Al Quoz','#fff',-1.6,-14)}${clip('Interior Daily','UK-based furniture retailer expands UAE presence with first showroom','#F1ECE3',1.2,16)}${clip('Khaleej Times','Two Guys Home Furnishings launches one-stop home furnishing brand in Dubai','#fff',-1,-6)}</div>`,'pa','background:var(--m)');
 
 // 21 problem / fix
-const ch=(t,me)=>`<div style="justify-self:${me?'end':'start'};max-width:860px;background:${me?'var(--g)':'#fff'};color:var(--k);border-radius:${me?'44px 44px 10px 44px':'44px 44px 44px 10px'};padding:30px 42px;font-size:43px;line-height:1.24;font-weight:${me?700:500}">${t}</div>`;
+const ch=(t,me)=>`<div style="justify-self:${me?'end':'start'};max-width:860px;background:${me?'var(--g)':'#fff'};color:var(--k);border-radius:${me?'44px 44px 10px 44px':'44px 44px 44px 10px'};padding:30px 42px;font-size:40px;line-height:1.24;font-weight:${me?700:500}">${t}</div>`;
 S('21',`${cut('cut_water','right:0;bottom:0;height:1080px')}<div class=t style="top:100px;text-align:center"><h1 style="font-size:134px">Your problem.<br><i>Our</i> job.</h1></div>`,'pa','background:var(--l)');
 out[out.length-1]=out.at(-1).replace(/<\/div>$/,`<div class=t style="bottom:90px;display:grid;gap:22px">${ch('We post daily. Nobody calls.')}${ch('Let’s give them a reason to.',1)}${ch('People leave our website.')}${ch('They can’t find the next step.',1)}${ch('We’ve got no time for content.')}${ch('One shoot day. One month of posts.',1)}</div></div>`);
 
@@ -195,15 +195,15 @@ S('23-1',`${cut('cut_santa','right:0;top:0;width:800px')}<svg viewBox="0 0 1080 
 X('23-2','y','“Can we make the red a bit more… <i>red?</i>”',118,cut('cut_roses','left:50%;bottom:70px;width:800px;transform:translateX(-50%)'));
 X('23-3','p','“Love it. Can we add snow? By <i>4pm?</i>”',118,cut('glass_b','left:530px;bottom:70px;height:820px')+lab('Best we can do<br>in Dubai','left:120px;top:760px')+arrow('left:350px;top:870px','transform:rotate(-38deg)'));
 X('23-4','l','“One more take of the chimney. For <i>safety.</i>”',112,cut('cut_lens','left:0;top:560px;height:1200px')+lab('Take<br>fourteen','right:190px;top:600px')+arrow('right:330px;top:715px','transform:scaleX(-1)'));
-X('23-5','m','He made a list. Checked it twice. Sent it as <i>eleven voice notes.</i>',106,cut('cut_model_hips','left:50%;bottom:0;height:880px;transform:translateX(-50%)'));
+X('23-5','m','He made a list. Checked it twice. Sent it as <i>eleven voice notes.</i>',106,cut('cut_model_hips','left:50%;bottom:0;height:840px;transform:translateX(-50%)'));
 X('23-6','b','Merry Christmas.<br>No <i>changes.</i>',124,cut('cut_cake','left:50%;bottom:180px;width:750px;transform:translateX(-50%)')+`<div class=t style="bottom:84px;text-align:center;font-size:42px">From all of us at Round Social</div>`);
 // 24 Another round: the 0 is a real round thing
 const dg=(t,css)=>`<div style="position:absolute;font:500 720px/1 PF;letter-spacing:-.04em;font-variant-numeric:lining-nums;${css}">${t}</div>`;
-const Y=(id,bg,zero,h)=>S(id,`${dg('2','left:70px;top:-80px')}${dg('2','left:70px;top:460px')}${dg('7','left:560px;top:460px')}${zero}<div class=t style="bottom:84px;text-align:center"><h2 style="font-size:84px">${h}</h2></div>`,'pa',`background:var(--${bg})`);
-Y('24-1','y',cut('cut_latte','right:0;top:64px;width:590px'),'Another <i>round?</i>');
-Y('24-2','p','<div style="position:absolute;left:520px;top:80px;width:500px;height:520px;border-radius:50%;background:url(img/roses.jpg) 50% 42%/690px auto"></div>','Flowers for the clients<br>who <i>trusted</i> us.');
-Y('24-3','g','<div style="position:absolute;left:520px;top:80px;width:520px;height:520px;border-radius:50%;background:url(img/pizza.jpg) 50% 45%/600px auto"></div>','Dinner for the shoots<br>that <i>ran late.</i>');
-Y('24-4','b','<div style="position:absolute;left:520px;top:90px;width:500px;height:500px;border-radius:50%;background:var(--o);display:grid;place-items:center"><img src=img/logo_w.png style="width:330px"></div>','This one’s on us.<br>Happy <i>New Year.</i>');
+const Y=(id,bg,zero,h)=>S(id,`${dg('2','left:70px;top:0')}${dg('2','left:70px;top:520px')}${dg('7','left:560px;top:520px')}${zero}<div class=t style="bottom:84px;text-align:center"><h2 style="font-size:84px">${h}</h2></div>`,'pa',`background:var(--${bg})`);
+Y('24-1','y',cut('cut_latte','right:20px;top:70px;width:540px'),'Another <i>round?</i>');
+Y('24-2','p','<div style="position:absolute;left:545px;top:84px;width:450px;height:450px;border-radius:50%;background:url(img/roses.jpg) 50% 42%/690px auto"></div>','Flowers for the clients<br>who <i>trusted</i> us.');
+Y('24-3','g','<div style="position:absolute;left:545px;top:84px;width:450px;height:450px;border-radius:50%;background:url(img/pizza.jpg) 50% 45%/600px auto"></div>','Dinner for the shoots<br>that <i>ran late.</i>');
+Y('24-4','b','<div style="position:absolute;left:545px;top:84px;width:450px;height:450px;border-radius:50%;background:var(--o);display:grid;place-items:center"><img src=img/logo_w.png style="width:300px"></div>','This one’s on us.<br>Happy <i>New Year.</i>');
 
 document.body.insertAdjacentHTML('beforeend',out.join(''));
 </script>

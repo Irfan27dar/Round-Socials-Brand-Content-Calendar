@@ -15,7 +15,7 @@ X = {  # post: pillar, headline, concept, check before posting
  3: ("Culture", "Agency bingo, January edition", "Nine things every agency hears in January, three circled. Asks people to count theirs.", None),
  4: ("Teach", "Five marketing resolutions you'll actually keep", "One small habit per slide over real client photos. Made to be saved.", "Photos: Floarea, Lavash, client OK needed."),
  5: ("Teach", "Ramadan is four weeks away", "One job per week: offer, shoot, Arabic copy, schedule. DM keyword RAMADAN.", "Photos: Biryaniwalla, client OK needed. Someone has to answer the RAMADAN DMs."),
- 6: ("Opinion", "\u201cPost more\u201d is not a strategy", "Black serif on yellow, like the 'Marketing isn't magic' post.", None),
+ 6: ("Opinion", "\u201cPost more\u201d is not a strategy", "One bold line on yellow, like the 'Marketing isn't magic' post.", None),
  7: ("Client work", "One table. Five posts.", "Five kinds of post from one Biryaniwalla shoot: person, movement, close-up, quiet one, extra.", "Biryaniwalla and the chef in the photo: OK needed. Check the 'Shot by Round Social' credit."),
  8: ("Orange", "They say blue Monday. We only do orange.", "One drink split down the middle, blue on one side and orange on the other.", "Lavash drink, recoloured on purpose: client OK needed."),
  9: ("Culture", "One quick post (the receipt)", "A joke receipt of everything that goes into one post.", "The numbers are made up. The caption says so, keep that line."),
