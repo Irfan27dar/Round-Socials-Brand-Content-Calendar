@@ -10,12 +10,12 @@ F, TAB, KEY = "Content_Planning_Dec_2026.xlsx", "Round Social Jan posts", "2027-
 COLS = ["Brand", "Account", "Post #", "Publish date", "Day", "Format", "Pillar", "Concept", "On-screen text / headline",
         "Caption draft", "Instagram reference", "Pinterest reference", "Needs shoot?", "Assigned to", "Due date", "Client status", "Production status"]
 X = {  # post: pillar, headline, concept, check before posting
- 1: ("Seasonal", "JANUARY. New year. Same orange.", "Big tall orange month name with the model cut out over it, like the Hello October and Monday posts.", "Aurique shoot model: get an OK from the client and the model."),
+ 1: ("Seasonal", "JANUARY. New year. Same orange.", "Big tall orange month name on pink with the model cut out over it, like the Hello October and Monday posts.", "Aurique shoot model: get an OK from the client and the model."),
  2: ("Teach", "UAE dates to plan around in Q1", "Newspaper cover, then January, February and March dates, then 'count back four weeks'.", "Ramadan and Eid dates are expected, subject to moon sighting. Photos: Aurique, Lavash, Floarea, client OK needed."),
  3: ("Culture", "Agency bingo, January edition", "Nine things every agency hears in January, three circled. Asks people to count theirs.", None),
  4: ("Teach", "Five marketing resolutions you'll actually keep", "One small habit per slide over real client photos. Made to be saved.", "Photos: Floarea, Lavash, client OK needed."),
  5: ("Teach", "Ramadan is four weeks away", "One job per week: offer, shoot, Arabic copy, schedule. DM keyword RAMADAN.", "Photos: Biryaniwalla, client OK needed. Someone has to answer the RAMADAN DMs."),
- 6: ("Opinion", "\u201cPost more\u201d is not a strategy", "Black serif on white paper, like the 'Marketing isn't magic' post.", None),
+ 6: ("Opinion", "\u201cPost more\u201d is not a strategy", "Black serif on yellow, like the 'Marketing isn't magic' post.", None),
  7: ("Client work", "One table. Five posts.", "Five kinds of post from one Biryaniwalla shoot: person, movement, close-up, quiet one, extra.", "Biryaniwalla and the chef in the photo: OK needed. Check the 'Shot by Round Social' credit."),
  8: ("Orange", "They say blue Monday. We only do orange.", "One drink split down the middle, blue on one side and orange on the other.", "Lavash drink, recoloured on purpose: client OK needed."),
  9: ("Culture", "One quick post (the receipt)", "A joke receipt of everything that goes into one post.", "The numbers are made up. The caption says so, keep that line."),
@@ -32,6 +32,9 @@ X = {  # post: pillar, headline, concept, check before posting
  19: ("Client work", "308,613 views, and the part most agencies skip", "Real Instagram numbers from the Drive screenshots (1 to 30 June 2026), with the ads share shown openly.", "The client isn't named, but still get their OK. The top reel was a collab, so say so if anyone asks."),
  20: ("Client work", "Good brands get noticed. Smart brands get featured.", "The team's PR line with three real headlines about our clients.", "Both Khaleej Times pieces are in its KT Network section. Check if they were paid, and that Honeypot and Two Guys are happy to be shown."),
  21: ("Opinion", "Your problem. Our job.", "Haneefa's chat-bubble reference: three problems owners bring us and our short answer.", "Crew photo: OK needed."),
+ # 19 Dec: replaces the old 'Merry Christmas from the Round' and '2027' cards. Colours from the team's rock-paper-scissors carousel.
+ 23: ("Seasonal", "If Santa was our client", "Santa as a client who sends feedback. One joke per slide, one flat colour per slide, real cut-outs from our own shoots.", "The jokes are about clients, so get a yes from the team lead. Floarea, Lavash, Biryaniwalla, the crew and the model: OK needed."),
+ 24: ("Seasonal", "Another round? 2027", "The 0 in 2027 is a real round thing on every slide: coffee, roses, pizza, then the Round logo. It works as a thank you to clients and crew.", "Lavash and Floarea photos: client OK needed."),
 }
 src = open("rs-jan/finish.py").read(); ns = {}
 exec(src[src.index("P=["):src.index("shutil.rmtree")], ns)
@@ -73,10 +76,10 @@ rs = next(x for x in data[0]["brands"] if x["handle"] == "roundsocial")
 m = next(x for x in data if x["key"] == KEY)
 jan = [p for p in posts if p["iso"] >= "2027"]
 m["brands"] = [x for x in m["brands"] if x["handle"] != "roundsocial"] + [{**{q: rs[q] for q in ("handle", "name", "niche", "pal")}, "posts": jan, "stories": []}]
-# 19 Dec: user moved 17 posts to 19-31 Dec. They replace the old plan there (Merry Christmas and the New Year card stay).
+# 19 Dec: user moved 17 posts to 19-31 Dec. They replace the old plan there (all of it since 19 Dec).
 # December numbers are n+23 so they never clash with the old posts' saved edits. Replaced posts are kept in rs-dec/hidden_posts.json.
 new = [{**p, "n": p["n"] + 23} for p in posts if p["iso"] < "2027"]
-hid = [p for p in rs["posts"] if p["n"] <= 23 and p["n"] not in (17, 23)]  # 19 Dec: user also removed the old 9-18 Dec placeholder cards
+hid = [p for p in rs["posts"] if p["n"] <= 23 ]  # 19 Dec: the whole old plan is replaced, Christmas and New Year too (the team did not like the plain shape cards)
 if hid:
     old = json.load(open("rs-dec/hidden_posts.json")) if os.path.exists("rs-dec/hidden_posts.json") else []
     keep = {p["n"]: p for p in old + hid}

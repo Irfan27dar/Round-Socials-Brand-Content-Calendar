@@ -22,10 +22,13 @@ P+=[
 ('19', '29 Dec Tue', 'Real numbers', 'Carousel', "Instagram results for a Dubai wellness brand, with the honest bit left in. 📊\n\n308,613 views in a month, and most of them came from ads. But most of the likes, comments, saves and shares didn't. They came from one good reel.\n\nAds get you seen. Good content gets you liked. Which one does your page need more of?", 'Instagram results Dubai, Meta ads results UAE, social media case study Dubai'),
 ('20', '28 Dec Mon', 'Get featured', 'Single', "How do you get your brand in the news in Dubai? Start with a real story. 🗞️\n\nA first showroom. A new launch. Something that's actually news. These are our clients Honeypot Furniture and Two Guys Home Furnishings.\n\nWhat's your brand's news this year? Tell us, we might know who'd want it.", 'PR agency Dubai, get featured in UAE press, brand awareness Dubai'),
 ('21', '23 Dec Wed', 'Your problem, our job', 'Single', "Three things small business owners in Dubai tell us every week. 💬\n\nNobody calls. People leave the website. There's no time for content. Which one is you?\n\nTell us below or send us a DM. We'll take it from there.", 'social media agency Dubai, small business marketing help UAE, content creation Dubai')]
+P+=[
+('23','25 Dec Fri','If Santa was our client','Carousel',"If Santa was a client at our Dubai marketing agency, this is the feedback we'd get. 🎅\n\nMore red. Some snow. One more take of the chimney, just to be safe.\n\nWe'd still do it, and we'd still love every minute. Merry Christmas from all of us at Round Social.\n\nWhich one have you heard this year? Or said? 👀","Christmas marketing Dubai, marketing agency Dubai, agency life, Christmas content ideas UAE"),
+('24','31 Dec Thu','Another round','Carousel',"Another round? Happy New Year from your social media agency in Dubai. 🥂\n\nA round of coffee for the early call times. Flowers for the clients who trusted us. Dinner for the shoots that ran late.\n\nThank you for a lovely 2026. Who are you buying a round for? Tag them.","New Year 2027 Dubai, social media agency Dubai, creative agency UAE")]
 P.sort(key=lambda p:p[1][:2])
 P.sort(key=lambda p:(p[1][3:6]=='Jan',p[1][:2]))
 shutil.rmtree('Final',ignore_errors=True);os.makedirs('Final')
-md=['# Round Social: 19 December 2026 to January 2027 posts and captions\n','21 posts, 73 images, all 1080 x 1440. The reel for 23 December lives in rs-bts-reel.\n']
+md=['# Round Social: 19 December 2026 to January 2027 posts and captions\n','23 posts, 83 images, all 1080 x 1440. The reel for 23 December lives in rs-bts-reel.\n']
 for i,d,t,f,c,k in P:
     fs=sorted(glob.glob(f'slides/{i}.png')+glob.glob(f'slides/{i}-*.png'));o=f"Final/{d} - {t.replace(chr(39),'')}";os.makedirs(o)
     for n,x in enumerate(fs,1): Image.open(x).convert('RGB').save(f'{o}/{n:02}.jpg',quality=95,subsampling=0)
@@ -33,7 +36,7 @@ for i,d,t,f,c,k in P:
     md.append(f"\n## {d} - {t} ({f}{', '+str(len(fs))+' slides' if len(fs)>1 else ''})\n\n{c}\n\n{k}\n")
 open('Final/Captions.md','w').write('\n'.join(md))
 W,H=405,540
-g=Image.new('RGB',(3*W+16,7*H+48),'white')
+g=Image.new('RGB',(3*W+16,8*H+56),'white')
 for n,p in enumerate(reversed(P)):  # newest first, like the profile
     x=sorted(glob.glob(f'slides/{p[0]}.png')+glob.glob(f'slides/{p[0]}-1.png'))[0]
     g.paste(Image.open(x).convert('RGB').resize((W,H)),(n%3*(W+8),n//3*(H+8)))
