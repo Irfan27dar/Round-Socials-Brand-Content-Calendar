@@ -28,7 +28,7 @@ P+=[
 P.sort(key=lambda p:p[1][:2])
 P.sort(key=lambda p:(p[1][3:6]=='Jan',p[1][:2]))
 shutil.rmtree('Final',ignore_errors=True);os.makedirs('Final')
-md=['# Round Social: 19 December 2026 to January 2027 posts and captions\n','23 posts, 83 images, all 1080 x 1440. The reel for 23 December lives in rs-bts-reel.\n']
+md=['# Round Social: 19 December 2026 to January 2027 posts and captions\n','23 posts, 83 images, all 1080 x 1440. The 23 December reel lives in rs-bts-reel, the six newer ones in rs-grid-reels.\n']
 for i,d,t,f,c,k in P:
     fs=sorted(glob.glob(f'slides/{i}.png')+glob.glob(f'slides/{i}-*.png'));o=f"Final/{d} - {t.replace(chr(39),'')}";os.makedirs(o)
     for n,x in enumerate(fs,1): Image.open(x).convert('RGB').save(f'{o}/{n:02}.jpg',quality=95,subsampling=0)
@@ -36,10 +36,17 @@ for i,d,t,f,c,k in P:
     md.append(f"\n## {d} - {t} ({f}{', '+str(len(fs))+' slides' if len(fs)>1 else ''})\n\n{c}\n\n{k}\n")
 open('Final/Captions.md','w').write('\n'.join(md))
 W,H=405,540
-g=Image.new('RGB',(3*W+16,8*H+56),'white')
-for n,p in enumerate(reversed(P)):  # newest first, like the profile
-    x=sorted(glob.glob(f'slides/{p[0]}.png')+glob.glob(f'slides/{p[0]}-1.png'))[0]
-    g.paste(Image.open(x).convert('RGB').resize((W,H)),(n%3*(W+8),n//3*(H+8)))
+import json
+G=[(int(p[1][:2])+(100 if 'Jan' in p[1] else 0),int(p[0]),sorted(glob.glob(f'slides/{p[0]}.png')+glob.glob(f'slides/{p[0]}-1.png'))[0]) for p in P]+[(23,22,'../../rs-bts-reel/cover.jpg')]
+G+=[(int(r['iso'][8:])+(100 if r['iso']>'2027' else 0),r['n'],f"../grids/roundsocial-2027-01/{r['n']}.jpg") for r in json.load(open('../../rs-grid-reels/reels.json'))]
+G.sort(reverse=True);json.dump([x[1] for x in G],open('grid_order.json','w'));rows=-(-len(G)//3)
+g=Image.new('RGB',(3*W+16,rows*(H+8)-8),'white')
+from PIL import ImageDraw
+for n,(d,k,x) in enumerate(G):  # newest first, like the profile
+    im=Image.open(x).convert('RGB').resize((W,H))
+    if k==22 or k>24:
+        q=ImageDraw.Draw(im);q.rounded_rectangle([W-58,16,W-16,58],10,fill='white');q.polygon([(W-44,26),(W-44,48),(W-27,37)],fill='black')
+    g.paste(im,(n%3*(W+8),n//3*(H+8)))
 g.save('Final/Grid preview.jpg',quality=92)
 cs=[p for p in P if p[3]=='Carousel'];W,H=324,432
 g=Image.new('RGB',(6*(W+8),len(cs)*(H+8)),'white')

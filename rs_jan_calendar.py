@@ -19,14 +19,14 @@ X = {  # post: pillar, headline, concept, check before posting
  7: ("Client work", "One table. Five posts.", "Five kinds of post from one Biryaniwalla shoot: person, movement, close-up, quiet one, extra.", "Biryaniwalla and the chef in the photo: OK needed. Check the 'Shot by Round Social' credit."),
  8: ("Orange", "They say blue Monday. We only do orange.", "One drink split down the middle, blue on one side and orange on the other.", "Lavash drink, recoloured on purpose: client OK needed."),
  9: ("Culture", "One quick post (the receipt)", "A joke receipt of everything that goes into one post.", "The numbers are made up. The caption says so, keep that line."),
- 10: ("Opinion", "Be the brand they screenshot", "Black and white Aurique photo with one orange word.", "Aurique: client OK needed."),
+ 10: ("Opinion", "Be the brand they screenshot", "The Aurique jar cut out on pink inside screenshot corners.", "Aurique: client OK needed."),
  11: ("Teach", "Interview your agency", "Five questions to ask before you hire an agency. DM keyword ROUND.", "Question four says the client owns the footage and the ad account. Only post if Round Social works that way."),
  12: ("Client work", "Round magazine: the details issue", "Magazine cover parody with Floarea flowers over the title.", "Floarea: client OK needed."),
  13: ("Teach", "Valentine's falls in Ramadan this year", "Four ways to change a Valentine's plan: warm tone, gifts, family, after sunset.", "Floarea: client OK needed. Check the 'shot by Round Social' credit."),
  # Tue/Thu set from the RS - CLIENTS Drive + Haneefa's references + the team's "Ads content text" sheet (18 Dec)
  14: ("Behind the scenes", "What you see. What we see.", "Our real set on one side, the finished picture pinned on top. Crew photos from the Floarea and Biryaniwalla shoots in the Drive.", "OK needed from Floarea, Biryaniwalla, the model and the crew. The dinner photo and the light photo are from the same restaurant, not proven to be the same day."),
  15: ("Teach", "Your content is pretty. So why isn't it selling?", "The team's own line from the 'RS - Ads content text' sheet, turned into three reasons. DM keyword PRETTY.", "The likes and orders numbers on the cover are made up as an example. Someone has to answer the PRETTY DMs."),
- 16: ("Culture", "Things you'll hear on our shoots", "Five lines over real crew photos from the Drive: kitchen, garden wall, Ronin, sunset, camera screen.", "The quotes are jokes, not real ones. Crew, model, Aurique and Biryaniwalla: OK needed."),
+ 16: ("Culture", "Things you'll hear on our shoots", "Five lines with our real crew cut out on bright flat colours.", "The quotes are jokes, not real ones. Crew, model, Aurique and Biryaniwalla: OK needed."),
  17: ("Teach", "Your customers are asking AI. Does it know you?", "The team's SEO, GEO and AEO idea, in plain words, with three things to fix first.", None),
  18: ("Teach", "You asked. We answered.", "Haneefa's question-bubble reference in our own look: one question each on ads, PR, SEO and social.", "Crew and chef in the cover photo: OK needed. Make sure the answers match what the team tells clients."),
  19: ("Client work", "308,613 views, and the part most agencies skip", "Real Instagram numbers from the Drive screenshots (1 to 30 June 2026), with the ads share shown openly.", "The client isn't named, but still get their OK. The top reel was a collab, so say so if anyone asks."),
@@ -60,6 +60,13 @@ posts.append({"n": 22, "iso": "2026-12-23", "d": "Wed 23 Dec", "f": "Reel", "p":
     "cap": "Behind the scenes at a content agency in Dubai. The squats, the softbox fights, and the last take that is never the last take.\n\nYou see the pretty shot. We remember how we got it.\n\nTag the person on your team who always says \u201cone more\u201d.\n\ncontent agency dubai \u00b7 behind the scenes shoot \u00b7 product videography dubai \u00b7 food videography dubai \u00b7 social media agency dubai",
     "ig": [], "pin": [], "shoot": "Ready, edit done. Check first: OK needed from Aurique, Floarea and Biryaniwalla, both Aurique models, the Floarea model, the chef and the crew.",
     "collab": False, "img": "roundsocial-2027-01/22.jpg", "vid": "roundsocial-2027-01-reels/22.mp4"})
+# Reels, 19 Dec: built in ../rs-grid-reels (eng.py, reels.py, mix.py; texts in info.py). Covers come from cov.py.
+for r in json.load(open("../rs-grid-reels/reels.json")):
+    day = dt.date.fromisoformat(r["iso"])
+    posts.append({"n": r["n"], "iso": r["iso"], "d": day.strftime("%a %-d %b"), "f": "Reel", "p": r["p"], "h": r["h"], "c": r["c"],
+        "cap": r["cap"] + "\n\n" + " \u00b7 ".join(x.strip() for x in r["kw"].split(",")), "ig": [], "pin": [],
+        "shoot": "Ready, edit done. Check first: " + r["chk"], "collab": False,
+        "img": f"roundsocial-2027-01/{r['n']}.jpg", "vid": f"roundsocial-2027-01-reels/{r['n']}.mp4"})
 posts.sort(key=lambda p: p["iso"])
 wb = load_workbook(F)
 if TAB in wb.sheetnames: s = wb[TAB]; s.delete_rows(2, s.max_row)
