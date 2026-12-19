@@ -76,8 +76,11 @@ m["brands"] = [x for x in m["brands"] if x["handle"] != "roundsocial"] + [{**{q:
 # 19 Dec: user moved 17 posts to 19-31 Dec. They replace the old plan there (Merry Christmas and the New Year card stay).
 # December numbers are n+23 so they never clash with the old posts' saved edits. Replaced posts are kept in rs-dec/hidden_posts.json.
 new = [{**p, "n": p["n"] + 23} for p in posts if p["iso"] < "2027"]
-hid = [p for p in rs["posts"] if p["n"] <= 23 and p["iso"] >= "2026-12-19" and p["n"] not in (17, 23)]
-if hid: json.dump(hid, open("rs-dec/hidden_posts.json", "w"), ensure_ascii=False, indent=1)
+hid = [p for p in rs["posts"] if p["n"] <= 23 and p["n"] not in (17, 23)]  # 19 Dec: user also removed the old 9-18 Dec placeholder cards
+if hid:
+    old = json.load(open("rs-dec/hidden_posts.json")) if os.path.exists("rs-dec/hidden_posts.json") else []
+    keep = {p["n"]: p for p in old + hid}
+    json.dump(sorted(keep.values(), key=lambda p: p["n"]), open("rs-dec/hidden_posts.json", "w"), ensure_ascii=False, indent=1)
 rs["posts"] = sorted([p for p in rs["posts"] if p["n"] <= 23 and p not in hid] + new, key=lambda p: (p["iso"], p["n"]))
 print("december", len(rs["posts"]), "hidden", len(hid), "january", len(jan))
 open(g, "w").write(h[:a] + json.dumps(data, ensure_ascii=False) + h[a + b:])
