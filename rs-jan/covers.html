@@ -10,7 +10,7 @@
 @font-face{font-family:SA;src:url("fonts/ITCAvantGardeStd-Md.ttf");font-weight:500}
 @font-face{font-family:SA;src:url("fonts/ITCAvantGardeStd-Demi.ttf");font-weight:600 900}
 *{box-sizing:border-box;margin:0}body{background:#777;font-variant-numeric:lining-nums}
-:root{--o:#F0641E;--k:#141312;--c:#F1ECE3;--y:#FFDF59;--b:#B1D4E1;--p:#FB9DB6;--m:#FFA41F;--g:#BFEBAC;--l:#BFC4EE}
+:root{--o:#F0641E;--k:#141312;--c:#F1ECE3;--y:#FFDF59;--b:#B1D4E1;--p:#FB9DB6;--m:#F0641E;--g:#BFEBAC;--l:#BFC4EE}
 .s{position:relative;width:1080px;height:1440px;overflow:hidden;background:var(--c);color:var(--k);font-family:SA;font-weight:400;letter-spacing:-.02em;margin-bottom:20px}
 b{font-weight:600}
 .ph{position:absolute;inset:0;background-size:cover}
@@ -26,7 +26,7 @@ p{font-size:37px;line-height:1.36;letter-spacing:-.02em;text-wrap:pretty}
 .w{color:#fff}.w i,.w .n{color:var(--a,var(--y))}
 .on i{color:#fff}
 .pa i,.pa .n{color:inherit}
-/* v2 colour: flat tiles are brand orange with white text (.or) or cream with orange italics (.cr) */
+/* tiles that used the lighter orange are brand orange with white text (.or) */
 .or{color:#fff}.or svg[stroke="#141312"]{stroke:#fff}
 .cr i,.cr .n{color:var(--o)}
 .or .ink,.cr .ink{color:var(--k)}.or .ink i{color:var(--o)}
@@ -35,9 +35,9 @@ body.sheet .s{zoom:.2;margin:0}body.sheet .s.bad{outline:30px solid #f0f;outline
 .sw{position:absolute;right:84px;bottom:74px;font-size:30px;font-weight:500}
 </style><body><script>
 const out=[];const L=c=>`<img class=logo src=img/logo_${c}.png>`;
-// v2: a flat tile's old pastel decides its new scheme. yellow/pink/amber/green -> orange + white text, blue/lilac -> cream + ink text
+// v4 (24 Dec 2026): tiles keep their original pastel. Only the old lighter orange (--m) is now brand orange, with white text
 const S=(id,h,cls='',st='')=>{const m=st.match(/^background:var\(--([ypmgbl])\)$/);
- if(m){const or='ypmg'.includes(m[1]);cls+=or?' or':' cr';st=`--bg:var(--${or?'o':'c'});background:var(--bg)`;
+ if(m){const or=m[1]=='m';if(or)cls+=' or';st=`--bg:var(--${m[1]});background:var(--bg)`;
   if(or)h=h.replaceAll('class=logo src=img/logo_k.png','class=logo src=img/logo_w.png').replace(/(?<!px )rgba\(20,19,18,\.\d+\)/g,'rgba(255,255,255,.45)')}
  out.push(`<div class="s ${cls}" id="${id}" style="${st}">${h}</div>`)};
 // photo slide: o={pos,size,shade,where(top px or bottom px),dark}
@@ -55,15 +55,15 @@ const C=(id,bg,n,h,p,pic,o={})=>S(id,`${pic}<div class=t style="${o.b?'bottom:90
 const F=(id,bg,img,pos,html,extra='')=>S(id,`<div style="position:absolute;left:64px;right:64px;top:64px;height:960px;background:url(img/${img}.jpg) ${pos}/cover"></div>${extra}<div class=t style="left:64px;right:64px;top:1070px">${html}</div>`,'pa',`background:var(--${bg})`);
 
 
-// Reel covers and the New Year post, v3 look (thin Avant Garde, brand orange and cream). Built from posts.html's styles.
-S('c22',`<div class=ph style="background-image:url(img/cov22.jpg)"></div><div class=t style="top:118px;text-align:center"><h1 style="font-size:112px;line-height:1.04">Behind every<br><i>pretty shot,</i></h1></div>`,'cr');
-S('c25',`<div class=ph style="background-image:url(img/cov25.jpg)"></div><div style="position:absolute;left:84px;right:84px;top:82px;height:412px;background:var(--o);display:grid;place-items:center;text-align:center"><h1 style="font-size:124px;line-height:1.02">One café.<br><i>Ten posts.</i></h1></div>`,'pa or on');
-S('c26',`<div class=t style="top:120px;text-align:center"><h1 style="font-size:128px;line-height:1.04">You’ve got<br><i>three seconds.</i></h1></div>${cut('cut_latte','left:50%;bottom:60px;width:800px;transform:translateX(-50%)')}`,'pa or on','background:var(--o)');
-S('c27',`<div class=t style="top:120px;text-align:center"><h1 style="font-size:124px;line-height:1.04">Client feedback,<br><i>live.</i></h1></div>${cut('cut_roses','left:50%;bottom:70px;height:820px;transform:translateX(-50%)')}`,'cr');
-S('c28',`<div class=ph style="background-image:url(img/cov28.jpg)"></div><div style="position:absolute;left:0;right:0;top:0;height:482px;background:var(--o);display:grid;place-items:center;text-align:center"><div><div style="font:400 76px/1 PF;letter-spacing:-.038em">What is your</div><div style="font:italic 500 146px/1.1 PF;letter-spacing:-.03em;margin-top:8px">colour saying?</div></div></div>`,'pa or on');
-S('c29',`${[0,1,2,3,4,5].map(k=>`<div style="position:absolute;left:0;right:0;top:${24+k*262}px;text-align:center;color:var(--o);font:500 372px/1 PF;letter-spacing:-.03em;white-space:nowrap">SUSHI</div>`).join('')}${cut('cut_sushi','left:50%;top:540px;width:1090px;transform:translateX(-50%)')}`,'cr');
-S('c30',`<div class=t style="top:84px;text-align:center"><h1 style="font-size:100px;line-height:1.04">Nine looks like<br><i>a brand.</i></h1></div><img src=img/cov30_grid.png style="position:absolute;left:111px;top:319px">`,'cr');
-S('c31',`<div style="position:absolute;left:44px;top:6px;font:500 690px/1 PF;letter-spacing:-.06em;color:var(--o);white-space:nowrap">20</div><div style="position:absolute;left:44px;top:470px;font:500 690px/1 PF;letter-spacing:-.06em;color:var(--o);white-space:nowrap">27</div><img src=img/cut_water.png style="position:absolute;right:40px;bottom:-2px;height:1150px"><div class=t style="left:66px;right:auto;bottom:268px;font:400 46px/1 PF">Happy New Year</div><div class=t style="left:66px;right:auto;bottom:78px"><h2 style="font-size:92px;line-height:1.06">Show us your<br><i>good side.</i></h2></div>`,'cr');
+// Reel covers and the New Year post, thin Avant Garde on the original tile colours; only the old lighter orange is brand orange. Built from posts.html's styles.
+S('c22',`<div class=ph style="background-image:url(img/cov22.jpg)"></div><div class=t style="top:118px;text-align:center"><h1 style="font-size:112px;line-height:1.04">Behind every<br><i>pretty shot,</i></h1></div>`,'pa');
+S('c25',`<div class=ph style="background-image:url(img/cov25.jpg)"></div><div style="position:absolute;left:84px;right:84px;top:82px;height:412px;background:var(--y);display:grid;place-items:center;text-align:center"><h1 style="font-size:124px;line-height:1.02">One café.<br><i>Ten posts.</i></h1></div>`,'pa');
+S('c26',`<div class=t style="top:120px;text-align:center"><h1 style="font-size:128px;line-height:1.04">You’ve got<br><i>three seconds.</i></h1></div>${cut('cut_latte','left:50%;bottom:60px;width:800px;transform:translateX(-50%)')}`,'pa','background:var(--m)');
+S('c27',`<div class=t style="top:120px;text-align:center"><h1 style="font-size:124px;line-height:1.04">Client feedback,<br><i>live.</i></h1></div>${cut('cut_roses','left:50%;bottom:70px;height:820px;transform:translateX(-50%)')}`,'pa','background:var(--y)');
+S('c28',`<div class=ph style="background-image:url(img/cov28.jpg)"></div><div style="position:absolute;left:0;right:0;top:0;height:482px;background:var(--p);display:grid;place-items:center;text-align:center"><div><div style="font:400 76px/1 PF;letter-spacing:-.038em">What is your</div><div style="font:italic 500 146px/1.1 PF;letter-spacing:-.03em;margin-top:8px">colour saying?</div></div></div>`,'pa');
+S('c29',`${[0,1,2,3,4,5].map(k=>`<div style="position:absolute;left:0;right:0;top:${24+k*262}px;text-align:center;color:var(--k);font:500 372px/1 PF;letter-spacing:-.03em;white-space:nowrap">SUSHI</div>`).join('')}${cut('cut_sushi','left:50%;top:540px;width:1090px;transform:translateX(-50%)')}`,'pa','background:var(--b)');
+S('c30',`<div class=t style="top:84px;text-align:center"><h1 style="font-size:100px;line-height:1.04">Nine looks like<br><i>a brand.</i></h1></div><img src=img/cov30_grid.png style="position:absolute;left:111px;top:319px">`,'pa','background:var(--b)');
+S('c31',`<div style="position:absolute;left:44px;top:6px;font:500 690px/1 PF;letter-spacing:-.06em;color:var(--p);white-space:nowrap">20</div><div style="position:absolute;left:44px;top:470px;font:500 690px/1 PF;letter-spacing:-.06em;color:var(--p);white-space:nowrap">27</div><img src=img/cut_water.png style="position:absolute;right:40px;bottom:-2px;height:1150px"><div class=t style="left:66px;right:auto;bottom:268px;font:400 46px/1 PF">Happy New Year</div><div class=t style="left:66px;right:auto;bottom:78px"><h2 style="font-size:92px;line-height:1.06">Show us your<br><i>good side.</i></h2></div>`,'pa','background:var(--g)');
 
 document.body.insertAdjacentHTML('beforeend',out.join(''));
 // preview only: posts.html#sheet shows every slide small on one page and outlines any slide whose text leaves the safe area

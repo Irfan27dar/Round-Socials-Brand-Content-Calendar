@@ -10,7 +10,7 @@
 @font-face{font-family:SA;src:url("fonts/ITCAvantGardeStd-Md.ttf");font-weight:500}
 @font-face{font-family:SA;src:url("fonts/ITCAvantGardeStd-Demi.ttf");font-weight:600 900}
 *{box-sizing:border-box;margin:0}body{background:#777;font-variant-numeric:lining-nums}
-:root{--o:#F0641E;--k:#141312;--c:#F1ECE3;--y:#FFDF59;--b:#B1D4E1;--p:#FB9DB6;--m:#FFA41F;--g:#BFEBAC;--l:#BFC4EE}
+:root{--o:#F0641E;--k:#141312;--c:#F1ECE3;--y:#FFDF59;--b:#B1D4E1;--p:#FB9DB6;--m:#F0641E;--g:#BFEBAC;--l:#BFC4EE}
 .s{position:relative;width:1080px;height:1440px;overflow:hidden;background:var(--c);color:var(--k);font-family:SA;font-weight:400;letter-spacing:-.02em;margin-bottom:20px}
 b{font-weight:600}
 .ph{position:absolute;inset:0;background-size:cover}
@@ -26,7 +26,7 @@ p{font-size:37px;line-height:1.36;letter-spacing:-.02em;text-wrap:pretty}
 .w{color:#fff}.w i,.w .n{color:var(--a,var(--y))}
 .on i{color:#fff}
 .pa i,.pa .n{color:inherit}
-/* v2 colour: flat tiles are brand orange with white text (.or) or cream with orange italics (.cr) */
+/* tiles that used the lighter orange are brand orange with white text (.or) */
 .or{color:#fff}.or svg[stroke="#141312"]{stroke:#fff}
 .cr i,.cr .n{color:var(--o)}
 .or .ink,.cr .ink{color:var(--k)}.or .ink i{color:var(--o)}
@@ -35,9 +35,9 @@ body.sheet .s{zoom:.2;margin:0}body.sheet .s.bad{outline:30px solid #f0f;outline
 .sw{position:absolute;right:84px;bottom:74px;font-size:30px;font-weight:500}
 </style><body><script>
 const out=[];const L=c=>`<img class=logo src=img/logo_${c}.png>`;
-// v2: a flat tile's old pastel decides its new scheme. yellow/pink/amber/green -> orange + white text, blue/lilac -> cream + ink text
+// v4 (24 Dec 2026): tiles keep their original pastel. Only the old lighter orange (--m) is now brand orange, with white text
 const S=(id,h,cls='',st='')=>{const m=st.match(/^background:var\(--([ypmgbl])\)$/);
- if(m){const or='ypmg'.includes(m[1]);cls+=or?' or':' cr';st=`--bg:var(--${or?'o':'c'});background:var(--bg)`;
+ if(m){const or=m[1]=='m';if(or)cls+=' or';st=`--bg:var(--${m[1]});background:var(--bg)`;
   if(or)h=h.replaceAll('class=logo src=img/logo_k.png','class=logo src=img/logo_w.png').replace(/(?<!px )rgba\(20,19,18,\.\d+\)/g,'rgba(255,255,255,.45)')}
  out.push(`<div class="s ${cls}" id="${id}" style="${st}">${h}</div>`)};
 // photo slide: o={pos,size,shade,where(top px or bottom px),dark}
@@ -55,7 +55,7 @@ const C=(id,bg,n,h,p,pic,o={})=>S(id,`${pic}<div class=t style="${o.b?'bottom:90
 const F=(id,bg,img,pos,html,extra='')=>S(id,`<div style="position:absolute;left:64px;right:64px;top:64px;height:960px;background:url(img/${img}.jpg) ${pos}/cover"></div>${extra}<div class=t style="left:64px;right:64px;top:1070px">${html}</div>`,'pa',`background:var(--${bg})`);
 
 // 01 hello january
-S('01',`${[0,1,2,3].map(k=>`<div style="position:absolute;left:0;right:0;top:${52+k*196}px;text-align:center;color:#fff;font:500 252px/1 PF;letter-spacing:-.03em;white-space:nowrap">JANUARY</div>`).join('')}
+S('01',`${[0,1,2,3].map(k=>`<div style="position:absolute;left:0;right:0;top:${52+k*196}px;text-align:center;color:var(--o);font:500 252px/1 PF;letter-spacing:-.03em;white-space:nowrap">JANUARY</div>`).join('')}
 <img src=img/cut_env_beret.png style="position:absolute;bottom:-85px;left:50%;height:1370px;transform:translateX(-50%)">
 <div class=t style="left:64px;bottom:88px;right:auto;font:400 46px/1.1 PF">New year.</div><div class=t style="right:56px;left:auto;bottom:88px;text-align:right;font:400 46px/1.1 PF">Same <i>orange.</i></div>`,'pa','background:var(--p)');
 
@@ -73,7 +73,7 @@ S('02-5',`${L('k')}<div class="t" style="top:400px;text-align:center"><h1>Now co
 // 03 bingo
 const B=[['New year,<br>new logo?'],['Can we<br>go viral?'],['My cousin<br>does design'],['Just one<br>small change'],['Free karak','f'],['Can you make<br>it pop?'],['We need it<br>yesterday'],['Let’s circle<br>back'],['Same budget,<br>more posts']];
 S('03',`${L('k')}<div class="t" style="top:170px;text-align:center"><h1 style="font-size:128px">Agency <i>bingo</i></h1><p style="font-weight:500;margin-top:10px">January edition</p></div>
-<div style="position:absolute;left:84px;top:450px;width:912px;height:840px;background:var(--c);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:4px;background:var(--k);border:4px solid var(--k)">${B.map(b=>`<div style="background:${b[1]?'var(--o)':'#fff'};color:${b[1]?'#fff':'inherit'};display:flex;align-items:center;justify-content:center;text-align:center;font:${b[1]?'italic':''} 500 ${b[1]?50:37}px/1.14 PF">${b[0]}</div>`).join('')}</div>
+<div style="position:absolute;left:84px;top:450px;width:912px;height:840px;background:var(--c);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:4px;background:var(--k);border:4px solid var(--k)">${B.map(b=>`<div style="background:${b[1]?'var(--y)':'#fff'};display:flex;align-items:center;justify-content:center;text-align:center;font:${b[1]?'italic':''} 500 ${b[1]?50:37}px/1.14 PF">${b[0]}</div>`).join('')}</div>
 <svg viewBox="0 0 1080 1440" style="position:absolute;inset:0" fill=none stroke="#E0341B" stroke-width=9 stroke-linecap=round><path d="M112 862c0-108 268-128 278-8s-268 132-282 22 160-142 268-92"/><path d="M406 582c0-108 264-124 272-6s-262 128-276 20 158-138 262-88"/><path d="M706 1150c0-108 272-126 280-6s-270 130-284 22 160-140 270-90"/></svg>
 <div class=t style="bottom:64px;text-align:center;font-size:34px;font-weight:500">How many did you get this week?</div>`,'pa','background:var(--l)');
 
@@ -126,9 +126,9 @@ Q.forEach((q,i)=>S('11-'+(i+2),`<div class=t style="top:100px">${st('Question '+
 
 // 12 magazine
 S('12',`<div class=ph style="background:url(img/pinkclose.jpg) 50% 0/cover;filter:brightness(1.08)"></div>
-<div style="position:absolute;top:24px;left:0;right:0;text-align:center;font:500 400px/1 PF;letter-spacing:-.04em;color:var(--o)">Round</div>
+<div style="position:absolute;top:24px;left:0;right:0;text-align:center;font:500 400px/1 PF;letter-spacing:-.04em;color:var(--y)">Round</div>
 <div style="position:absolute;inset:0;background:url(img/full_pinkclose.png) 50% 0/cover;filter:brightness(1.08)"></div>
-<div class="t" style="left:0;right:0;bottom:0;background:var(--o);color:#fff;padding:34px 64px 52px"><h1 style="font-size:128px">The <i>details</i> issue</h1><div style="display:flex;justify-content:space-between;font-size:32px;font-weight:500;margin-top:26px"><span>Flowers by Floarea</span><span>December 2026</span></div></div>`,'pa');
+<div class="t" style="left:0;right:0;bottom:0;background:var(--y);padding:34px 64px 52px"><h1 style="font-size:128px">The <i>details</i> issue</h1><div style="display:flex;justify-content:space-between;font-size:32px;font-weight:500;margin-top:26px"><span>Flowers by Floarea</span><span>December 2026</span></div></div>`,'pa');
 
 // 13 valentine
 S('13-1',`${L('k')}<div class=t style="top:200px;text-align:center"><h1 style="font-size:124px">Valentine’s falls in <i>Ramadan</i> this year.</h1></div>${cut('cut_roses','left:50%;bottom:50px;width:780px;transform:translateX(-50%)')}`,'pa','background:var(--p)');
@@ -176,7 +176,7 @@ BIG('17-4','AEO','gets you <i>quoted.</i>','Answer engine optimisation. Someone 
 S('17-5',`<div class=t style="top:120px"><h1 style="font-size:132px">Start with <i>these</i> three.</h1></div><div class=t style="bottom:110px">${[['Same facts everywhere','Your name, area, hours and services should match on your site, Google and Instagram.'],['Answer real questions','Take what customers ask on WhatsApp and put the answers on your website.'],['Get talked about','Press and reviews tell search and AI that you’re real.']].map(r=>`<div style="border-top:2px solid rgba(20,19,18,.35);padding:34px 0"><b style="font:400 60px/1.1 PF">${r[0]}</b><p style="margin-top:14px;font-size:37px;opacity:.85">${r[1]}</p></div>`).join('')}</div>`,'pa','background:var(--l)');
 
 // 18 you asked
-const bub=(t,css,o)=>`<div style="position:absolute;${css};background:${o?'var(--o)':'#fff'};color:${o?'#fff':'var(--k)'};border-radius:40px;padding:26px 40px;font-size:38px;font-weight:500;box-shadow:0 16px 40px rgba(0,0,0,.3)">${t}</div>`;
+const bub=(t,css,o)=>`<div style="position:absolute;${css};background:${o?'var(--y)':'#fff'};color:var(--k);border-radius:40px;padding:26px 40px;font-size:38px;font-weight:500;box-shadow:0 16px 40px rgba(0,0,0,.3)">${t}</div>`;
 S('18-1',`${cut('cut_two','left:0;bottom:0;height:980px')}<div class=t style="top:90px"><h1 style="font-size:160px">You asked.<br>We <i>answered.</i></h1></div>`+bub('How long before<br>ads work?','right:56px;top:560px;transform:rotate(3deg)')+bub('Can you get me<br>in the news?','right:40px;top:1180px;transform:rotate(-3deg)',1),'pa','background:var(--b)');
 const A=(id,tag,q,a,p,bg)=>S(id,`<div class=t style="top:100px"><span class=ink style="display:inline-block;background:#fff;border-radius:44px 44px 44px 8px;padding:34px 46px;font-size:48px;line-height:1.2;font-weight:500;max-width:820px">${q}</span></div><div class=t style="bottom:110px"><div class=n>${tag}</div><h1 style="font-size:126px">${a}</h1><p style="margin-top:36px;font-size:43px">${p}</p></div>`,'pa',`background:var(--${bg})`);
 A('18-2','Ads','How long before my ads work?','Give them time to <i>learn.</i>','Judge them after a couple of weeks, not a couple of days. Big changes every morning make them start again.','y');
@@ -188,8 +188,8 @@ S('18-6',`${L('k')}<div class=t style="top:440px;text-align:center"><h1 style="f
 // 19 real numbers
 const ring=(pc,col,bg,inner,top)=>{const r=400,c=2*Math.PI*r;return `<div style="position:absolute;left:100px;top:${top}px;width:880px;height:880px"><svg viewBox="0 0 880 880" style="position:absolute;inset:0;transform:rotate(-90deg)" fill=none stroke-width=46><circle cx=440 cy=440 r=${r} stroke="${bg}"/><circle cx=440 cy=440 r=${r} stroke="${col}" stroke-dasharray="${c*pc/100} ${c}"/></svg><div style="position:absolute;inset:0;display:grid;place-content:center;text-align:center">${inner}</div></div>`};
 S('19-1',`${L('k')}<div class=t style="top:250px;text-align:center"><p style="font-size:44px;font-weight:500">One Dubai wellness client. One month.</p></div><div style="position:absolute;left:0;right:0;top:470px;text-align:center;font:400 290px/1 PF;letter-spacing:-.05em;font-variant-numeric:lining-nums">308,613</div><div class=t style="top:800px;text-align:center"><h1 style="font-size:150px"><i>views.</i></h1><p style="margin-top:60px;font-size:46px">Now the part most agencies skip.</p></div>`,'pa','background:var(--b)');
-S('19-2',`${ring(86.3,'#fff','rgba(255,255,255,.3)','<div style="font:400 220px/1 PF;font-variant-numeric:lining-nums;letter-spacing:-.04em">86.3%</div><p style="font-size:46px;font-weight:500;margin-top:14px">came from ads</p>',90)}<div class="t" style="bottom:100px"><h2>Yes, we <i>paid</i> for most of them.</h2><p style="margin-top:26px">That’s what ads are for. They put you in front of people who’ve never heard of you.</p></div>`,'pa','background:var(--y)');
-S('19-3',`${ring(9.4,'#fff','rgba(255,255,255,.3)','<div style="font:400 220px/1 PF;font-variant-numeric:lining-nums;letter-spacing:-.04em">9.4%</div><p style="font-size:46px;font-weight:500;margin-top:14px">of interactions came from ads</p>',90)}<div class=t style="bottom:100px"><h2>But the <i>love</i> didn’t.</h2><p style="margin-top:26px">7,718 likes, comments, saves and shares, and most of them came from one good reel.</p></div>`,'pa','background:var(--p)');
+S('19-2',`${ring(86.3,'var(--o)','rgba(20,19,18,.1)','<div style="font:400 220px/1 PF;font-variant-numeric:lining-nums;letter-spacing:-.04em">86.3%</div><p style="font-size:46px;font-weight:500;margin-top:14px">came from ads</p>',90)}<div class="t" style="bottom:100px"><h2>Yes, we <i>paid</i> for most of them.</h2><p style="margin-top:26px">That’s what ads are for. They put you in front of people who’ve never heard of you.</p></div>`,'pa','background:var(--y)');
+S('19-3',`${ring(9.4,'var(--k)','rgba(20,19,18,.12)','<div style="font:400 220px/1 PF;font-variant-numeric:lining-nums;letter-spacing:-.04em">9.4%</div><p style="font-size:46px;font-weight:500;margin-top:14px">of interactions came from ads</p>',90)}<div class=t style="bottom:100px"><h2>But the <i>love</i> didn’t.</h2><p style="margin-top:26px">7,718 likes, comments, saves and shares, and most of them came from one good reel.</p></div>`,'pa','background:var(--p)');
 S('19-4',`${L('k')}<div class="t" style="top:380px;text-align:center"><h1 style="font-size:150px">Ads get you <i>seen.</i> Good content gets you <i>liked.</i></h1><p style="margin-top:56px;font-size:43px">You need both. Ask your agency which is which.</p></div><div class=t style="bottom:76px;text-align:center;font-size:27px">Instagram insights, 1 to 30 June 2026</div>`,'pa','background:var(--g)');
 
 // 20 PR headlines
@@ -197,7 +197,7 @@ const clip=(o,h,c,rot,x)=>`<div style="background:${c};color:var(--k);padding:34
 S('20',`${L('k')}<div class=t style="top:210px;text-align:center"><h1 style="font-size:94px">Good brands get noticed. Smart brands get <i>featured.</i></h1></div><div class=t style="bottom:96px;left:96px;right:96px;display:grid;gap:22px">${clip('Khaleej Times','Honeypot Furniture UAE opens its first Dubai showroom in Al Quoz','#fff',-1.6,-14)}${clip('Interior Daily','UK-based furniture retailer expands UAE presence with first showroom','#F1ECE3',1.2,16)}${clip('Khaleej Times','Two Guys Home Furnishings launches one-stop home furnishing brand in Dubai','#fff',-1,-6)}</div>`,'pa','background:var(--m)');
 
 // 21 problem / fix
-const ch=(t,me)=>`<div style="justify-self:${me?'end':'start'};max-width:860px;background:${me?'var(--o)':'#fff'};color:${me?'#fff':'var(--k)'};border-radius:${me?'44px 44px 10px 44px':'44px 44px 44px 10px'};padding:30px 42px;font-size:40px;line-height:1.24;font-weight:${me?500:400}">${t}</div>`;
+const ch=(t,me)=>`<div style="justify-self:${me?'end':'start'};max-width:860px;background:${me?'var(--g)':'#fff'};color:var(--k);border-radius:${me?'44px 44px 10px 44px':'44px 44px 44px 10px'};padding:30px 42px;font-size:40px;line-height:1.24;font-weight:${me?500:400}">${t}</div>`;
 S('21',`${cut('cut_water','right:0;bottom:0;height:1080px')}<div class=t style="top:100px;text-align:center"><h1 style="font-size:134px">Your problem.<br><i>Our</i> job.</h1></div>`,'pa','background:var(--l)');
 out[out.length-1]=out.at(-1).replace(/<\/div>$/,`<div class=t style="bottom:90px;display:grid;gap:22px">${ch('We post daily. Nobody calls.')}${ch('Let’s give them a reason to.',1)}${ch('People leave our website.')}${ch('They can’t find the next step.',1)}${ch('We’ve got no time for content.')}${ch('One shoot day. One month of posts.',1)}</div></div>`);
 
