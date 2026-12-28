@@ -89,6 +89,8 @@ ADS = [
     ]),
 ]
 
+SKIP = {("empress", 48)}  # taken off by the user; the number stays used so other ids do not move (48 = dog ad, 28 Dec 2026)
+
 def dur(p):
     return float(subprocess.run([FF + "ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p], capture_output=True, text=True).stdout)
 
@@ -99,7 +101,9 @@ def main():
         for cname, note, items in camps:
             its = []
             for kind, src, title, *cap in items:
-                n += 1; base = f"{d}/{n:02d}"; it = {"id": f"a{n:02d}", "t": kind, "title": title, "img": base[6:] + ".jpg"}
+                n += 1
+                if (folder, n) in SKIP: continue
+                base = f"{d}/{n:02d}"; it = {"id": f"a{n:02d}", "t": kind, "title": title, "img": base[6:] + ".jpg"}
                 if cap: it["cap"] = cap[0]
                 if kind == "Static":
                     if not os.path.exists(base + ".jpg"):
