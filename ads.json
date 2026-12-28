@@ -218,66 +218,323 @@
   "niche": "Paid ads, home massage",
   "campaigns": [
    {
-    "name": "Date Night",
-    "note": "Set 4, the photo-led round.",
+    "name": "Set 21: Real photos five",
+    "note": "Approved. The client's own footage, cleaned and upscaled.",
     "items": [
      {
-      "id": "a01",
+      "id": "a48",
       "t": "Static",
-      "title": "Greeting",
-      "img": "ads/empress/01.jpg"
+      "title": "The dog got a belly rub. Your turn.",
+      "img": "ads/empress/48.jpg",
+      "cap": "Everyone at home gets looked after except you. Let's fix that. We bring the bed, the linen and the oils, and your dog can watch. Balinese massage at home in Dubai. Book on WhatsApp."
      },
      {
-      "id": "a02",
+      "id": "a49",
       "t": "Static",
-      "title": "Swans",
-      "img": "ads/empress/02.jpg"
+      "title": "Pick an oil. That's your whole job.",
+      "img": "ads/empress/49.jpg",
+      "cap": "We bring the bed, set it up and tidy it all away after. You pick the oil you like and lie down. Balinese massage at home in Dubai, every day from 10 am to 10 pm. Book on WhatsApp."
      },
      {
-      "id": "a03",
+      "id": "a50",
       "t": "Static",
-      "title": "Side by side",
-      "img": "ads/empress/03.jpg"
+      "title": "On your feet all day. In our hands tonight.",
+      "img": "ads/empress/50.jpg",
+      "cap": "Work, school run, shops, stairs. Your feet did all of it. Give them a proper foot massage on your own sofa or bed. We come to you anywhere in Dubai. Book on WhatsApp."
      },
      {
-      "id": "a04",
+      "id": "a51",
       "t": "Static",
-      "title": "Switch off",
-      "img": "ads/empress/04.jpg"
+      "title": "Out of office. Back in an hour.",
+      "img": "ads/empress/51.jpg",
+      "cap": "No calls. No emails. One quiet hour with your eyes closed. We bring a Balinese massage to your home, villa or hotel in Dubai. Book on WhatsApp."
      },
      {
-      "id": "a05",
+      "id": "a52",
       "t": "Static",
-      "title": "Gallery print",
-      "img": "ads/empress/05.jpg"
-     },
-     {
-      "id": "a06",
-      "t": "Static",
-      "title": "Mosaic",
-      "img": "ads/empress/06.jpg"
+      "title": "Your face is off duty.",
+      "img": "ads/empress/52.jpg",
+      "cap": "It smiled in meetings and squinted at screens all day. Let it rest. Face massage at home in Dubai, with everything brought to you. Book on WhatsApp."
      }
     ]
    },
    {
-    "name": "All services videos",
-    "note": "Two 9:16 ads that walk through the treatments, with Google reviews and the booking card.",
+    "name": "Set 20: Handmade five",
+    "note": "Approved. Pictures made with AI in handmade styles: embroidery, paper, towels, clay and sand.",
     "items": [
      {
-      "id": "a07",
-      "t": "Video",
-      "title": "What does your body need? (26s)",
-      "img": "ads/empress/07.jpg",
-      "vid": "ads/empress/07.mp4",
-      "len": 26
+      "id": "a43",
+      "t": "Static",
+      "title": "Some things are still done by hand.",
+      "img": "ads/empress/43.jpg",
+      "cap": "No machines. No shortcuts. Just a therapist from Bali, warm oil and two good hands. We bring the bed, the linen and the towels to your home in Dubai. Message us on WhatsApp to book."
      },
      {
-      "id": "a08",
-      "t": "Video",
-      "title": "The spa that comes to you (36s)",
-      "img": "ads/empress/08.jpg",
-      "vid": "ads/empress/08.mp4",
-      "len": 36
+      "id": "a44",
+      "t": "Static",
+      "title": "The calmest window in Dubai.",
+      "img": "ads/empress/44.jpg",
+      "cap": "Tonight it could be yours. We come to your home, set up the bed and let the city carry on without you. Balinese massage at home, every day from 10 am to 10 pm. Book on WhatsApp."
+     },
+     {
+      "id": "a45",
+      "t": "Static",
+      "title": "Made it over the hump? Now lie down.",
+      "img": "ads/empress/45.jpg",
+      "cap": "You got through the hard part of the week. Now it's your turn on the bed. We bring everything to your home in Dubai, and you just lie down. Message us on WhatsApp."
+     },
+     {
+      "id": "a46",
+      "t": "Static",
+      "title": "Bent out of shape? We'll knead you back.",
+      "img": "ads/empress/46.jpg",
+      "cap": "Desk all day, phone all night. Your back feels it. Book a Balinese massage at home in Dubai and give your body an hour to let go. Message us on WhatsApp."
+     },
+     {
+      "id": "a47",
+      "t": "Static",
+      "title": "Rake the day off your back.",
+      "img": "ads/empress/47.jpg",
+      "cap": "Smooth, warm stones and slow, steady hands. Hot stone massage at home in Dubai, with the bed, linen and oils all brought to you. Book on WhatsApp."
+     }
+    ]
+   },
+   {
+    "name": "Set 19: AI idea five, part 2",
+    "note": "Approved. Pictures made with AI, using the real uniform and logo as reference.",
+    "items": [
+     {
+      "id": "a38",
+      "t": "Static",
+      "title": "Bali is on its way up.",
+      "img": "ads/empress/38.jpg",
+      "cap": "Balinese massage at home in Dubai. Therapists from Bali, fresh linen and warm oils, straight to your door. Book on WhatsApp."
+     },
+     {
+      "id": "a39",
+      "t": "Static",
+      "title": "Creased? We’ll smooth that out.",
+      "img": "ads/empress/39.jpg",
+      "cap": "Balinese massage at home in Dubai. Some weeks leave you a bit crumpled. Lie down and let us work on it. Book on WhatsApp."
+     },
+     {
+      "id": "a40",
+      "t": "Static",
+      "title": "Sheikh Zayed Road ends here.",
+      "img": "ads/empress/40.jpg",
+      "cap": "Balinese massage at home in Dubai. You sat in traffic all day. Now lie down, and nobody has to drive anywhere. Book on WhatsApp."
+     },
+     {
+      "id": "a41",
+      "t": "Static",
+      "title": "The slowest hour of your week.",
+      "img": "ads/empress/41.jpg",
+      "cap": "Balinese massage at home in Dubai. One hour with no rush and nowhere to be. Book on WhatsApp."
+     },
+     {
+      "id": "a42",
+      "t": "Static",
+      "title": "You water the plants. Who looks after you?",
+      "img": "ads/empress/42.jpg",
+      "cap": "Balinese massage at home in Dubai. You look after the house, the kids and the plants. This hour is yours. Book on WhatsApp."
+     }
+    ]
+   },
+   {
+    "name": "Set 18: AI idea five",
+    "note": "Approved. Pictures made with AI, using the real uniform and logo as reference.",
+    "items": [
+     {
+      "id": "a33",
+      "t": "Static",
+      "title": "Look who's at your door.",
+      "img": "ads/empress/33.jpg",
+      "cap": "Home massage in Dubai. No drive, no parking, no waiting room. Just open the door. Book on WhatsApp."
+     },
+     {
+      "id": "a34",
+      "t": "Static",
+      "title": "We put the city to bed.",
+      "img": "ads/empress/34.jpg",
+      "cap": "Balinese massage at home in Dubai. The city can sleep. So can you. We come to you, any day from 10 am to 10 pm. Book on WhatsApp."
+     },
+     {
+      "id": "a35",
+      "t": "Static",
+      "title": "That's a lot to carry.",
+      "img": "ads/empress/35.jpg",
+      "cap": "Balinese massage at home in Dubai. Work, kids, traffic, all of it on your shoulders. Put it down for an hour. Book on WhatsApp."
+     },
+     {
+      "id": "a36",
+      "t": "Static",
+      "title": "Cloud nine does home visits.",
+      "img": "ads/empress/36.jpg",
+      "cap": "Balinese massage at home in Dubai. We bring the bed, the linen and the oils. You just lie down. Book on WhatsApp."
+     },
+     {
+      "id": "a37",
+      "t": "Static",
+      "title": "Running on 3%? Lie down and charge.",
+      "img": "ads/empress/37.jpg",
+      "cap": "Balinese massage at home in Dubai. Your phone gets charged every night. When was your turn? Book on WhatsApp."
+     }
+    ]
+   },
+   {
+    "name": "Set 17: Idea-led five",
+    "note": "Approved. The picture carries the idea.",
+    "items": [
+     {
+      "id": "a29",
+      "t": "Static",
+      "title": "We take the week off your back.",
+      "img": "ads/empress/29.jpg",
+      "cap": "Home massage in Dubai. Monday is already gone. Give us an hour and we'll see to the rest. Book on WhatsApp."
+     },
+     {
+      "id": "a30",
+      "t": "Static",
+      "title": "Weekend away. Zero kilometres.",
+      "img": "ads/empress/30.jpg",
+      "cap": "Balinese massage at home in Dubai. No packing, no driving, no checking in. Your weekend away comes to you. Book on WhatsApp."
+     },
+     {
+      "id": "a31",
+      "t": "Static",
+      "title": "Enough for today.",
+      "img": "ads/empress/31.jpg",
+      "cap": "Balinese massage at home in Dubai. Close the notebook. You've done enough for today. We'll set up right next to your desk. Book on WhatsApp."
+     },
+     {
+      "id": "a32",
+      "t": "Static",
+      "title": "We undo knots.",
+      "img": "ads/empress/32.jpg",
+      "cap": "Deep tissue massage at home in Dubai. Tight neck? Stiff shoulders? Bring us your knots. Actually, stay there, we'll come to you. Book on WhatsApp."
+     }
+    ]
+   },
+   {
+    "name": "Set 16: Third five",
+    "note": "Approved. Bold headlines on real footage.",
+    "items": [
+     {
+      "id": "a24",
+      "t": "Static",
+      "title": "Roll, smooth, repeat.",
+      "img": "ads/empress/24.jpg",
+      "cap": "Madero therapy at home in Dubai. A body-sculpting massage with shaped wooden tools for your legs, hips and stomach. 60 or 90 minutes, and we come to you. Results vary from person to person. Book on WhatsApp."
+     },
+     {
+      "id": "a25",
+      "t": "Static",
+      "title": "Put the phone down. We'll hold your hand.",
+      "img": "ads/empress/25.jpg",
+      "cap": "Balinese massage at home in Dubai. Your hands type, scroll, carry and cook all day. Give them an hour off. Book on WhatsApp, then put the phone away."
+     },
+     {
+      "id": "a26",
+      "t": "Static",
+      "title": "Drop your shoulders.",
+      "img": "ads/empress/26.jpg",
+      "cap": "Balinese massage at home in Dubai. If your shoulders just moved down while you read this, it's time. Book on WhatsApp."
+     },
+     {
+      "id": "a27",
+      "t": "Static",
+      "title": "This bed is taken. By you.",
+      "img": "ads/empress/27.jpg",
+      "cap": "Home massage in Dubai, with nothing for you to do. We bring the bed, the fresh linen and the oils, then we pack it all away. Book on WhatsApp."
+     },
+     {
+      "id": "a28",
+      "t": "Static",
+      "title": "The traffic. The parking. The drive back. Just the massage.",
+      "img": "ads/empress/28.jpg",
+      "cap": "Hot stone massage at home in Dubai. No traffic, no parking, no drive back. Just warm stones and your own sofa after. Book on WhatsApp."
+     }
+    ]
+   },
+   {
+    "name": "Set 15: Second five",
+    "note": "Approved. One service or moment per ad, real footage.",
+    "items": [
+     {
+      "id": "a19",
+      "t": "Static",
+      "title": "Your spa just rang the bell.",
+      "img": "ads/empress/19.jpg",
+      "cap": "Home massage in Dubai, without the drive there and back. Your therapist arrives with the table, fresh linen and warm oils. You just open the door. Book on WhatsApp."
+     },
+     {
+      "id": "a20",
+      "t": "Static",
+      "title": "10,000 steps today. None tonight.",
+      "img": "ads/empress/20.jpg",
+      "cap": "Foot massage at home in Dubai, for the days you never sat down. Put your feet up. We'll come to you. Book on WhatsApp."
+     },
+     {
+      "id": "a21",
+      "t": "Static",
+      "title": "Your face works late too.",
+      "img": "ads/empress/21.jpg",
+      "cap": "Face massage at home in Dubai. All that frowning at a screen has to go somewhere. Lie back, close your eyes and let your face rest. Book on WhatsApp."
+     },
+     {
+      "id": "a22",
+      "t": "Static",
+      "title": "Melt.",
+      "img": "ads/empress/22.jpg",
+      "cap": "Hot stone massage at home in Dubai. Smooth warm stones, slow hands and nowhere to be after. Book on WhatsApp."
+     },
+     {
+      "id": "a23",
+      "t": "Static",
+      "title": "6:00 Last call. 7:00 Dinner. 8:00 Kids in bed. 8:15 Massage.",
+      "img": "ads/empress/23.jpg",
+      "cap": "Evening massage at home in Dubai. The day is done and the house is quiet. This part is yours. Open daily from 10 am to 10 pm. Book on WhatsApp."
+     }
+    ]
+   },
+   {
+    "name": "Set 14: Campaign of five",
+    "note": "Approved. Five angles, all from the client's own footage.",
+    "items": [
+     {
+      "id": "a14",
+      "t": "Static",
+      "title": "The city can wait.",
+      "img": "ads/empress/14.jpg",
+      "cap": "Home massage in Dubai, without the drive there or back.\nYour therapist arrives with the table, fresh linen and warm oils, and sets it all up at your home, villa or hotel. You only have to lie down."
+     },
+     {
+      "id": "a15",
+      "t": "Static",
+      "title": "We know where your week went.",
+      "img": "ads/empress/15.jpg",
+      "cap": "The laptop sits in your neck. The school run sits in your shoulders. The long drive sits in your upper back.\nBook a deep tissue massage at home in Dubai and tell your therapist where to start."
+     },
+     {
+      "id": "a16",
+      "t": "Static",
+      "title": "For the one carrying everything.",
+      "img": "ads/empress/16.jpg",
+      "cap": "Prenatal massage in Dubai, from 20 weeks, in your own home.\nYou lie on your side with pillows all around you, so there is no pressure on your bump. Our therapists use pregnancy-safe oils, and every one of them is a mother too.\nPlease tell us how many weeks you are when you book. If your doctor has advised against massage, please follow their advice."
+     },
+     {
+      "id": "a17",
+      "t": "Static",
+      "title": "Girls' night, lying down.",
+      "img": "ads/empress/17.jpg",
+      "cap": "A girls' night in, with a massage for every friend.\nUp to 8 of you at the same time, each with your own therapist. Everyone picks her own treatment. Send us your date early so we can plan the team."
+     },
+     {
+      "id": "a18",
+      "t": "Static",
+      "title": "Hands you'll ask for by name.",
+      "img": "ads/empress/18.jpg",
+      "cap": "Senior therapists from Bali, with an average of 15 years of experience.\nClients come back and ask for them by name. Meet yours at home, anywhere in Dubai."
      }
     ]
    },
@@ -324,6 +581,70 @@
       "img": "ads/empress/13.jpg",
       "vid": "ads/empress/13.mp4",
       "len": 18
+     }
+    ]
+   },
+   {
+    "name": "All services videos",
+    "note": "Two 9:16 ads that walk through the treatments, with Google reviews and the booking card.",
+    "items": [
+     {
+      "id": "a07",
+      "t": "Video",
+      "title": "What does your body need? (26s)",
+      "img": "ads/empress/07.jpg",
+      "vid": "ads/empress/07.mp4",
+      "len": 26
+     },
+     {
+      "id": "a08",
+      "t": "Video",
+      "title": "The spa that comes to you (36s)",
+      "img": "ads/empress/08.jpg",
+      "vid": "ads/empress/08.mp4",
+      "len": 36
+     }
+    ]
+   },
+   {
+    "name": "Date Night",
+    "note": "Set 4, the photo-led round.",
+    "items": [
+     {
+      "id": "a01",
+      "t": "Static",
+      "title": "Greeting",
+      "img": "ads/empress/01.jpg"
+     },
+     {
+      "id": "a02",
+      "t": "Static",
+      "title": "Swans",
+      "img": "ads/empress/02.jpg"
+     },
+     {
+      "id": "a03",
+      "t": "Static",
+      "title": "Side by side",
+      "img": "ads/empress/03.jpg"
+     },
+     {
+      "id": "a04",
+      "t": "Static",
+      "title": "Switch off",
+      "img": "ads/empress/04.jpg"
+     },
+     {
+      "id": "a05",
+      "t": "Static",
+      "title": "Gallery print",
+      "img": "ads/empress/05.jpg"
+     },
+     {
+      "id": "a06",
+      "t": "Static",
+      "title": "Mosaic",
+      "img": "ads/empress/06.jpg"
      }
     ]
    }

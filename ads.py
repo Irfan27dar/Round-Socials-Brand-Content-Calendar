@@ -4,7 +4,7 @@ so they get their own 'Ad creatives' view instead of a monthly grid. Latest roun
 Run:  uv run -q --with pillow python ads.py      -> grids/ads/<folder>/NN.jpg|mp4 (web copies) + ads.json
 build_grid.py reads ads.json into the page as ADS. Approval/comments are stored under keys 'ads_<handle>_<id>'.
 """
-import json, os, subprocess
+import glob, json, os, re, subprocess
 from PIL import Image
 
 RM = "/Users/mac/Documents/Projects/round media/"
@@ -20,6 +20,30 @@ BLONDE = MEA + "Signature California Blonde/"
 ED = BLONDE + "Static ads round 2 editorial/mea signature blonde "
 XM = MEA + "Christmas videos/mea christmas "
 DN = EBM + "Edited Ads/Ads/Set 4 - Photo-led/Empress_DateNight_"
+
+# EBM sets approved 28 Dec 2026: art and copy come from each set folder ("Ad copy - *.txt"), numbered by the _N_ in the file name.
+SETS = [(14, "Campaign of five", "Five angles, all from the client's own footage."),
+        (15, "Second five", "One service or moment per ad, real footage."),
+        (16, "Third five", "Bold headlines on real footage."),
+        (17, "Idea-led five", "The picture carries the idea."),
+        (18, "AI idea five", "Pictures made with AI, using the real uniform and logo as reference."),
+        (19, "AI idea five, part 2", "Pictures made with AI, using the real uniform and logo as reference."),
+        (20, "Handmade five", "Pictures made with AI in handmade styles: embroidery, paper, towels, clay and sand."),
+        (21, "Real photos five", "The client's own footage, cleaned and upscaled.")]
+def ebm_set(no, name, note):
+    d = f"{EBM}Edited Ads/Ads/Set {no} - {name}/"; txt = open(glob.glob(d + "Ad copy*.txt")[0]).read(); items = []
+    for f in sorted(glob.glob(d + "Empress_*_1080x1350.jpg"), key=lambda p: int(re.search(r"_(\d)_[A-Za-z]+_1080", p)[1])):
+        n = re.search(r"_(\d)_[A-Za-z]+_1080", f)[1]
+        if no == 14:
+            b = re.search(rf"^AD {n} - .*?(?=^AD \d - |\Z)", txt, re.S | re.M)[0]
+            head = re.search(r"On the ad:\s*(.+)", b)[1]
+            post = "\n".join(l.strip() for l in re.search(r"Post text:(.*?)Ad headline:", b, re.S)[1].strip().split("\n"))
+        else:
+            b = re.search(rf"^{n}\. .*?(?=^\d\. [A-Z]|\Z)", txt, re.S | re.M)[0]
+            head = re.search(r"Headline: (.+)", b)[1].replace(" (all crossed out)", ""); post = re.search(r"Post text: (.+)", b)[1]
+        items.append(("Static", f, head.strip(), post.strip()))
+    return (f"Set {no}: {name}", "Approved. " + note, items)
+
 IB = EBM + "Videos/Inside the body/Empress - Inside the body - "
 
 ADS = [
@@ -61,6 +85,7 @@ ADS = [
             vd(IB + "Deep tissue (20s) 9x16.mp4", "Deep tissue (20s)"),
             vd(IB + "Foot reflexology (19s) 9x16.mp4", "Foot reflexology (19s)"),
             vd(IB + "Hot stone (18s) 9x16.mp4", "Hot stone (18s)")]),
+        *[ebm_set(*x) for x in SETS],
     ]),
 ]
 
@@ -73,8 +98,9 @@ def main():
         d = f"grids/ads/{folder}"; os.makedirs(d, exist_ok=True); n = 0; cs = []
         for cname, note, items in camps:
             its = []
-            for kind, src, title in items:
+            for kind, src, title, *cap in items:
                 n += 1; base = f"{d}/{n:02d}"; it = {"id": f"a{n:02d}", "t": kind, "title": title, "img": base[6:] + ".jpg"}
+                if cap: it["cap"] = cap[0]
                 if kind == "Static":
                     if not os.path.exists(base + ".jpg"):
                         Image.open(src).convert("RGB").resize((1080, 1350), Image.LANCZOS).save(base + ".jpg", quality=90)
@@ -88,6 +114,7 @@ def main():
                                         "-vf", "scale=540:960", "-q:v", "3", base + ".jpg"], check=True)
                 its.append(it)
             cs.append({"name": cname, "note": note, "items": its})
+        if folder == "empress": cs = cs[3:][::-1] + [cs[2], cs[1], cs[0]]  # newest approved sets first; ids stay fixed
         out.append({"handle": handle, "name": name, "niche": niche, "campaigns": cs})
         print(handle, n)
     json.dump(out, open("ads.json", "w"), indent=1, ensure_ascii=False)
