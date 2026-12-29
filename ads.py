@@ -89,7 +89,7 @@ ADS = [
     ]),
 ]
 
-V2 = {("empress", n) for n in (27, 34, 35, 39, 43, 45, 46)}  # client comments on the Canva deck, 28 Dec 2026: art saved as NN-v2.jpg
+V2 = {("empress", n) for n in (27, *range(33, 44), 45, 46)}  # client comments on the Canva deck, 28 Dec 2026, + new logo on the other AI ads, 29 Dec: art saved as NN-v2.jpg
 SKIP = {("empress", 48)}  # taken off by the user; the number stays used so other ids do not move (48 = dog ad, 28 Dec 2026)
 
 def dur(p):
