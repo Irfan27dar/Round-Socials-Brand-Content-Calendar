@@ -89,6 +89,7 @@ ADS = [
     ]),
 ]
 
+V2 = {("empress", n) for n in (27, 34, 35, 39, 43, 45, 46)}  # client comments on the Canva deck, 28 Dec 2026: art saved as NN-v2.jpg
 SKIP = {("empress", 48)}  # taken off by the user; the number stays used so other ids do not move (48 = dog ad, 28 Dec 2026)
 
 def dur(p):
@@ -103,7 +104,7 @@ def main():
             for kind, src, title, *cap in items:
                 n += 1
                 if (folder, n) in SKIP: continue
-                base = f"{d}/{n:02d}"; it = {"id": f"a{n:02d}", "t": kind, "title": title, "img": base[6:] + ".jpg"}
+                base = f"{d}/{n:02d}" + ("-v2" if (folder, n) in V2 else ""); it = {"id": f"a{n:02d}", "t": kind, "title": title, "img": base[6:] + ".jpg"}
                 if cap: it["cap"] = cap[0]
                 if kind == "Static":
                     if not os.path.exists(base + ".jpg"):
